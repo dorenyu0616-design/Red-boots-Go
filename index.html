@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>RED BOOTS V.1 프리뷰</title>
+<title>RED BOOTS GO (V.2) 프리뷰</title>
 <style>
 @font-face{font-family:'Manrope';font-weight:400;font-style:normal;font-display:swap;src:url('assets/fonts/Manrope-Regular.ttf') format('truetype')}
 @font-face{font-family:'Manrope';font-weight:500;font-style:normal;font-display:swap;src:url('assets/fonts/Manrope-Medium.ttf') format('truetype')}
@@ -277,33 +277,185 @@ img{display:block}
 .mp-item .ic{width:18px;height:18px;color:var(--grey800)}
 .mp-bottom-space{height:calc(80px + env(safe-area-inset-bottom))}
 
-/* ---------- camera screen (V.1 MainCamera) ---------- */
+/* ---------- camera flow : RED BOOTS GO V.2 Step 1 (촬영 → AI 검수 → 에코카드) ---------- */
 .camera-screen{position:absolute;inset:0;z-index:40;background:var(--white);display:flex;flex-direction:column}
 .cam-appbar{padding-top:env(safe-area-inset-top);background:var(--white);flex:none}
 .cam-appbar-row{height:56px;display:flex;align-items:center;padding:0 4px}
 .cam-title{flex:1;display:flex;justify-content:center;align-items:center;gap:8px;height:28px;padding-right:4px}
 .cam-title img{width:27px;height:18px}
 .cam-title b{font-size:18px;line-height:28px;font-weight:800;letter-spacing:.3px}
-.cam-body{flex:1;min-height:0;display:flex;flex-direction:column;gap:16px;padding:16px}
-.cam-preview{position:relative;flex:1;min-height:0;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,#e9eaeb 0%,#d5d7da 55%,#f5f5f5 100%);display:flex;align-items:center;justify-content:center}
-.cam-preview-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:24px}
-.cam-preview-inner img{width:96px;height:96px;opacity:.9}
-.cam-preview-inner p{margin:0;font-size:14px;line-height:20px;color:var(--grey600);max-width:230px}
-.cam-tag{position:absolute;top:10px;left:10px;padding:4px 8px;border-radius:12px;background:var(--red600);color:#fff;font-size:10px;line-height:14px;font-weight:600}
-.cam-loc{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:4px;padding:4px 8px;border-radius:12px;background:rgba(255,255,255,.9);font-size:12px;line-height:16px;font-weight:500}
+.v2-pill{padding:2px 7px;border-radius:999px;background:var(--red50);color:var(--red700);font-size:10px;line-height:14px;font-weight:800;letter-spacing:.2px}
+.step-bar{display:flex;align-items:center;gap:6px;padding:2px 16px 10px;background:var(--white)}
+.step-item{display:flex;align-items:center;gap:5px;padding:3px 10px 3px 4px;border-radius:999px;background:var(--grey50);color:var(--grey400);font-size:12px;line-height:16px;font-weight:700;white-space:nowrap;flex:none}
+.step-dot{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--grey200);color:#fff;font-size:10px;font-weight:800;flex:none}
+.step-item.active{background:var(--red50);color:var(--red700)}
+.step-item.active .step-dot{background:var(--red600)}
+.step-item.done{color:var(--grey600)}
+.step-item.done .step-dot{background:var(--grey900)}
+.step-line{flex:1;height:1px;background:var(--grey200);min-width:6px}
+.cam-step-view{flex:1;min-height:0;display:flex;flex-direction:column}
+.cam-mode-bar{display:flex;background:var(--white);flex:none}
+.cam-mode-bar .subtab{height:42px}
+.cam-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding-bottom:24px;scrollbar-width:none}
+.cam-scroll::-webkit-scrollbar{display:none}
+.cam-body{display:block;padding:10px 16px 0}
+.cam-hint{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:var(--grey50);font-size:12px;line-height:18px;color:var(--grey600)}
+.cam-hint img{width:28px;height:28px;flex:none}
+.cam-hint b{color:var(--grey900);font-weight:700}
+.upload-box{width:100%;display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px;border:1.5px dashed var(--grey300);border-radius:12px;background:var(--grey50);color:var(--grey800);font-size:14px;line-height:20px}
+.upload-box b{font-weight:700}
+.upload-box small{font-size:11px;line-height:16px;color:var(--grey400)}
+.up-ic{width:34px;height:34px;border-radius:50%;background:var(--red50);color:var(--red700);display:flex;align-items:center;justify-content:center;margin-bottom:2px}
+.up-ic svg{width:18px;height:18px}
+.upload-box:active{background:var(--grey100)}
+.cam-preview{margin:10px 16px 0;position:relative;height:210px;flex:none;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,#eef0f3 0%,#dfe3e8 55%,#f7f8fa 100%);display:flex;align-items:center;justify-content:center}
+.cam-preview-inner{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;padding:12px}
+.cam-preview-inner img{width:84px;height:auto;opacity:.95}
+.cam-preview-inner p{margin:0;font-size:13px;line-height:19px;color:var(--grey600);font-weight:600}
+.cam-preview-inner small{font-size:11px;line-height:16px;color:var(--grey400);font-weight:400}
+#camPreviewPhoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam-preview-sample{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:linear-gradient(150deg,var(--s1,#FFF2F1),var(--s2,#FFE1DF))}
+.cam-preview-sample img{width:88px;height:84px}
+.cam-preview-sample span{font-size:13px;line-height:18px;font-weight:800;color:var(--grey800)}
+.cam-tag{position:absolute;top:10px;left:10px;padding:4px 8px;border-radius:12px;background:var(--red600);color:#fff;font-size:10px;line-height:14px;font-weight:700;z-index:2}
+.cam-loc{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:4px;padding:4px 8px;border-radius:12px;background:rgba(255,255,255,.92);font-size:12px;line-height:16px;font-weight:500;z-index:2}
 .cam-loc img{width:14px;height:14px}
-.cam-steps{display:flex;gap:8px;flex:none}
-.cam-step{flex:1;position:relative;height:110px;border:1px solid var(--grey100);border-radius:8px;background:var(--white);overflow:hidden;padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:4px}
-.cam-step .step-no{position:absolute;top:0;right:0;width:50px;height:28px;background:var(--grey100);border-bottom-left-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;line-height:24px;font-weight:700}
-.cam-step img{width:32px;height:32px}
-.cam-step span{font-size:14px;line-height:20px;padding-right:8px}
-.cam-step.active{border-color:var(--red600)}
-.cam-shoot-wrap{flex:none;display:flex;justify-content:center;padding-bottom:8px}
-.cam-shoot{width:80px;height:80px;border-radius:50%;border:2px solid var(--red600);background:var(--red600);padding:0;transition:transform .12s}
+.cam-preview-clear{position:absolute;top:8px;right:8px;z-index:3;width:28px;height:28px;border-radius:50%;border:0;background:rgba(10,13,18,.62);color:#fff;font-size:12px;line-height:28px;display:flex;align-items:center;justify-content:center;padding:0}
+.quality-row{margin:12px 16px 0;display:flex;align-items:center;gap:8px}
+.quality-label{font-size:11px;line-height:14px;font-weight:700;color:var(--grey500);letter-spacing:-.1px;white-space:nowrap}
+.quality-pills{flex:1;display:flex;gap:6px}
+.q-pill{flex:1;height:36px;border:1px solid var(--grey200);border-radius:9px;background:var(--white);font-size:13px;line-height:16px;font-weight:700;color:var(--grey700);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0}
+.q-pill span{font-size:9px;line-height:12px;font-weight:600;color:var(--grey400)}
+.q-pill.active{border-color:var(--red600);background:var(--red50);color:var(--red700)}
+.q-pill.active span{color:var(--red600)}
+.sample-head{margin:14px 16px 8px;display:flex;align-items:baseline;justify-content:space-between}
+.sample-head b{font-size:14px;line-height:20px;font-weight:700}
+.sample-head span{font-size:11px;color:var(--grey400)}
+.sample-grid{margin:0 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sample-item{display:flex;flex-direction:column;align-items:center;gap:1px;padding:10px 4px 8px;border:1px solid var(--grey100);border-radius:10px;background:var(--white);min-width:0;color:var(--grey900)}
+.sample-item img{width:28px;height:27px}
+.sample-item b{font-size:12px;line-height:16px;font-weight:700;white-space:nowrap}
+.sample-item span{font-size:10px;line-height:14px;color:var(--grey400);font-weight:700}
+.sample-item.active{border-color:var(--red600);background:var(--red50);box-shadow:inset 0 0 0 1px var(--red600)}
+.sample-item.active span{color:var(--red600)}
+.cam-shoot-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 0 6px}
+.cam-shoot{width:72px;height:72px;border-radius:50%;border:0;background:var(--red700);display:flex;align-items:center;justify-content:center;color:#fff;padding:0;box-shadow:0 6px 18px rgba(237,33,21,.35);transition:transform .12s}
 .cam-shoot:active{transform:scale(.94)}
-.cam-gallery{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;color:var(--grey600)}
-.cam-gallery img{width:64px;height:64px}
-.cam-gallery p{margin:0;font-size:14px;line-height:20px}
+.cam-shoot svg{width:30px;height:30px}
+.cam-shoot-label{font-size:12px;line-height:16px;font-weight:700;color:var(--grey700)}
+.cam-foot{font-size:11px;line-height:16px;color:var(--grey400);text-align:center;padding:4px 16px 0}
+
+/* ---------- step 02 : AI 검수 (encouraging) ---------- */
+.scan-stage{position:relative;width:236px;height:236px;margin:8px auto 0;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,#f0f2f5,#dfe3e8);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(10,13,18,.10);flex:none}
+.scan-stage>img{width:120px;height:114px;max-width:none;max-height:none;object-fit:contain;position:relative;z-index:1}
+.scan-stage.is-photo>img{width:100%;height:100%;object-fit:cover}
+.scan-caption{margin:10px auto 0;text-align:center;font-size:12px;line-height:17px;color:var(--grey500);font-weight:600;padding:0 16px}
+.scan-corner{position:absolute;width:26px;height:26px;border:3px solid var(--red600);z-index:2}
+.scan-corner.tl{top:12px;left:12px;border-right:0;border-bottom:0;border-top-left-radius:6px}
+.scan-corner.tr{top:12px;right:12px;border-left:0;border-bottom:0;border-top-right-radius:6px}
+.scan-corner.bl{bottom:12px;left:12px;border-right:0;border-top:0;border-bottom-left-radius:6px}
+.scan-corner.br{bottom:12px;right:12px;border-left:0;border-top:0;border-bottom-right-radius:6px}
+.scan-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,44,32,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(255,44,32,.10) 1px,transparent 1px);background-size:24px 24px;opacity:.85}
+.scan-line{position:absolute;left:8px;right:8px;height:3px;border-radius:2px;background:linear-gradient(90deg,transparent,#FF2C20 20%,#FF6C64 50%,#FF2C20 80%,transparent);box-shadow:0 0 14px 3px rgba(255,44,32,.55);animation:scan-move .7s ease-in-out infinite alternate;z-index:2}
+@keyframes scan-move{from{top:8%}to{top:90%}}
+.scan-steps{display:flex;flex-direction:column;gap:6px;margin:16px auto 0;width:100%;max-width:300px}
+.scan-step{display:flex;align-items:center;gap:8px;font-size:13px;line-height:18px;font-weight:700;color:var(--grey400);padding:7px 12px;border-radius:8px;background:var(--grey50)}
+.scan-step .ss-ic{width:18px;height:18px;border-radius:50%;border:2px solid var(--grey200);display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff;flex:none}
+.scan-step.on{color:var(--grey900);background:var(--red50)}
+.scan-step.on .ss-ic{border-color:var(--red600);border-top-color:transparent;border-right-color:transparent;animation:scan-spin .7s linear infinite}
+.scan-step.done{color:var(--grey600)}
+.scan-step.done .ss-ic{border:0;background:#09AC00}
+.scan-step.done .ss-ic::after{content:'✓';font-size:11px;font-weight:800}
+@keyframes scan-spin{to{transform:rotate(360deg)}}
+.res-wrap{margin:16px 16px 0}
+.res-card{background:var(--white);border-radius:16px;box-shadow:0 2px 12px rgba(0,0,0,.10);padding:14px 14px 16px;animation:res-up .32s ease-out}
+@keyframes res-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.res-head{display:flex;align-items:center;gap:10px}
+.res-thumb{width:52px;height:52px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--grey50)}
+.res-thumb img{width:100%;height:100%;object-fit:cover}
+.res-thumb.sample img{width:32px;height:30px;object-fit:contain}
+.res-title{flex:1;min-width:0}
+.res-title b{display:block;font-size:15px;line-height:20px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.res-title b span{font-weight:500;color:var(--grey400);font-size:12px}
+.res-sub{display:block;margin-top:2px;font-size:11px;line-height:14px;color:var(--grey400)}
+.tier-badge{flex:none;padding:4px 9px;border-radius:999px;font-size:10px;line-height:12px;font-weight:800;letter-spacing:.5px}
+.tier-badge.basic{background:var(--grey100);color:var(--grey600)}
+.tier-badge.good{background:#E3F4DF;color:#1F7A16}
+.tier-badge.excellent{background:linear-gradient(135deg,#FFE9A8,#FFC233);color:#5A3B00}
+.res-score-row{display:flex;align-items:baseline;gap:2px;margin-top:12px}
+.res-score{font-size:28px;line-height:32px;font-weight:800;letter-spacing:-.5px}
+.res-score-cap{font-size:12px;color:var(--grey400);margin-left:2px}
+.stars{color:var(--grey200);font-size:16px;letter-spacing:1px;margin-left:6px}
+.stars .on{color:#FFB000}
+.res-checks{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.res-checks li{display:flex;gap:8px;align-items:flex-start;padding:7px 10px;border-radius:8px;background:var(--grey50);font-size:12px;line-height:17px}
+.res-checks li .chk{width:18px;height:18px;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;background:#FF920A}
+.res-checks li.pass .chk{background:#09AC00}
+.res-checks li b{display:block;font-weight:700;color:var(--grey900)}
+.res-checks li p{margin:1px 0 0;color:var(--grey500)}
+.res-tip{margin-top:10px;display:flex;gap:8px;padding:10px 12px;border-radius:10px;background:var(--red50);border:1px solid var(--red100);font-size:12px;line-height:17px}
+.res-tip b{display:block;font-size:11px;color:var(--red700);font-weight:800;letter-spacing:.1px;margin-bottom:2px}
+.res-tip p{margin:0;color:var(--grey700);font-weight:500}
+.res-calc{margin-top:10px;display:flex;align-items:center;gap:4px;padding:9px 12px;border-radius:10px;background:var(--grey50);font-size:13px;line-height:18px;color:var(--grey600);font-weight:600}
+.res-calc b{margin-left:auto;font-size:18px;line-height:24px;color:var(--red700);font-weight:800}
+.res-note{margin-top:6px;font-size:10px;line-height:14px;color:var(--grey400);text-align:right}
+.press:active{opacity:.8}
+
+/* ---------- step 03 : 감성 시화 · 에코아트 카드 ---------- */
+.eco-card{position:relative;margin:4px 0 0;border-radius:20px;overflow:hidden;padding:16px 18px 14px;background:linear-gradient(155deg,var(--c1) 0%,var(--c2) 100%);color:var(--ink);box-shadow:0 12px 28px rgba(10,13,18,.16);min-height:396px;display:flex;flex-direction:column}
+.eco-pattern{position:absolute;inset:0;pointer-events:none;opacity:.55}
+.eco-card[data-code="box_paper"] .eco-pattern{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.38) 0 2px,transparent 2px 16px)}
+.eco-card[data-code="glass"] .eco-pattern{background-image:radial-gradient(circle at 18% 22%,rgba(255,255,255,.6) 0 7px,transparent 8px),radial-gradient(circle at 80% 12%,rgba(255,255,255,.45) 0 12px,transparent 13px),radial-gradient(circle at 86% 74%,rgba(255,255,255,.4) 0 16px,transparent 17px)}
+.eco-card[data-code="bottle"] .eco-pattern{background-image:repeating-radial-gradient(circle at 50% 130%,rgba(255,255,255,.32) 0 2px,transparent 2px 28px)}
+.eco-card[data-code="can"] .eco-pattern{background-image:radial-gradient(circle at 86% 18%,rgba(255,255,255,.45) 0 24px,transparent 25px),repeating-linear-gradient(135deg,rgba(255,255,255,.24) 0 1px,transparent 1px 14px)}
+.eco-card[data-code="bag"] .eco-pattern{background-image:radial-gradient(ellipse at 12% 82%,rgba(255,255,255,.5) 0 20px,transparent 21px),radial-gradient(ellipse at 92% 26%,rgba(255,255,255,.4) 0 13px,transparent 14px)}
+.eco-card[data-code="box_foam"] .eco-pattern{background-image:radial-gradient(circle,rgba(255,255,255,.8) 0 2px,transparent 2.5px);background-size:22px 22px}
+.eco-head{position:relative;display:flex;justify-content:space-between;align-items:center;font-size:10px;line-height:14px;font-weight:800;letter-spacing:.8px;opacity:.72}
+.eco-art{position:relative;height:104px;display:flex;align-items:center;justify-content:center;margin-top:4px}
+.eco-ripple{position:absolute;border-radius:50%;border:1.5px solid rgba(255,255,255,.6)}
+.eco-ripple.r1{width:96px;height:96px}
+.eco-ripple.r2{width:124px;height:124px;opacity:.55}
+.eco-art-icon{position:relative;width:82px;height:82px;border-radius:50%;background:rgba(255,255,255,.88);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(10,13,18,.12)}
+.eco-art-icon img{width:44px;height:42px}
+.eco-poem{position:relative;text-align:center;margin-top:6px}
+.eco-poem-title{display:inline-block;padding:3px 12px;border-radius:999px;background:rgba(255,255,255,.58);font-size:11px;line-height:16px;font-weight:800;letter-spacing:.2px}
+.eco-poem p{margin:10px 0 0;font-size:19px;line-height:31px;font-weight:800;letter-spacing:-.3px;word-break:keep-all;color:var(--ink)}
+.eco-foot{position:relative;margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.66)}
+.eco-user{display:flex;align-items:center;gap:8px;min-width:0}
+.eco-avatar{width:28px;height:28px;border-radius:50%;overflow:hidden;flex:none;background:var(--deep)}
+.eco-avatar img{width:100%;height:100%;object-fit:cover}
+.eco-user b{display:block;font-size:13px;line-height:17px;font-weight:800;white-space:nowrap;color:var(--ink)}
+.eco-user span{display:block;font-size:10px;line-height:13px;opacity:.75;white-space:nowrap;color:var(--ink)}
+.eco-right{text-align:right;flex:none}
+.eco-score{display:block;font-size:11px;line-height:15px;font-weight:800;color:var(--ink)}
+.eco-score em{font-style:normal;margin-left:4px;padding:1px 6px;border-radius:999px;background:var(--deep);color:#fff;font-size:9px;letter-spacing:.4px;vertical-align:1px}
+.eco-boot{display:inline-flex;align-items:center;gap:3px;margin-top:2px;font-size:15px;line-height:20px;font-weight:800;color:var(--deep)}
+.eco-boot img{width:15px;height:15px}
+.eco-foot-note{position:relative;margin-top:8px;text-align:center;font-size:9px;line-height:12px;letter-spacing:.2px;opacity:.65}
+.eco-seal{position:absolute;top:46px;right:14px;width:64px;height:64px;border-radius:50%;border:2.5px solid #D6281C;color:#D6281C;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:8px;line-height:10px;font-weight:800;letter-spacing:.7px;transform:rotate(-14deg);background:rgba(255,255,255,.55);z-index:2}
+.eco-seal b{font-size:12px;line-height:16px;letter-spacing:-.2px}
+.eco-card.tier-excellent{box-shadow:0 12px 28px rgba(10,13,18,.16),inset 0 0 0 2px rgba(255,255,255,.7)}
+.eco-actions{margin:16px 0 0}
+.btn-primary{margin-top:12px;width:100%;height:48px;border:0;border-radius:10px;background:var(--red600);color:#fff;font-size:16px;line-height:22px;font-weight:700;box-shadow:0 4px 12px rgba(255,44,32,.25);padding:0 12px}
+.btn-primary:active{background:var(--red700)}
+.btn-primary:disabled{background:var(--grey300);box-shadow:none}
+.btn-ghost{width:100%;height:42px;border:1px solid var(--grey200);border-radius:10px;background:var(--white);color:var(--grey800);font-size:14px;line-height:20px;font-weight:600;padding:0 8px}
+.btn-ghost:active{background:var(--grey50)}
+.eco-actions-row{display:flex;gap:8px;margin-top:8px}
+.eco-perk{margin-top:12px;display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:10px;background:var(--white);border:1px solid var(--grey100);font-size:12px;line-height:17px;color:var(--grey600)}
+.eco-perk b{font-size:11px;color:var(--red700);font-weight:800}
+
+/* ---------- V.2 eco card inside T.O.T / home feed ---------- */
+.eco-thumb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:28px 8px 24px}
+.eco-thumb-badge{position:absolute;top:6px;right:6px;font-size:9px;line-height:12px;font-weight:800;opacity:.8}
+.eco-thumb-icon{width:54px;height:50px;margin-top:2px}
+.eco-thumb-poem{font-size:12px;line-height:17px;font-weight:800;text-align:center;word-break:keep-all;padding:0 2px}
+.eco-thumb-boot{position:absolute;left:6px;bottom:6px;padding:2px 7px;border-radius:999px;color:#fff;font-size:9px;line-height:13px;font-weight:800}
+.eco-thumb-verse{font-size:10px;line-height:14px;font-weight:600;opacity:.8;text-align:center}
+@keyframes badge-pop{0%{transform:scale(1)}35%{transform:scale(1.7)}100%{transform:scale(1)}}
+.counter-badge.bump{animation:badge-pop .6s ease-out}
+@keyframes post-pop{0%{box-shadow:0 0 0 0 rgba(255,44,32,.6)}100%{box-shadow:0 0 0 9px rgba(255,44,32,0)}}
+.post.fresh .post-img-wrap{animation:post-pop 1.4s ease-out}
 
 /* ---------- toast + bottom sheet ---------- */
 .toast{position:absolute;left:50%;bottom:calc(95px + env(safe-area-inset-bottom));transform:translate(-50%,8px);max-width:calc(100% - 48px);padding:10px 16px;border-radius:20px;background:rgba(10,13,18,.86);color:#fff;font-size:13px;line-height:18px;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:70}
@@ -583,40 +735,112 @@ img{display:block}
     <button class="nav-tab" data-tab="mypage" aria-selected="false"><svg class="ic"><use href="#i-home_profile_ic"/></svg>내 프로필</button>
   </nav>
 
-  <!-- ================= Camera screen (V.1 MainCamera) ================= -->
-  <div class="camera-screen" id="cameraScreen" hidden role="dialog" aria-label="재활용품 촬영">
+  <!-- ================= Camera flow : RED BOOTS GO V.2 Step 1 (촬영 → AI 검수 → 에코카드) ================= -->
+  <div class="camera-screen" id="cameraScreen" hidden role="dialog" aria-label="재활용품 촬영 및 AI 검수">
     <div class="cam-appbar">
       <div class="cam-appbar-row">
         <button class="icon-btn" id="camClose" aria-label="닫기"><svg class="ic"><use href="#i-close_ic"/></svg></button>
-        <div class="cam-title"><svg class="ic" width="27" height="18" style="width:27px;height:18px"><use href="#i-logo_ic_filled"/></svg><b>REDBOOTS</b></div>
+        <div class="cam-title"><svg class="ic" width="27" height="18" style="width:27px;height:18px"><use href="#i-logo_ic_filled"/></svg><b>REDBOOTS</b><span class="v2-pill">V.2 GO</span></div>
         <div style="width:44px"></div>
       </div>
-      <div class="subtabs" role="tablist">
+      <div class="step-bar" id="stepBar" aria-label="진행 단계">
+        <div class="step-item active" data-step="1"><span class="step-dot">01</span><span class="step-name">촬영</span></div>
+        <span class="step-line"></span>
+        <div class="step-item" data-step="2"><span class="step-dot">02</span><span class="step-name">AI 검수</span></div>
+        <span class="step-line"></span>
+        <div class="step-item" data-step="3"><span class="step-dot">03</span><span class="step-name">에코카드</span></div>
+      </div>
+    </div>
+
+    <!-- STEP 01 · 촬영 / 품목 선택 -->
+    <div class="cam-step-view" data-step-view="1">
+      <div class="cam-mode-bar">
         <button class="subtab cam-tab active" data-cam="shoot" role="tab" aria-selected="true">카메라</button>
         <button class="subtab cam-tab" data-cam="gallery" role="tab" aria-selected="false">갤러리</button>
       </div>
-    </div>
-    <div class="cam-body" data-cam-panel="shoot">
-      <div class="cam-preview">
-        <div class="cam-preview-inner">
-          <img src="assets/img/new_hero.png" alt="" style="width:110px;height:auto">
-          <p>재활용품을 비춰 주세요<br><small style="color:var(--grey400);font-size:12px">카메라 미리보기 · V.1 원본 하위 화면 (복구 범위 외)</small></p>
+      <div class="cam-scroll" id="camStep1Scroll">
+        <div class="cam-body" data-cam-panel="shoot">
+          <div class="cam-hint">
+            <img src="assets/icons/ic_take_photo.png" alt="">
+            <span>재활용품을 비춰 주세요. 데모에서는 아래 <b>샘플 품목</b>을 눌러 바로 체험할 수 있어요.</span>
+          </div>
         </div>
-        <span class="cam-tag">에코 덩어리</span>
-        <span class="cam-loc"><img src="assets/icons/ic_location.png" alt="">대한민국, 서울</span>
-      </div>
-      <div class="cam-steps">
-        <div class="cam-step active"><span class="step-no">01</span><img src="assets/icons/ic_take_photo.png" alt=""><span>재활용품 사진을 찍으세요</span></div>
-        <div class="cam-step"><span class="step-no">02</span><img src="assets/icons/ic_collect_item.png" alt=""><span>품목 및 수거 수량 등록</span></div>
-      </div>
-      <div class="cam-shoot-wrap">
-        <button class="cam-shoot" id="camShoot" aria-label="촬영"></button>
+        <div class="cam-body" data-cam-panel="gallery" hidden>
+          <button class="upload-box" id="pickPhotoBtn" type="button">
+            <span class="up-ic"><svg class="ic"><use href="#i-home_camera_ic"/></svg></span>
+            <b>사진 촬영 · 갤러리에서 선택</b>
+            <small>사진은 기기 안에서만 처리돼요 · 서버 업로드 없음</small>
+          </button>
+          <input type="file" id="photoInput" accept="image/*" capture="environment" hidden>
+        </div>
+
+        <div class="cam-preview" id="camPreview">
+          <div class="cam-preview-inner" id="camPreviewEmpty">
+            <img src="assets/img/new_hero.png" alt="">
+            <p>아직 선택한 품목이 없어요<br><small>샘플 품목을 누르거나 사진을 올려 주세요</small></p>
+          </div>
+          <img id="camPreviewPhoto" alt="선택한 재활용품 사진" hidden>
+          <div class="cam-preview-sample" id="camPreviewSample" hidden>
+            <img id="camPreviewSampleIcon" alt="">
+            <span id="camPreviewSampleName"></span>
+          </div>
+          <span class="cam-tag">에코 덩어리</span>
+          <span class="cam-loc"><img src="assets/icons/ic_location.png" alt="">대한민국, 서울</span>
+          <button class="cam-preview-clear" id="clearPhoto" hidden aria-label="사진 지우기"><svg class="ic s14"><use href="#i-close_ic"/></svg></button>
+        </div>
+
+        <div class="quality-row">
+          <span class="quality-label">데모 검수<br>시뮬레이션</span>
+          <div class="quality-pills" id="qualityPills" role="group" aria-label="데모 검수 상태">
+            <button class="q-pill" data-q="basic" type="button" aria-pressed="false">기본<span>2.0★ · BASIC</span></button>
+            <button class="q-pill active" data-q="good" type="button" aria-pressed="true">좋음<span>3.5★ · GOOD</span></button>
+            <button class="q-pill" data-q="excellent" type="button" aria-pressed="false">완벽<span>5.0★ · EXCELLENT</span></button>
+          </div>
+        </div>
+
+        <div class="sample-head"><b>샘플 품목으로 체험</b><span>6대 재활용 품목 · 탭하면 선택</span></div>
+        <div class="sample-grid" id="sampleGrid"></div>
+
+        <div class="cam-shoot-wrap">
+          <button class="cam-shoot" id="camShoot" aria-label="AI 검수 시작"><svg class="ic"><use href="#i-home_camera_ic"/></svg></button>
+          <div class="cam-shoot-label" id="camShootLabel">품목 선택 후 시작</div>
+        </div>
+        <div class="cam-foot">사진은 기기 안에서만 처리 · 샘플 시뮬레이션 (실제 비전 AI 연동 전)</div>
       </div>
     </div>
-    <div class="cam-body" data-cam-panel="gallery" hidden>
-      <div class="cam-gallery">
-        <img src="assets/icons/ic_take_photo.png" alt="">
-        <p>갤러리에서 재활용품 사진 선택<br><small style="color:var(--grey400);font-size:12px">V.1 원본 하위 화면 (복구 범위 외)</small></p>
+
+    <!-- STEP 02 · AI 검수 (encouraging) -->
+    <div class="cam-step-view" data-step-view="2" hidden>
+      <div class="cam-scroll" id="camStep2Scroll">
+        <div class="scan-stage" id="scanStage">
+          <img id="scanImg" alt="검수 중인 재활용품">
+          <div class="scan-grid"></div>
+          <div class="scan-corner tl"></div><div class="scan-corner tr"></div>
+          <div class="scan-corner bl"></div><div class="scan-corner br"></div>
+          <div class="scan-line"></div>
+        </div>
+        <div class="scan-steps" id="scanSteps">
+          <div class="scan-step" data-s="0"><span class="ss-ic"></span><span>품목 인식</span></div>
+          <div class="scan-step" data-s="1"><span class="ss-ic"></span><span>분리배출 상태 확인</span></div>
+          <div class="scan-step" data-s="2"><span class="ss-ic"></span><span>에코카드 생성</span></div>
+        </div>
+        <div class="scan-caption" id="scanCaption">AI가 품목과 분리배출 상태를 살펴보고 있어요 · 잠시만요</div>
+        <div class="res-wrap" id="resWrap" hidden></div>
+      </div>
+    </div>
+
+    <!-- STEP 03 · 감성 시화 · 에코아트 카드 & 보상 -->
+    <div class="cam-step-view" data-step-view="3" hidden>
+      <div class="cam-scroll" id="camStep3Scroll">
+        <div id="ecoCardWrap"></div>
+        <div class="eco-actions">
+          <button class="btn-primary" id="claimBtn" type="button">보상 받고 홈에 반영</button>
+          <div class="eco-actions-row">
+            <button class="btn-ghost" id="saveCardBtn" type="button">카드 저장</button>
+            <button class="btn-ghost" id="retakeBtn" type="button">다시 찍기</button>
+          </div>
+          <div class="eco-perk" id="ecoPerk"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -645,6 +869,100 @@ img{display:block}
   var fmt = function (n) { return Number(n).toLocaleString('en-US'); };
   var OOS = 'V.1 원본 하위 화면 (복구 범위 외)';
 
+  /* ============================================================
+     RED BOOTS GO (V.2) · 6대 재활용 품목 & AI 검수 스펙
+     (projects/redboots-go/AI_INSPECTION_SPEC.md 그대로)
+     ============================================================ */
+  var ITEMS = {
+    box_paper: {
+      code: 'box_paper', name: '종이·박스', en: 'Box Paper', waste: '박스 및 종이', base: 15, icon: 'assets/icons/box_ic_v2.svg',
+      checks: [
+        { key: 'clean_content', label: '내용물·물기·기름 오염 없음', pass: '내용물과 물기, 기름 오염이 없습니다.', fail: '물기나 기름 오염이 조금 있어요.' },
+        { key: 'tape_removed', label: '송장·테이프·철심 제거', pass: '송장과 테이프, 철심이 깔끔하게 제거됐어요.', fail: '송장이나 테이프가 아직 남아 있어요.' },
+        { key: 'flattened', label: '납작하게 펼침', pass: '납작하게 잘 펼쳐져 있습니다.', fail: '아직 납작하게 펼쳐지지 않았어요.' }
+      ],
+      tipExcellent: '완벽해요! 오염 없이 납작하게 펼쳐진 종이, 정말 멋져요!',
+      tipGood: '다음엔 납작하게 펼쳐 주시면 5성급 에코카드를 받을 수 있어요!',
+      tipBasic: '괜찮아요! 첫걸음이 제일 어려운 법이에요. 다음엔 물기만 닦아내도 별점이 쑥 올라요.',
+      verseTitle: '펼쳐진 마음',
+      verse: ['납작하게 펼친 종이 위로', '오늘의 나무가 숨을 쉬어요'],
+      palette: { c1: '#FFEFC9', c2: '#F0AE5C', ink: '#4A2B06', deep: '#8A4F14' }
+    },
+    glass: {
+      code: 'glass', name: '유리병', en: 'Glass', waste: '유리 (병)', base: 10, icon: 'assets/icons/glass_ic_v2.svg',
+      checks: [
+        { key: 'content_empty', label: '내용물 비움', pass: '내용물이 깨끗하게 비워져 있습니다.', fail: '내용물이 조금 남아 있어요.' },
+        { key: 'clean_wash', label: '깨끗이 헹굼', pass: '병 안쪽까지 깨끗하게 헹궈졌어요.', fail: '헹굼이 조금 부족해요.' },
+        { key: 'cap_removed', label: '금속·플라스틱 뚜껑 분리', pass: '뚜껑이 분리되어 유리만 깨끗합니다.', fail: '뚜껑이 아직 붙어 있어요.' }
+      ],
+      tipExcellent: '완벽해요! 반짝이는 유리병처럼 오늘의 마음도 맑아요!',
+      tipGood: '다음엔 뚜껑을 분리해 주시면 5성급 에코카드를 받을 수 있어요!',
+      tipBasic: '괜찮아요! 내용물만 비워도 유리병은 다시 반짝일 준비가 돼요.',
+      verseTitle: '투명한 마음',
+      verse: ['깨끗이 헹군 유리병 안에', '내일의 하늘이 담겨요'],
+      palette: { c1: '#D8FBF4', c2: '#56CFC2', ink: '#063F3C', deep: '#0E6B66' }
+    },
+    bottle: {
+      code: 'bottle', name: '페트병', en: 'Bottle', waste: '플라스틱 (PET)', base: 50, icon: 'assets/icons/bottle_ic_v2.svg',
+      checks: [
+        { key: 'content_empty', label: '내용물 비움', pass: '내용물이 비워져 있습니다.', fail: '음료가 조금 남아 있어요.' },
+        { key: 'clean_wash', label: '내부 세척', pass: '내부가 깨끗합니다.', fail: '내부 세척이 조금 부족해요.' },
+        { key: 'label_removed', label: '비닐 라벨 제거', pass: '비닐 라벨이 깨끗하게 제거됐어요.', fail: '비닐 라벨이 남아 있습니다.' },
+        { key: 'compressed', label: '찌그러뜨려 압축', pass: '찌그러뜨려 부피를 줄였어요.', fail: '압축되지 않았습니다.' }
+      ],
+      tipExcellent: '완벽해요! 투명하고 압축된 페트병, 재활용 천국에 바로 입성이에요!',
+      tipGood: '다음엔 라벨을 떼고 찌그러뜨리면 5성급 에코카드를 받을 수 있어요!',
+      tipBasic: '괜찮아요! 첫걸음이면 충분해요. 다음엔 내용물을 비우고 헹구면 별점이 쑥 올라가요!',
+      verseTitle: '투명한 페트병',
+      verse: ['비워내고 누른 페트병 하나', '바다로 가던 시간을 멈췄어요'],
+      palette: { c1: '#DCEFFF', c2: '#4E9FF2', ink: '#0B2E66', deep: '#15479A' }
+    },
+    can: {
+      code: 'can', name: '캔류', en: 'Can', waste: '캔', base: 70, icon: 'assets/icons/can_ic_v2.svg',
+      checks: [
+        { key: 'foreign_removed', label: '음료·담배꽁초 등 이물질 제거', pass: '이물질이 깨끗하게 제거됐어요.', fail: '이물질이 조금 남아 있어요.' },
+        { key: 'clean_wash', label: '깨끗이 헹굼', pass: '깨끗하게 헹궈졌습니다.', fail: '헹굼이 조금 부족해요.' },
+        { key: 'compressed', label: '가볍게 압착', pass: '가볍게 압착되어 부피가 줄었어요.', fail: '아직 압착되지 않았어요.' }
+      ],
+      tipExcellent: '완벽해요! 가볍게 압착된 캔, 수거함이 환하게 웃고 있어요!',
+      tipGood: '다음엔 가볍게 압착하면 5성급 에코카드를 받을 수 있어요!',
+      tipBasic: '괜찮아요! 이물질만 털어내도 캔은 금세 반짝여요.',
+      verseTitle: '다시, 시작',
+      verse: ['가볍게 비워낸 캔 하나가', '내일의 바람을 가득 담아요'],
+      palette: { c1: '#FFE3D6', c2: '#FF7A55', ink: '#5E1808', deep: '#A32613' }
+    },
+    bag: {
+      code: 'bag', name: '비닐봉투', en: 'Bag', waste: '플라스틱 봉투', base: 5, icon: 'assets/icons/plastic_bag_ic_v2.svg',
+      checks: [
+        { key: 'food_removed', label: '음식물 제거', pass: '음식물이 깨끗하게 비워졌어요.', fail: '음식물이 조금 남아 있어요.' },
+        { key: 'dry', label: '물기 제거', pass: '물기 없이 보송합니다.', fail: '아직 물기가 남아 있어요.' },
+        { key: 'clean_state', label: '이물질 없는 깨끗한 상태', pass: '이물질 없이 깨끗한 상태예요.', fail: '이물질이 조금 묻어 있어요.' }
+      ],
+      tipExcellent: '완벽해요! 깨끗한 비닐봉투 하나로 바다가 안심해요!',
+      tipGood: '다음엔 이물질까지 깨끗이 털어내면 5성급 에코카드를 받을 수 있어요!',
+      tipBasic: '괜찮아요! 바쁜 날도 있죠. 다음엔 음식물만 털어내도 충분해요.',
+      verseTitle: '가벼운 약속',
+      verse: ['작은 비닐봉투 하나 접으면', '바다거북의 내일이 가벼워져요'],
+      palette: { c1: '#E6F7D6', c2: '#7FC65A', ink: '#1D4718', deep: '#2E6B24' }
+    },
+    box_foam: {
+      code: 'box_foam', name: '스티로폼', en: 'Box Foam', waste: '스티로폼', base: 20, icon: 'assets/icons/paper_box_ic_v2.svg',
+      checks: [
+        { key: 'tape_removed', label: '테이프·운송장 제거', pass: '테이프와 운송장이 깨끗하게 제거됐어요.', fail: '테이프나 운송장이 남아 있어요.' },
+        { key: 'sticker_removed', label: '스티커 제거', pass: '스티커까지 말끔히 떼어냈어요.', fail: '스티커가 아직 붙어 있어요.' },
+        { key: 'clean_white', label: '오염 없는 깨끗한 흰색 상태', pass: '오염 없는 깨끗한 흰색이에요.', fail: '오염이 조금 묻어 있어요.' }
+      ],
+      tipExcellent: '완벽해요! 뽀얗게 씻긴 스티로폼, 새 생명을 받을 준비가 됐어요!',
+      tipGood: '다음엔 오염 없이 하얗게 씻어내면 5성급 에코카드를 받을 수 있어요!',
+      tipBasic: '괜찮아요! 테이프만 떼어내도 스티로폼은 다시 새것이 돼요.',
+      verseTitle: '봄눈 같은',
+      verse: ['하얗게 씻어낸 스티로폼 위로', '봄눈 같은 내일이 내려앉아요'],
+      palette: { c1: '#E7E8FF', c2: '#8E95F2', ink: '#1F235E', deep: '#33388F' }
+    }
+  };
+  var ITEM_CODES = ['box_paper', 'glass', 'bottle', 'can', 'bag', 'box_foam'];
+
+
   /* ---------- toast ---------- */
   var toastTimer = null;
   function toast(msg) {
@@ -659,8 +977,46 @@ img{display:block}
     if (el) { toast(el.getAttribute('data-oos') + ' · ' + OOS); }
   });
 
-  /* ---------- sample state ---------- */
-  var state = { dailyTotal: 72, avail: 78, coin: 1280, ticket: 12, rank: 128, rec: 40, ad: 25, actv: 7, taps: 0 };
+  /* ---------- sample state (V.2 Step 1: localStorage 저장·복원 — 항목별 키) ---------- */
+  var STORE_PREFIX = 'rbgo.v2.';
+  var STATE_NUMS = ['dailyTotal', 'avail', 'coin', 'ticket', 'rank', 'rec', 'ad', 'actv', 'taps'];
+  function freshState() {
+    return {
+      dailyTotal: 72, avail: 78, coin: 1280, ticket: 12, rank: 128, rec: 40, ad: 25, actv: 7, taps: 0,
+      counts: { box_paper: 3, glass: 1, bottle: 4, can: 2, bag: 0, box_foam: 1 },
+      cards: []
+    };
+  }
+  function lsGet(k) { try { return localStorage.getItem(STORE_PREFIX + k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(STORE_PREFIX + k, v); } catch (e) {} }
+  function numOr(v, d) { var n = parseFloat(v); return isFinite(n) ? n : d; }
+  function loadState() {
+    var s = freshState();
+    STATE_NUMS.forEach(function (k) {
+      var raw = lsGet(k);
+      if (raw !== null) s[k] = numOr(raw, s[k]);
+    });
+    ITEM_CODES.forEach(function (code) {
+      var raw = lsGet('count.' + code);
+      if (raw !== null) s.counts[code] = numOr(raw, s.counts[code]);
+    });
+    var rawCards = lsGet('cards');
+    if (rawCards) {
+      try {
+        var arr = JSON.parse(rawCards);
+        if (Object.prototype.toString.call(arr) === '[object Array]') {
+          s.cards = arr.filter(function (c) { return c && ITEMS[c.code]; });
+        }
+      } catch (e) {}
+    }
+    return s;
+  }
+  function saveState() {
+    STATE_NUMS.forEach(function (k) { lsSet(k, String(state[k])); });
+    ITEM_CODES.forEach(function (code) { lsSet('count.' + code, String(state.counts[code] || 0)); });
+    lsSet('cards', JSON.stringify(state.cards));
+  }
+  var state = loadState();
 
   /* ---------- tabs (V.1 MainScreen bottom navigation) ---------- */
   function setTab(name) {
@@ -691,10 +1047,342 @@ img{display:block}
   });
   $('#voucherSeeAll').addEventListener('click', function () { setRedeemSub('daily'); setTab('redeem'); });
 
-  /* ---------- camera overlay ---------- */
-  $('#navCam').addEventListener('click', function () { $('#cameraScreen').hidden = false; });
-  $('#camClose').addEventListener('click', function () { $('#cameraScreen').hidden = true; });
-  $('#camShoot').addEventListener('click', function () { toast('사진 촬영 · ' + OOS); });
+  /* ---------- RED BOOTS GO V.2 Step 1 : 촬영 → AI 검수 → 에코카드 ---------- */
+  var QUALITY = {
+    basic: { score: 2.0, tier: 'basic', mult: 1, passN: 1 },
+    good: { score: 3.5, tier: 'good', mult: 1.2, passN: 2 },
+    excellent: { score: 5.0, tier: 'excellent', mult: 1.5, passN: 99 }
+  };
+  var TIER_LABEL = { basic: 'BASIC', good: 'GOOD', excellent: 'EXCELLENT' };
+  var TIER_PERK = {
+    basic: '기본 참여 인정 · 기본 에코카드 + 기본 포인트',
+    good: '감성 시화 에코카드 · 표준 Boot + 일반 바우처 응모/적립',
+    excellent: '스페셜 에코카드(감사 도장) · 보너스 Boot + 우선 바우처 보상'
+  };
+  var cam = { step: 1, mode: 'shoot', quality: 'good', code: null, photo: null, photoName: '', pending: null, claimed: false, timers: [], scanning: false };
+
+  function sampleGrid() {
+    $('#sampleGrid').innerHTML = ITEM_CODES.map(function (code) {
+      var it = ITEMS[code];
+      return '<button class="sample-item" data-code="' + code + '" type="button" aria-pressed="false">' +
+        '<img src="' + it.icon + '" alt=""><b>' + it.name + '</b><span>기본 ' + it.base + ' Boot</span></button>';
+    }).join('');
+  }
+
+  function updateCamPreview() {
+    var hasPhoto = !!cam.photo;
+    var it = cam.code ? ITEMS[cam.code] : null;
+    $('#camPreviewEmpty').hidden = hasPhoto || !!it;
+    $('#camPreviewPhoto').hidden = !hasPhoto;
+    if (hasPhoto) $('#camPreviewPhoto').src = cam.photo;
+    var sp = $('#camPreviewSample');
+    sp.hidden = hasPhoto || !it;
+    if (!hasPhoto && it) {
+      $('#camPreviewSampleIcon').src = it.icon;
+      var nameEl = $('#camPreviewSampleName');
+      nameEl.textContent = it.name + ' · 기본 ' + it.base + ' Boot';
+      nameEl.style.color = it.palette.ink;
+      sp.style.setProperty('--s1', it.palette.c1);
+      sp.style.setProperty('--s2', it.palette.c2);
+    }
+    $('#clearPhoto').hidden = !hasPhoto;
+    $$('#sampleGrid .sample-item').forEach(function (b) {
+      var on = b.dataset.code === cam.code;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    $('#camShootLabel').textContent = (hasPhoto || it) ? (hasPhoto && !it ? 'AI 자동 판별로 검수 시작' : 'AI 검수 시작') : '품목 선택 후 시작';
+  }
+
+  function setCamStep(n) {
+    cam.step = n;
+    $$('.cam-step-view').forEach(function (v) { v.hidden = v.dataset.stepView !== String(n); });
+    $$('#stepBar .step-item').forEach(function (x) {
+      var k = Number(x.dataset.step);
+      x.classList.toggle('active', k === n);
+      x.classList.toggle('done', k < n);
+    });
+    var sc = n === 1 ? $('#camStep1Scroll') : n === 2 ? $('#camStep2Scroll') : $('#camStep3Scroll');
+    if (sc) sc.scrollTop = 0;
+  }
+
+  function clearScanTimers() { cam.timers.forEach(clearTimeout); cam.timers = []; cam.scanning = false; }
+
+  function guessCode(name) {
+    var s = String(name || 'photo'), h = 0;
+    for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+    return ITEM_CODES[h % ITEM_CODES.length];
+  }
+
+  function setScanSteps(idx) {
+    $$('#scanSteps .scan-step').forEach(function (el, i) {
+      el.classList.toggle('on', i === idx);
+      el.classList.toggle('done', i < idx || idx === 3);
+    });
+  }
+
+  function startInspection() {
+    if (!cam.photo && !cam.code) { toast('샘플 품목을 선택하거나 사진을 올려 주세요'); return; }
+    var code = cam.code || guessCode(cam.photoName);
+    var auto = !cam.code;
+    var it = ITEMS[code];
+    var q = QUALITY[cam.quality];
+    var passN = q.tier === 'excellent' ? it.checks.length : q.passN;
+    var checks = it.checks.map(function (c, i) {
+      return { key: c.key, label: c.label, passed: i < passN, note: i < passN ? c.pass : c.fail };
+    });
+    var tip = q.tier === 'excellent' ? it.tipExcellent : q.tier === 'good' ? it.tipGood : it.tipBasic;
+    cam.pending = {
+      code: code, auto: auto, tier: q.tier, score: q.score, mult: q.mult, base: it.base,
+      boot: Math.round(it.base * q.mult), checks: checks, tip: tip, ts: Date.now(), photo: cam.photo || ''
+    };
+    cam.claimed = false;
+
+    var stage = $('#scanStage');
+    stage.hidden = false;
+    stage.classList.toggle('is-photo', !!cam.photo);
+    stage.style.background = cam.photo ? '' : 'linear-gradient(150deg,' + it.palette.c1 + ',' + it.palette.c2 + ')';
+    $('#scanImg').src = cam.photo || it.icon;
+    $('#resWrap').hidden = true;
+    $('#resWrap').innerHTML = '';
+    setScanSteps(-1);
+    $('#scanCaption').hidden = false;
+    setCamStep(2);
+    clearScanTimers();
+    cam.scanning = true;
+    cam.timers.push(setTimeout(function () { setScanSteps(0); }, 40));
+    cam.timers.push(setTimeout(function () { setScanSteps(1); }, 480));
+    cam.timers.push(setTimeout(function () { setScanSteps(2); }, 960));
+    cam.timers.push(setTimeout(function () { finishScan(); }, 1400));
+  }
+
+  function finishScan() {
+    cam.scanning = false;
+    setScanSteps(3);
+    $('#scanStage').hidden = true;
+    $('#scanCaption').hidden = true;
+    renderResult();
+    $('#resWrap').hidden = false;
+    $('#camStep2Scroll').scrollTop = 0;
+  }
+
+  function renderResult() {
+    var r = cam.pending, it = ITEMS[r.code];
+    var stars = '', rounded = Math.round(r.score);
+    for (var i = 1; i <= 5; i++) stars += '<span' + (i <= rounded ? ' class="on"' : '') + '>★</span>';
+    var passCount = r.checks.filter(function (c) { return c.passed; }).length;
+    var checksHTML = r.checks.map(function (c) {
+      return '<li class="' + (c.passed ? 'pass' : 'fail') + '"><span class="chk">' + (c.passed ? '✓' : '!') + '</span>' +
+        '<div><b>' + c.label + '</b><p>' + c.note + '</p></div></li>';
+    }).join('');
+    $('#resWrap').innerHTML =
+      '<div class="res-card tier-' + r.tier + '" id="resCard">' +
+        '<div class="res-head">' +
+          '<span class="res-thumb' + (r.photo ? '' : ' sample') + '"' + (r.photo ? '' : ' style="background:' + it.palette.c1 + '"') + '><img src="' + (r.photo || it.icon) + '" alt=""></span>' +
+          '<div class="res-title"><b>' + it.name + ' <span>(' + it.en + ')</span></b>' +
+            '<span class="res-sub">' + (r.auto ? 'AI 자동 판별' : '선택 품목') + ' · 체크 ' + passCount + '/' + r.checks.length + '</span></div>' +
+          '<span class="tier-badge ' + r.tier + '">' + TIER_LABEL[r.tier] + '</span>' +
+        '</div>' +
+        '<div class="res-score-row"><span class="res-score">' + r.score.toFixed(1) + '</span><span class="stars">' + stars + '</span><span class="res-score-cap">/ 5.0</span></div>' +
+        '<ul class="res-checks">' + checksHTML + '</ul>' +
+        '<div class="res-tip"><div><b>AI 코칭 팁</b><p>' + r.tip + '</p></div></div>' +
+        '<div class="res-calc"><span>기본 ' + r.base + ' Boot × ' + r.mult + ' (' + TIER_LABEL[r.tier] + ')</span><b>+' + r.boot + ' Boot</b></div>' +
+        '<div class="res-note">샘플 시뮬레이션 · 실제 비전 AI 연동 전</div>' +
+        '<button class="btn-primary" id="toCardBtn" type="button">에코카드 보기</button>' +
+        '<button class="btn-ghost" id="resRetakeBtn" type="button" style="margin-top:8px">다시 찍기</button>' +
+      '</div>';
+    $('#toCardBtn').addEventListener('click', function () { setCamStep(3); renderEcoCard(); });
+    $('#resRetakeBtn').addEventListener('click', retake);
+  }
+
+  function retake() {
+    clearScanTimers();
+    cam.pending = null;
+    cam.claimed = false;
+    cam.photo = null;
+    cam.photoName = '';
+    $('#photoInput').value = '';
+    updateCamPreview();
+    setCamStep(1);
+  }
+
+  function pad2(n) { return ('0' + n).slice(-2); }
+
+  function renderEcoCard() {
+    var r = cam.pending, it = ITEMS[r.code], p = it.palette;
+    var d = new Date(r.ts);
+    var dateStr = d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate());
+    var seal = r.tier === 'excellent' ? '<div class="eco-seal"><span>THANK</span><b>감사 도장</b><span>YOU</span></div>' : '';
+    $('#ecoCardWrap').innerHTML =
+      '<div class="eco-card tier-' + r.tier + '" data-code="' + r.code + '" id="ecoCard" style="--c1:' + p.c1 + ';--c2:' + p.c2 + ';--ink:' + p.ink + ';--deep:' + p.deep + '">' +
+        '<div class="eco-pattern"></div>' +
+        '<div class="eco-head"><span>RED BOOTS · ECO CARD</span><span>' + dateStr + '</span></div>' +
+        '<div class="eco-art"><span class="eco-ripple r1"></span><span class="eco-ripple r2"></span><span class="eco-art-icon"><img src="' + it.icon + '" alt=""></span></div>' +
+        '<div class="eco-poem"><span class="eco-poem-title">' + it.verseTitle + '</span><p>' + it.verse[0] + '<br>' + it.verse[1] + '</p></div>' +
+        seal +
+        '<div class="eco-foot">' +
+          '<div class="eco-user"><span class="eco-avatar"><img src="assets/img/top_3_avatar.png" alt=""></span>' +
+            '<div><b>에코 덩어리</b><span>' + it.name + ' · ' + it.en + '</span></div></div>' +
+          '<div class="eco-right"><span class="eco-score">★ ' + r.score.toFixed(1) + '<em>' + TIER_LABEL[r.tier] + '</em></span>' +
+            '<span class="eco-boot"><img src="assets/img/coin.png" alt="">+' + r.boot + ' Boot</span></div>' +
+        '</div>' +
+        '<div class="eco-foot-note">샘플 시뮬레이션 · 실제 비전 AI 연동 전</div>' +
+      '</div>';
+    $('#ecoPerk').innerHTML = '<b>' + TIER_LABEL[r.tier] + ' 등급 혜택</b><span>' + TIER_PERK[r.tier] + '</span>';
+    var claim = $('#claimBtn');
+    claim.disabled = false;
+    claim.textContent = '보상 받고 홈에 반영';
+  }
+
+  function claimReward() {
+    if (!cam.pending || cam.claimed) return;
+    cam.claimed = true;
+    var r = cam.pending;
+    state.coin += r.boot;
+    state.dailyTotal = Math.min(150, state.dailyTotal + r.boot);
+    state.avail = Math.max(0, 150 - state.dailyTotal);
+    state.counts[r.code] = (state.counts[r.code] || 0) + 1;
+    var card = { id: 'eco-' + r.ts, code: r.code, tier: r.tier, score: r.score, base: r.base, mult: r.mult, boot: r.boot, ts: r.ts, likes: 0, liked: false };
+    state.cards.unshift(card);
+    saveState();
+    $('#cameraScreen').hidden = true;
+    setTab('home');
+    $('#homeScroll').scrollTop = 0;
+    renderCore(r.code);
+    renderFeeds();
+    var el = document.querySelector('#homePosts .post[data-id="' + card.id + '"]');
+    if (el) el.classList.add('fresh');
+    var dev = $('#device').getBoundingClientRect();
+    var ea = $('#earthArea').getBoundingClientRect();
+    flyCoinFrom(ea.left + ea.width / 2 - dev.left - 12, ea.top + ea.height / 2 - dev.top - 12, null);
+    var bonus = r.tier === 'excellent' ? ' · 우선 바우처 보상 대상!' : r.tier === 'good' ? ' · 일반 바우처 응모 완료' : '';
+    toast('+' + r.boot + ' Boot 적립! 홈에 반영됐어요' + bonus);
+  }
+
+  function roundRect(c, x, y, w, h, r) {
+    c.beginPath(); c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
+  }
+
+  function saveEcoCard() {
+    if (!cam.pending) return;
+    var r = cam.pending, it = ITEMS[r.code], p = it.palette;
+    var W = 720, H = 960;
+    var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    var c = cv.getContext('2d');
+    var KR = '"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+    var g = c.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, p.c1); g.addColorStop(1, p.c2);
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    c.save(); c.globalAlpha = 0.18; c.fillStyle = '#fff';
+    c.beginPath(); c.arc(90, 130, 120, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(650, 790, 160, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(610, 170, 42, 0, Math.PI * 2); c.fill();
+    c.restore();
+    c.fillStyle = p.ink; c.globalAlpha = 0.82; c.textBaseline = 'middle';
+    c.font = '800 22px Manrope, sans-serif';
+    c.textAlign = 'left'; c.fillText('RED BOOTS · ECO CARD', 56, 72);
+    var d = new Date(r.ts);
+    c.textAlign = 'right'; c.fillText(d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()), W - 56, 72);
+    c.globalAlpha = 1;
+    c.beginPath(); c.arc(W / 2, 296, 118, 0, Math.PI * 2); c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 3; c.stroke();
+    c.beginPath(); c.arc(W / 2, 296, 92, 0, Math.PI * 2); c.fillStyle = 'rgba(255,255,255,.88)'; c.fill();
+    c.textAlign = 'center'; c.fillStyle = p.ink;
+    c.font = '800 26px Manrope, ' + KR;
+    var tw = c.measureText(it.verseTitle).width + 48;
+    roundRect(c, W / 2 - tw / 2, 454, tw, 46, 23); c.fillStyle = 'rgba(255,255,255,.58)'; c.fill();
+    c.fillStyle = p.ink;
+    c.fillText(it.verseTitle, W / 2, 478);
+    c.font = '800 44px ' + KR;
+    c.fillText(it.verse[0], W / 2, 566);
+    c.fillText(it.verse[1], W / 2, 628);
+    roundRect(c, 48, 800, W - 96, 92, 24); c.fillStyle = 'rgba(255,255,255,.66)'; c.fill();
+    c.fillStyle = p.ink;
+    c.textAlign = 'left'; c.fillStyle = p.ink;
+    c.font = '800 28px ' + KR;
+    c.fillText('에코 덩어리', 76, 834);
+    c.globalAlpha = 0.78; c.font = '700 20px Manrope, ' + KR;
+    c.fillText(it.name + ' · ' + it.en, 76, 866); c.globalAlpha = 1;
+    c.textAlign = 'right';
+    c.font = '800 26px Manrope, ' + KR;
+    c.fillText('★ ' + r.score.toFixed(1) + ' ' + TIER_LABEL[r.tier], W - 76, 832);
+    c.font = '800 30px Manrope, ' + KR; c.fillStyle = p.deep;
+    c.fillText('+' + r.boot + ' Boot', W - 76, 866);
+    c.textAlign = 'center'; c.globalAlpha = 0.7; c.fillStyle = p.ink;
+    c.font = '700 16px Manrope, ' + KR;
+    c.fillText('샘플 시뮬레이션 · 실제 비전 AI 연동 전', W / 2, 926);
+    c.globalAlpha = 1;
+    var finish = function () {
+      try {
+        cv.toBlob(function (blob) {
+          if (!blob) { toast('카드 저장을 준비하지 못했어요'); return; }
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url; a.download = 'redboots-ecocard-' + r.code + '-' + r.tier + '.png';
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+          toast('에코카드를 PNG 이미지로 저장했어요');
+        }, 'image/png');
+      } catch (err) { toast('카드 저장을 준비하지 못했어요'); }
+    };
+    var icon = new Image();
+    icon.onload = function () { try { c.drawImage(icon, W / 2 - 48, 250, 96, 92); } catch (e) {} finish(); };
+    icon.onerror = finish;
+    icon.src = it.icon;
+  }
+
+  $('#sampleGrid').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.sample-item') : null;
+    if (!b) return;
+    cam.code = b.dataset.code;
+    updateCamPreview();
+  });
+  $$('#qualityPills .q-pill').forEach(function (b) {
+    b.addEventListener('click', function () {
+      cam.quality = b.dataset.q;
+      $$('#qualityPills .q-pill').forEach(function (x) {
+        var on = x === b;
+        x.classList.toggle('active', on);
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    });
+  });
+  $('#pickPhotoBtn').addEventListener('click', function () { $('#photoInput').click(); });
+  $('#photoInput').addEventListener('change', function (e) {
+    var f = e.target.files && e.target.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      cam.photo = String(reader.result);
+      cam.photoName = f.name || 'photo';
+      cam.code = null;
+      $('#photoInput').value = '';
+      updateCamPreview();
+    };
+    reader.readAsDataURL(f);
+  });
+  $('#clearPhoto').addEventListener('click', function () { cam.photo = null; cam.photoName = ''; updateCamPreview(); });
+  $('#camShoot').addEventListener('click', startInspection);
+  $('#claimBtn').addEventListener('click', claimReward);
+  $('#saveCardBtn').addEventListener('click', saveEcoCard);
+  $('#retakeBtn').addEventListener('click', retake);
+
+  $('#navCam').addEventListener('click', function () {
+    clearScanTimers();
+    cam.photo = null; cam.photoName = ''; cam.code = null; cam.pending = null; cam.claimed = false;
+    cam.quality = 'good';
+    $$('#qualityPills .q-pill').forEach(function (x) {
+      var on = x.dataset.q === 'good';
+      x.classList.toggle('active', on);
+      x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    $('#photoInput').value = '';
+    updateCamPreview();
+    setCamStep(1);
+    $('#cameraScreen').hidden = false;
+  });
+  $('#camClose').addEventListener('click', function () { clearScanTimers(); $('#cameraScreen').hidden = true; });
   $$('.cam-tab').forEach(function (b) {
     b.addEventListener('click', function () {
       $$('.cam-tab').forEach(function (x) {
@@ -791,13 +1479,10 @@ img{display:block}
     setTimeout(function () { heroBtn.classList.remove('jump'); flyCoin(); }, 95);
   });
 
-  function flyCoin() {
+  function flyCoinFrom(sx, sy, onDone) {
     var dev = $('#device').getBoundingClientRect();
-    var h = heroBtn.getBoundingClientRect();
     var c = $('#coinQty').getBoundingClientRect();
     var size = 24;
-    var sx = h.left + h.width / 2 - dev.left - size / 2;
-    var sy = h.top + h.height / 2 - dev.top - size / 2;
     var dx = (c.left + c.width / 2 - dev.left - size / 2) - sx;
     var dy = (c.top + c.height / 2 - dev.top - size / 2) - sy;
     var coin = document.createElement('img');
@@ -808,7 +1493,7 @@ img{display:block}
     coin.style.top = sy + 'px';
     $('#device').appendChild(coin);
     var done = false;
-    function finish() { if (done) return; done = true; busy = false; coin.remove(); earnOne(); }
+    function finish() { if (done) return; done = true; coin.remove(); if (onDone) onDone(); }
     if (coin.animate) {
       var anim = coin.animate([
         { transform: 'translate(0,0) scale(1.15)', opacity: 1 },
@@ -821,47 +1506,65 @@ img{display:block}
     }
   }
 
+  function flyCoin() {
+    var dev = $('#device').getBoundingClientRect();
+    var h = heroBtn.getBoundingClientRect();
+    var size = 24;
+    var sx = h.left + h.width / 2 - dev.left - size / 2;
+    var sy = h.top + h.height / 2 - dev.top - size / 2;
+    flyCoinFrom(sx, sy, function () { busy = false; earnOne(); });
+  }
+
   function earnOne() {
     if (state.avail <= 0) return;
     state.avail -= 1; state.dailyTotal += 1; state.coin += 1; state.taps += 1;
-    $('#coinQty').textContent = fmt(state.coin);
-    var availEl = $('#earthAvail');
-    if (state.dailyTotal >= 150) {
-      state.dailyTotal = 150; state.avail = 0;
-      availEl.textContent = '임무 완료';
-      availEl.classList.add('done');
-      $('#earthBooth').hidden = true;
-    } else {
-      availEl.textContent = String(state.avail);
-    }
-    applyLevel();
     if (state.taps % 11 === 0) toast('보상형 광고 시청 · ' + OOS);
+    saveState();
+    renderCore();
   }
 
   /* ---------- 6 recycle material counters (TrashType) ---------- */
-  var WASTES = [
-    { code: 'box_paper', name: '박스 및 종이', pts: 15, icon: 'assets/icons/box_ic_v2.svg', count: 3 },
-    { code: 'glass', name: '유리 (병)', pts: 10, icon: 'assets/icons/glass_ic_v2.svg', count: 1 },
-    { code: 'bottle', name: '플라스틱 (PET)', pts: 50, icon: 'assets/icons/bottle_ic_v2.svg', count: 4 },
-    { code: 'can', name: '캔', pts: 70, icon: 'assets/icons/can_ic_v2.svg', count: 2 },
-    { code: 'bag', name: '플라스틱 봉투', pts: 5, icon: 'assets/icons/plastic_bag_ic_v2.svg', count: 0 },
-    { code: 'box_foam', name: '스티로폼', pts: 20, icon: 'assets/icons/paper_box_ic_v2.svg', count: 1 }
-  ];
+  var WASTES = ITEM_CODES.map(function (code) {
+    var it = ITEMS[code];
+    return { code: code, name: it.name, waste: it.waste, pts: it.base, icon: it.icon };
+  });
   var countersEl = $('#counters');
-  countersEl.innerHTML = WASTES.map(function (w) {
-    var badge = w.count !== 0 ? '<span class="counter-badge">' + w.count + '</span>' : '';
-    return '<button class="counter" data-code="' + w.code + '" aria-label="' + w.name + ' ' + w.count + '개">' +
-      '<span class="counter-box"><span class="counter-icon"><img src="' + w.icon + '" alt="">' + badge + '</span>' +
-      '<span class="counter-tip">' + w.name + ' · 1개당 ' + w.pts + ' 부츠</span></span></button>';
-  }).join('');
+  function renderCounters(bumpCode) {
+    countersEl.innerHTML = WASTES.map(function (w) {
+      var n = state.counts[w.code] || 0;
+      var badge = n !== 0 ? '<span class="counter-badge' + (bumpCode === w.code ? ' bump' : '') + '">' + n + '</span>' : '';
+      return '<button class="counter" data-code="' + w.code + '" aria-label="' + w.name + ' ' + n + '개">' +
+        '<span class="counter-box"><span class="counter-icon"><img src="' + w.icon + '" alt="">' + badge + '</span>' +
+        '<span class="counter-tip">' + w.waste + ' · 1개당 ' + w.pts + ' 부츠</span></span></button>';
+    }).join('');
+  }
   countersEl.addEventListener('click', function (e) {
-    var c = e.target.closest('.counter');
+    var c = e.target.closest ? e.target.closest('.counter') : null;
     if (!c) return;
     var wasOpen = c.classList.contains('show');
     $$('.counter').forEach(function (x) { x.classList.remove('show'); });
     if (!wasOpen) c.classList.add('show');
     e.stopPropagation();
   });
+
+  function renderCore(bumpCode) {
+    $('#coinQty').textContent = fmt(state.coin);
+    $('#ticketQty').textContent = fmt(state.ticket);
+    $('#rankQty').textContent = fmt(state.rank);
+    var availEl = $('#earthAvail');
+    if (state.dailyTotal >= 150) {
+      availEl.textContent = '임무 완료'; availEl.classList.add('done'); $('#earthBooth').hidden = true;
+    } else {
+      availEl.textContent = String(state.avail); availEl.classList.remove('done'); $('#earthBooth').hidden = false;
+    }
+    applyLevel();
+    renderCounters(bumpCode);
+  }
+
+  function renderState(bumpCode) {
+    renderCore(bumpCode);
+    renderFeeds();
+  }
 
   /* ---------- mobile gift voucher categories (sample) ---------- */
   var VOUCHERS = [
@@ -898,7 +1601,55 @@ img{display:block}
     { id: 'p5', name: '에코민지', addr: '서울특별시 마포구', time: '2일 전', img: 'assets/img/people_playing_img.png', avatar: 'assets/img/top_1_avatar.png', isNew: false, seen: true, likes: 9, comments: 2, liked: false },
     { id: 'p6', name: '호치민 그린', addr: '호치민시 1군', time: '2일 전', img: 'assets/img/bg_ranking.png', avatar: 'assets/img/top_2_avatar.png', isNew: false, seen: false, likes: 14, comments: 0, liked: false }
   ];
+  function relTime(ts) {
+    var diff = Math.max(0, Date.now() - ts);
+    var m = Math.floor(diff / 60000);
+    if (m < 1) return '방금 전';
+    if (m < 60) return m + '분 전';
+    var h = Math.floor(m / 60);
+    if (h < 24) return h + '시간 전';
+    var d = new Date(ts);
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+  }
+
+  function cardToPost(c) {
+    return { id: c.id, name: '에코 덩어리', addr: '대한민국, 서울', time: relTime(c.ts), isNew: true, seen: false,
+             likes: c.likes || 0, comments: 0, liked: !!c.liked, card: c };
+  }
+
+  function cardPostHTML(p) {
+    var c = p.card, it = ITEMS[c.code], pal = it.palette;
+    var heart = p.liked ? 'heroicoin_heart_ic' : 'heroicoin_heart_outline_ic';
+    return '<article class="post eco-post" data-id="' + p.id + '">' +
+      '<button class="post-img-wrap eco-thumb" data-oos="게시글 상세" aria-label="에코카드 게시글" ' +
+        'style="background:linear-gradient(155deg,' + pal.c1 + ',' + pal.c2 + ')">' +
+        '<span class="post-tags"><span class="tag-new"><img src="assets/icons/ic_new.png" alt="NEW"></span></span>' +
+        '<span class="eco-thumb-badge" style="color:' + pal.ink + '">' + TIER_LABEL[c.tier] + ' · ★' + c.score.toFixed(1) + '</span>' +
+        '<img class="eco-thumb-icon" src="' + it.icon + '" alt="">' +
+        '<span class="eco-thumb-poem" style="color:' + pal.ink + '">' + it.verseTitle + '</span>' +
+        '<span class="eco-thumb-verse" style="color:' + pal.ink + '">' + it.verse[0] + '<br>' + it.verse[1] + '</span>' +
+        '<span class="eco-thumb-boot" style="background:' + pal.deep + '">+' + c.boot + ' Boot</span>' +
+      '</button>' +
+      '<div class="post-bottom">' +
+        '<div class="post-meta-row">' +
+          '<div class="post-author-block">' +
+            '<div class="post-author"><img class="post-avatar" src="assets/img/top_3_avatar.png" alt="">' +
+              '<div class="post-author-txt"><div class="post-name">' + p.name + '</div><div class="post-time">' + p.time + '</div></div></div>' +
+            '<div class="post-addr">' + p.addr + '</div>' +
+          '</div>' +
+          '<button class="post-more" data-oos="게시글 더보기" aria-label="더보기"><svg class="ic"><use href="#i-browse_ic"/></svg></button>' +
+        '</div>' +
+        '<div class="post-actions">' +
+          '<button class="act act-like' + (p.liked ? ' liked' : '') + '" data-like="' + p.id + '" aria-pressed="' + (p.liked ? 'true' : 'false') + '" aria-label="좋아요">' +
+            '<svg class="ic s16"><use href="#i-' + heart + '"/></svg><span>' + p.likes + '</span></button>' +
+          '<button class="act act-comment" data-oos="댓글" aria-label="댓글"><svg class="ic s16"><use href="#i-chat_ic"/></svg><span>' + p.comments + '</span></button>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }
+
   function postHTML(p) {
+    if (p.card) return cardPostHTML(p);
     var tags = '';
     if (p.isNew) tags += '<span class="tag-new"><img src="assets/icons/ic_new.png" alt="NEW"></span>';
     if (p.seen) tags += '<span class="tag-seen"><img src="assets/icons/ic_eye.png" alt="읽음"></span>';
@@ -926,16 +1677,27 @@ img{display:block}
     '</article>';
   }
   function renderPosts(el, list) { el.innerHTML = list.map(postHTML).join(''); }
-  renderPosts($('#homePosts'), POSTS.slice(0, 4));
-  renderPosts($('#totPosts'), POSTS);
+  function renderFeeds() {
+    var cards = state.cards.map(cardToPost);
+    renderPosts($('#homePosts'), cards.concat(POSTS.slice(0, 4)));
+    renderPosts($('#totPosts'), cards.concat(POSTS));
+  }
+
+  function findPost(id) {
+    var p = POSTS.filter(function (x) { return x.id === id; })[0];
+    if (p) return p;
+    var c = state.cards.filter(function (x) { return x.id === id; })[0];
+    return c || null;
+  }
 
   document.addEventListener('click', function (e) {
     var btn = e.target.closest ? e.target.closest('.act-like') : null;
     if (!btn) return;
-    var p = POSTS.filter(function (x) { return x.id === btn.dataset.like; })[0];
+    var p = findPost(btn.dataset.like);
     if (!p) return;
     p.liked = !p.liked;
-    p.likes += p.liked ? 1 : -1;
+    p.likes = (p.likes || 0) + (p.liked ? 1 : -1);
+    if (p.ts !== undefined) saveState();
     btn.classList.toggle('liked', p.liked);
     btn.setAttribute('aria-pressed', p.liked ? 'true' : 'false');
     btn.innerHTML = '<svg class="ic s16"><use href="#i-' + (p.liked ? 'heroicoin_heart_ic' : 'heroicoin_heart_outline_ic') + '"/></svg><span>' + p.likes + '</span>';
@@ -1007,6 +1769,11 @@ img{display:block}
       $$('.counter').forEach(function (x) { x.classList.remove('show'); });
     }
   });
+
+  /* ---------- V.2 Step 1 init ---------- */
+  sampleGrid();
+  updateCamPreview();
+  renderState();
 })();
 </script>
 </body>
