@@ -512,42 +512,85 @@ img{display:block}
 .sheet-btn:active{background:var(--red700)}
 .press:active{opacity:.8}
 
-/* ---------- recycling guide pop-under (bottom sheet) ---------- */
-.guide-backdrop{position:absolute;inset:0;z-index:85;background:rgba(10,13,18,.5);display:flex;align-items:flex-end;animation:guide-fade .2s ease-out}
+/* ---------- 분리배출 가이드 풀스크린 레이어 (V.2.3 — guide_fullscreen_bottle.html 시안) ---------- */
+.guide-backdrop{position:absolute;inset:0;z-index:85;background:#F6F8F7;display:flex;flex-direction:column;animation:guide-fade .2s ease-out}
 @keyframes guide-fade{from{opacity:0}to{opacity:1}}
-.guide-sheet{width:100%;max-height:84%;background:#fff;border-radius:22px 22px 0 0;display:flex;flex-direction:column;padding:8px 18px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -12px 36px rgba(10,13,18,.25);animation:guide-up .28s cubic-bezier(.2,.8,.2,1)}
-@keyframes guide-up{from{transform:translateY(100%)}to{transform:translateY(0)}}
-.guide-grip{width:40px;height:4px;border-radius:2px;background:var(--grey200);margin:0 auto 12px;flex:none}
-.guide-head{display:flex;align-items:center;gap:10px;flex:none}
-.guide-ic{width:44px;height:44px;border-radius:12px;background:var(--red50);display:flex;align-items:center;justify-content:center;flex:none}
-.guide-ic img{width:28px;height:27px}
-.guide-title{flex:1;min-width:0}
-.guide-title b{display:block;font-size:17px;line-height:22px;font-weight:800;color:var(--grey900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.guide-title b span{font-size:12px;font-weight:600;color:var(--grey400);margin-left:4px}
-.guide-title em{display:block;font-style:normal;font-size:11px;line-height:15px;font-weight:700;color:var(--grey500);margin-top:1px}
-.guide-boot{flex:none;padding:5px 10px;border-radius:999px;background:var(--red50);color:var(--red700);font-size:11px;line-height:14px;font-weight:800;white-space:nowrap}
-.guide-close{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:var(--grey100);color:var(--grey700);display:flex;align-items:center;justify-content:center;padding:0}
-.guide-close:active{background:var(--grey200)}
-.guide-close .ic{width:16px;height:16px}
-.guide-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;margin-top:14px;padding-bottom:2px;scrollbar-width:none}
-.guide-body::-webkit-scrollbar{display:none}
-.guide-sub{display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px;font-weight:800;color:var(--grey900);margin:0 0 8px}
-.guide-sub i{display:inline-block;width:3px;height:12px;border-radius:2px;background:var(--red600)}
-.guide-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;counter-reset:guide}
-.guide-steps li{counter-increment:guide;display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--grey50);border:1px solid var(--grey100)}
-.guide-steps li::before{content:counter(guide);flex:none;width:22px;height:22px;border-radius:50%;background:var(--red600);color:#fff;font-size:11px;line-height:22px;font-weight:800;text-align:center;margin-top:1px}
-.guide-steps li .gs-body{flex:1;min-width:0}
-.guide-steps li b{display:block;font-size:13px;line-height:18px;font-weight:800;color:var(--grey900);word-break:keep-all}
-.guide-steps li p{margin:2px 0 0;font-size:12px;line-height:17px;color:var(--grey600);font-weight:500;word-break:keep-all}
-.guide-note{margin-top:8px;padding:8px 11px;border-radius:10px;background:#FFF8E6;border:1px solid #FFE2A8;font-size:11px;line-height:16px;color:#7A4A00;font-weight:600;word-break:keep-all}
-.guide-common{margin-top:10px;padding:9px 12px;border-radius:10px;background:var(--grey50);font-size:12px;line-height:17px;color:var(--grey700);font-weight:700;text-align:center;letter-spacing:-.1px}
-.guide-common b{color:var(--red700);font-weight:800}
-.guide-actions{flex:none;display:flex;gap:8px;margin-top:14px}
-.guide-btn{flex:1;height:48px;border-radius:12px;font-size:15px;line-height:20px;font-weight:800;padding:0 10px}
-.guide-btn.ghost{border:1px solid var(--grey200);background:var(--white);color:var(--grey700)}
-.guide-btn.ghost:active{background:var(--grey50)}
-.guide-btn.primary{border:0;background:var(--red600);color:#fff;box-shadow:0 4px 12px rgba(255,44,32,.25)}
-.guide-btn.primary:active{background:var(--red700)}
+.guide-screen{width:100%;height:100%;max-width:100%;display:flex;flex-direction:column;background:#F6F8F7;overflow:hidden;overscroll-behavior-x:none;touch-action:pan-y}
+.guide-topbar{height:54px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#FFFFFF;border-bottom:1px solid #ECEFEE;flex:none}
+.guide-brand{display:flex;align-items:center;gap:7px;min-width:0}
+.guide-brand-dot{width:10px;height:10px;border-radius:50%;background:#E3211D;flex:none}
+.guide-top-title{font-size:16px;line-height:22px;font-weight:800;letter-spacing:-.3px;white-space:nowrap;color:#161A1D}
+.guide-top-sub{font-size:11px;line-height:14px;font-weight:700;color:#2A7DE1;background:#EBF4FF;padding:3px 8px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}
+.guide-top-close{flex:none;width:32px;height:32px;border-radius:50%;background:#F1F3F2;border:0;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1;color:#444B50;font-weight:700;padding:0}
+.guide-top-close:active{background:#E4E8E6}
+.guide-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:none;touch-action:pan-y;scrollbar-width:none}
+.guide-scroll::-webkit-scrollbar{display:none}
+.guide-detail{padding:10px 14px 8px;display:flex;flex-direction:column;gap:9px}
+/* hero card */
+.guide-hero{background:#FFFFFF;border-radius:18px;padding:9px;box-shadow:0 4px 14px rgba(0,0,0,.045);border:1px solid #EAEFED}
+.guide-hero-img{position:relative;width:100%;height:164px;border-radius:13px;overflow:hidden;background:#EAEFEF}
+.guide-hero-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.06)}
+.guide-badge-perfect{position:absolute;top:10px;left:10px;background:rgba(27,138,69,.94);color:#FFFFFF;font-size:11px;line-height:14px;font-weight:800;padding:5px 10px;border-radius:999px;letter-spacing:-.1px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.guide-badge-boot{position:absolute;bottom:10px;right:10px;background:rgba(22,26,29,.86);color:#FFD166;font-size:11.5px;line-height:15px;font-weight:800;padding:5px 10px;border-radius:999px}
+.guide-hero-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 4px 1px}
+.guide-hero-name{font-size:17px;line-height:22px;font-weight:800;letter-spacing:-.3px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#161A1D}
+.guide-hero-name span{font-size:12px;font-weight:600;color:#6B757C;margin-left:5px}
+.guide-hero-base{flex:none;font-size:11.5px;line-height:15px;font-weight:700;color:#E3211D;background:#FDECEA;padding:4px 9px;border-radius:999px;white-space:nowrap}
+/* section card */
+.guide-sec{background:#FFFFFF;border-radius:18px;padding:11px 12px 10px;box-shadow:0 3px 12px rgba(0,0,0,.035);border:1px solid #EAEFED}
+.guide-sec-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:9px}
+.guide-sec-title{font-size:13.5px;line-height:18px;font-weight:800;color:#161A1D;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.guide-sec-pill{font-size:10.5px;line-height:13px;font-weight:700;color:#1B8A45;background:#E8F6ED;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.guide-sec-pill.blue{color:#2A7DE1;background:#EBF4FF}
+/* principle step cards */
+.guide-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.guide-cards.col3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.guide-card{background:#F6FAF7;border:1px solid #DDECE2;border-radius:13px;padding:8px 3px 7px;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;min-width:0}
+.guide-card-num{width:18px;height:18px;border-radius:50%;background:#1B8A45;color:#FFF;font-size:10.5px;line-height:18px;font-weight:800;text-align:center;margin-bottom:5px}
+.guide-card-ic{width:34px;height:34px;margin-bottom:5px;flex:none}
+.guide-card-lbl{font-size:11.5px;line-height:15px;font-weight:800;color:#161A1D;letter-spacing:-.2px;margin-bottom:2px;white-space:nowrap}
+.guide-cards.col3 .guide-card-lbl{font-size:11px}
+.guide-card-desc{font-size:9.5px;line-height:1.28;color:#5C666D;font-weight:500;letter-spacing:-.15px;overflow-wrap:anywhere}
+.guide-card-arrow{position:absolute;right:-7px;top:42%;width:14px;height:14px;border-radius:50%;background:#FFFFFF;border:1px solid #C8DEC9;display:flex;align-items:center;justify-content:center;font-size:9px;line-height:1;color:#1B8A45;font-weight:900;z-index:2}
+/* 4-tier reward grid */
+.guide-tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.guide-tier{border-radius:12px;overflow:hidden;border:1.5px solid #EAEFED;background:#FAFCFB;padding:0;font-family:inherit;text-align:center;min-width:0;display:block}
+.guide-tier.best{border-color:#1B8A45;background:#F2FAF5}
+.guide-tier:active{opacity:.8}
+.guide-tier-img{width:100%;height:56px;overflow:hidden;position:relative;display:block;background:#EAEFEF}
+.guide-tier-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
+.guide-tier-info{display:block;padding:5px 1px 6px;text-align:center}
+.guide-tier-lbl{display:block;font-size:10.5px;line-height:13px;font-weight:800;margin-bottom:2px;white-space:nowrap}
+.guide-tier-lbl.fail{color:#C62828}.guide-tier-lbl.basic{color:#6B757C}.guide-tier-lbl.good{color:#2A7DE1}.guide-tier-lbl.ok{color:#1B8A45}
+.guide-tier-boot{display:block;font-size:9.5px;line-height:12px;font-weight:700;color:#3E464C}
+/* region / caution box */
+.guide-region{background:#FFF9EC;border:1px solid #F5DFAD;border-radius:14px;padding:9px 11px;display:flex;gap:8px;align-items:flex-start}
+.guide-region-tag{flex:none;background:#E89B00;color:#FFFFFF;font-size:10px;line-height:13px;font-weight:800;padding:3px 7px;border-radius:6px;margin-top:1px;white-space:nowrap}
+.guide-region-text{font-size:11px;line-height:1.42;color:#5C4612;font-weight:600;word-break:keep-all;min-width:0}
+.guide-region-text strong{color:#3E2D05}
+/* standard frame line */
+.guide-std{background:#F0F3F2;border-radius:12px;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;line-height:15px;color:#4D575E;font-weight:600}
+.guide-std b{color:#161A1D}
+/* overview mode (품목 미선택) */
+.guide-overview{padding:12px 14px 8px;display:flex;flex-direction:column;gap:9px}
+.guide-ov-head{padding:2px 2px 0}
+.guide-ov-head b{display:block;font-size:15px;line-height:21px;font-weight:800;color:#161A1D}
+.guide-ov-head span{display:block;font-size:11px;line-height:16px;color:#6B757C;font-weight:600;margin-top:2px}
+.guide-ov-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.guide-ov-card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:10px 11px 9px;border:1px solid #EAEFED;border-radius:14px;background:#FFFFFF;text-align:left;font-family:inherit;min-width:0;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+.guide-ov-card:active{background:#F6FAF7}
+.guide-ov-top{display:flex;align-items:center;gap:6px;width:100%}
+.guide-ov-top img{width:24px;height:23px;flex:none}
+.guide-ov-top b{font-size:13px;line-height:17px;font-weight:800;color:#161A1D;white-space:nowrap}
+.guide-ov-boot{margin-left:auto;flex:none;font-size:10px;line-height:13px;font-weight:700;color:#E3211D;background:#FDECEA;padding:2px 6px;border-radius:999px;white-space:nowrap}
+.guide-ov-steps{font-size:10px;line-height:14px;color:#5C666D;font-weight:600;word-break:keep-all}
+/* fixed bottom action bar */
+.guide-actions{flex:none;display:flex;gap:10px;padding:10px 14px calc(18px + env(safe-area-inset-bottom));background:#FFFFFF;border-top:1px solid #ECEFEE}
+.guide-btn{height:48px;border-radius:14px;font-size:15px;line-height:20px;font-weight:800;padding:0 10px;display:flex;align-items:center;justify-content:center;gap:7px}
+.guide-btn.ghost{flex:.9;border:1px solid #DCE2E0;background:#F5F7F6;color:#363D42}
+.guide-btn.ghost:active{background:#EAEEEC}
+.guide-btn.primary{flex:2.1;border:0;background:#E3211D;color:#FFFFFF;box-shadow:0 5px 14px rgba(227,33,29,.28)}
+.guide-btn.primary:active{background:#C91B17}
 </style>
 </head>
 <body>
@@ -938,25 +981,35 @@ img{display:block}
     </div>
   </div>
 
-  <!-- ================= 분리배출 가이드 팝언더 (bottom sheet) ================= -->
+  <!-- ================= 분리배출 가이드 풀스크린 레이어 (V.2.3) ================= -->
   <div class="guide-backdrop" id="recycleGuideBackdrop" hidden>
-    <div class="guide-sheet" id="recycleGuideSheet" role="dialog" aria-modal="true" aria-labelledby="guideSheetTitle">
-      <div class="guide-grip"></div>
-      <div class="guide-head">
-        <span class="guide-ic"><img id="guideIcon" alt=""></span>
-        <div class="guide-title"><b id="guideSheetTitle"></b><em id="guideSheetEn"></em></div>
-        <span class="guide-boot" id="guideBoot"></span>
-        <button class="guide-close" id="guideClose" type="button" aria-label="가이드 닫기"><svg class="ic"><use href="#i-close_ic"/></svg></button>
-      </div>
-      <div class="guide-body">
-        <p class="guide-sub"><i></i>분리배출 방법</p>
-        <ol class="guide-steps" id="guideSteps"></ol>
-        <div class="guide-note" id="guideNote" hidden></div>
-        <div class="guide-common"><b>공통 4원칙</b> · 비우기 · 헹구기 · 분리 · 부피 줄이기</div>
+    <div class="guide-screen" id="recycleGuideSheet" role="dialog" aria-modal="true" aria-labelledby="guideSheetTitle">
+      <header class="guide-topbar">
+        <div class="guide-brand">
+          <span class="guide-brand-dot"></span>
+          <b class="guide-top-title" id="guideSheetTitle">분리배출 가이드</b>
+          <span class="guide-top-sub" id="guideItemChip"></span>
+        </div>
+        <button class="guide-top-close" id="guideClose" type="button" aria-label="가이드 닫기">✕</button>
+      </header>
+      <div class="guide-scroll" id="guideScroll">
+        <div class="guide-detail" id="guideDetail"></div>
+        <div class="guide-overview" id="guideOverview" hidden>
+          <div class="guide-ov-head">
+            <b>6대 품목 분리배출 가이드</b>
+            <span>품목을 누르면 그 품목의 맞춤 가이드가 열려요</span>
+          </div>
+          <div class="guide-ov-grid" id="guideOvGrid"></div>
+          <div class="guide-region">
+            <span class="guide-region-tag">KR 기준</span>
+            <div class="guide-region-text"><strong>한국은 페트병·캔 압축 배출을 권장</strong>해요. 일부 해외 자동선별장은 원형 유지 예외가 있고, <strong>오염된 비닐·스티로폼은 일반쓰레기</strong>로 배출해요.</div>
+          </div>
+          <div class="guide-std"><span>표준 프레임</span><span><b>ISO 14021 · ASTM D7611</b> 기반</span></div>
+        </div>
       </div>
       <div class="guide-actions">
         <button class="guide-btn ghost" id="guideCloseBtn" type="button">닫기</button>
-        <button class="guide-btn primary" id="guideStartBtn" type="button">촬영 시작</button>
+        <button class="guide-btn primary" id="guideStartBtn" type="button">📷 바로 촬영하기</button>
       </div>
     </div>
   </div>
@@ -1118,50 +1171,200 @@ img{display:block}
   /* ---------- RED BOOTS GO · 6대 품목 분리배출 가이드 (projects/redboots-go/RECYCLING_GUIDE.md) ---------- */
   var GUIDES = {
     box_paper: {
+      mat: '종이 (PAPER)',
       steps: [
         { t: '내용물·오염 확인', d: '물기·기름·음식물이 묻은 부분은 제거하고 마른 종이만 배출' },
         { t: '타재질 제거', d: '택배 송장·비닐 테이프·철심·플라스틱 손잡이를 완전히 떼기' },
         { t: '납작하게 펼침', d: '박스를 해체해 평평하게 접고 끈으로 묶어 배출' }
-      ]
+      ],
+      short: [
+        { t: '오염 확인', d: '물기·기름 묻은 곳<br>제거, 마른 종이만', ic: 'dry' },
+        { t: '타재질 제거', d: '송장·테이프·철심<br>완전히 떼기', ic: 'tape' },
+        { t: '납작하게 펼침', d: '해체해 평평하게 접고<br>끈으로 묶어 배출', ic: 'flatten' }
+      ],
+      regionTag: '핵심 주의',
+      region: '<strong>물기·기름·음식물에 젖은 종이</strong>는 재활용이 어려워요. 송장·비닐 테이프·철심·플라스틱 손잡이는 완전히 떼고, 박스는 해체해 <strong>평평하게 접어 묶어</strong> 배출해요.'
     },
     glass: {
+      mat: '유리 (GLASS)',
       steps: [
         { t: '내용물 비우기', d: '남은 음료·양념·이물질을 완전히 비우기' },
         { t: '깨끗이 헹구기', d: '물로 헹궈 냄새와 찌꺼기를 제거하고 물기 빼기' },
         { t: '뚜껑·이물질 분리', d: '금속·플라스틱 뚜껑을 따로 분리해 각 재질로 배출 (깨진 병·내열유리는 제외)' }
-      ]
+      ],
+      short: [
+        { t: '내용물 비우기', d: '남은 음료·양념<br>완전히 비우기', ic: 'empty' },
+        { t: '깨끗이 헹구기', d: '헹궈 냄새·찌꺼기<br>제거 후 물기 빼기', ic: 'glassrinse' },
+        { t: '뚜껑 분리', d: '금속·플라스틱 뚜껑<br>따로 분리 배출', ic: 'cap' }
+      ],
+      regionTag: '핵심 주의',
+      region: '<strong>깨진 병·내열유리</strong>는 일반 유리병 재활용에서 제외돼요. 금속·플라스틱 뚜껑은 따로 분리해 각 재질로 배출해요.'
     },
     bottle: {
+      mat: '플라스틱 (PET)',
       steps: [
         { t: '내용물 비우기', d: '잔여 음료를 남김없이 비우기' },
         { t: '내부 세척', d: '맑은 물로 헹궈 당분·끈적임 제거' },
         { t: '비닐 라벨 제거', d: '겉 라벨과 비닐 링을 분리 (뚜껑은 재질·지역 기준에 따름)' },
         { t: '찌그러뜨려 압축', d: '한국 등 권장 지역 기준 (일부 해외 자동선별장은 원형 유지 예외)' }
       ],
-      note: '지역 예외 · 한국 등은 찌그러뜨려 압축을 권장하지만, 일부 해외 자동선별장은 2D 종이로 오인되지 않도록 원형 유지를 권장해요.'
+      note: '지역 예외 · 한국 등은 찌그러뜨려 압축을 권장하지만, 일부 해외 자동선별장은 2D 종이로 오인되지 않도록 원형 유지를 권장해요.',
+      short: [
+        { t: '비우기', d: '남은 음료를<br>완전히 비우기', ic: 'empty' },
+        { t: '헹구기', d: '맑은 물로<br>당분·끈적임 제거', ic: 'rinse' },
+        { t: '라벨 제거', d: '비닐 라벨·링<br>분리해서 배출', ic: 'label' },
+        { t: '압축', d: '납작하게 눌러<br>부피 줄이기', ic: 'crush' }
+      ],
+      regionTag: 'KR 기준',
+      region: '<strong>한국은 납작하게 압축 배출을 권장</strong>합니다.<br>일부 해외 자동선별장(예: 북미 등)은 2D 종이 오인 방지를 위해 <strong>원형 유지</strong>를 권장하는 예외가 있어요.'
     },
     can: {
+      mat: '금속 (AL·FE)',
       steps: [
         { t: '내용물·이물질 제거', d: '음료 잔여물·담배꽁초 등을 완전히 비우기' },
         { t: '깨끗이 헹구기', d: '내부를 물로 헹군 뒤 거꾸로 탈수' },
         { t: '가볍게 압착', d: '부피를 줄이되 날카로운 절단면 주의 (플라스틱 뚜껑·고무패킹은 분리)' }
-      ]
+      ],
+      short: [
+        { t: '이물질 제거', d: '음료·담배꽁초 등<br>완전히 비우기', ic: 'canempty' },
+        { t: '깨끗이 헹구기', d: '물로 헹군 뒤<br>거꾸로 탈수', ic: 'canrinse' },
+        { t: '가볍게 압착', d: '부피 줄이되<br>날카로운 면 주의', ic: 'cancrush' }
+      ],
+      regionTag: '핵심 주의',
+      region: '압착할 때 <strong>날카로운 절단면</strong>에 다치지 않도록 주의하세요. 플라스틱 뚜껑·고무패킹은 분리해 배출해요.'
     },
     bag: {
+      mat: '플라스틱 봉투 (LDPE)',
       steps: [
         { t: '음식물·물기 제거', d: '내부 찌꺼기·기름·물기를 완전히 털어 내기' },
         { t: '이물질 분리', d: '스티커·영수증·테이프가 붙어 있지 않은 깨끗한 상태' },
         { t: '흩날리지 않게 모으기', d: '깨끗한 비닐끼리 접거나 묶어 배출 (오염된 비닐은 일반쓰레기)' }
-      ]
+      ],
+      short: [
+        { t: '음식물 제거', d: '찌꺼기·기름·물기를<br>완전히 털어내기', ic: 'bagshake' },
+        { t: '이물질 분리', d: '스티커·영수증·테이프<br>없는 깨끗한 상태', ic: 'bagsticker' },
+        { t: '접거나 묶기', d: '접거나 묶어 배출<br>오염 비닐은 제외', ic: 'bagfold' }
+      ],
+      regionTag: '핵심 주의',
+      region: '<strong>오염된 비닐(음식물·기름·물기)</strong>은 재활용 대신 <strong>일반쓰레기</strong>로 배출해요. 스티커·영수증·테이프가 없는 깨끗한 비닐만 모아 주세요.'
     },
     box_foam: {
+      mat: '발포플라스틱 (EPS)',
       steps: [
         { t: '테이프·송장 제거', d: '박스 테이프·운송장·스티커·라벨을 깔끔하게 떼기' },
         { t: '오염 확인', d: '음식물·양념 얼룩 없는 깨끗한 흰색 상태 유지 (오염·유색 완충재는 일반쓰레기)' },
         { t: '이물질 분리 후 배출', d: '내부 아이스팩·비닐·고무줄은 꺼내서 따로 배출' }
-      ]
+      ],
+      short: [
+        { t: '테이프 제거', d: '테이프·운송장·라벨<br>깔끔하게 떼기', ic: 'foamtape' },
+        { t: '오염 확인', d: '음식물·양념 얼룩<br>없는 깨끗한 흰색', ic: 'foamclean' },
+        { t: '이물질 분리', d: '아이스팩·비닐·고무줄<br>꺼내 따로 배출', ic: 'foamsep' }
+      ],
+      regionTag: '핵심 주의',
+      region: '<strong>오염·유색 완충재</strong>는 <strong>일반쓰레기</strong>로 배출해요. 내부 아이스팩·비닐·고무줄은 꺼내서 따로 분리해요.'
     }
   };
+
+  /* ---------- V.2.3 풀스크린 가이드 · 단계별 인라인 SVG 아이콘 (시안 guide_fullscreen_bottle.html 스타일) ---------- */
+  var GUIDE_ICONS = {
+    dry: "<svg class='guide-card-ic' viewBox='0 0 36 36' fill='none'><rect x='8' y='6' width='15' height='22' rx='2.5' fill='#DDF0FF' stroke='#2A7DE1' stroke-width='2'/><path d='M11.5 11h8M11.5 15h5' stroke='#2A7DE1' stroke-width='1.8' stroke-linecap='round'/><path d='M26 20c-2.6 3.8-4.6 6.2-4.6 8.8a4.6 4.6 0 009.2 0C30.6 26.2 28.6 23.8 26 20z' fill='#FFE6B3' stroke='#E89B00' stroke-width='1.8'/><path d='M20.5 32.5l11-17' stroke='#E3211D' stroke-width='2' stroke-linecap='round'/></svg>",
+    tape: "<svg class='guide-card-ic' viewBox='0 0 36 36' fill='none'><rect x='5' y='13' width='20' height='16' rx='2.5' fill='#FFE6B3' stroke='#E89B00' stroke-width='2'/><path d='M5 21h20' stroke='#E89B00' stroke-width='1.6' stroke-dasharray='2.5 2.5'/><path d='M25 15l5.5-4.5 1.8 4.2-4.8 3.4' fill='#DDF0FF' stroke='#2A7DE1' stroke-width='1.8' stroke-linejoin='round'/></svg>",
+    flatten: "<svg class='guide-card-ic' viewBox='0 0 36 36' fill='none'><path d='M5 22l13-5.5L31 22l-13 5.5L5 22z' fill='#FFE6B3' stroke='#E89B00' stroke-width='2' stroke-linejoin='round'/><path d='M12 19.5l6 2.6 6-2.6M18 22v3' stroke='#E89B00' stroke-width='1.6' stroke-linecap='round'/><path d='M18 3v7M18 10l-2.6-2.6M18 10l2.6-2.6' stroke='#1B8A45' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>",
+    empty: "<svg class='guide-card-ic' viewBox='0 0 36 36' fill='none'><rect x='11' y='7' width='14' height='21' rx='3' fill='#DDF0FF' stroke='#2A7DE1' stroke-width='2'/><rect x='14' y='4' width='8' height='3' rx='1' fill='#2A7DE1'/><path d='M18 14v8M18 22l-3-3M18 22l3-3' stroke='#1B8A45' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>",
+    rinse: "<svg class='guide-card-ic' viewBox='0 0 36 36' fill='none'><path d='M18 6c-4 6-8 10-8 14.5a8 8 0 0016 0C26 16 22 12 18 6z' fill='#DDF0FF' stroke='#2A7DE1' stroke-width='2'/><path d='M15 21a3 3 0 003 3' stroke='#FFFFFF' stroke-width='2' stroke-linecap='round'/></svg>",
+    label: "<svg class='guide-card-ic' viewBox='0 0 36 36' fill='none'><rect x='8' y='12' width='11' height='16' rx='2.5' fill='#E8F6ED' stroke='#1B8A45' stroke-width='2'/><path d='M21 15l7-3v10l-7 3V15z' fill='#FFE6B3' stroke='#E89B00' stroke-width='2' stroke-linejoin='round'/><path d='M18 18l3-1' stroke='#E3211D' stroke-width='1.8' stroke-linecap='round' stroke-dasharray='2 2'/></svg>",
+    crush: "<svg class='guide-card-ic' viewBox='0 0 36 36' fill='none'><path d='M7 18h6M13 18l-2.5-2.5M13 18l-2.5 2.5' stroke='#1B8A45' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><path d='M29 18h-6M23 18l2.5-2.5M23 18l2.5 2.5' stroke='#1B8A45' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><rect x='14.5' y='9' width='7' height='19' rx='2' fill='#DDF0FF' stroke='#2A7DE1' stroke-width='2'/></svg>",
+    glassrinse: "<svg class='guide-card-ic' viewBox='0 0 36 36' fill='none'><rect x='10' y='8' width='16' height='22' rx='3' fill='#DDF0FF' stroke='#2A7DE1' stroke-width='2'/><path d='M10 18c2.7-2 5.3-2 8 0s5.3 2 8 0v9a3 3 0 01-3 3H13a3 3 0 01-3-3v-9z' fill='#8FD0FF' opacity='.6'/><path d='M14 12l1.5 3M21 12l1.5 3' stroke='#FFFFFF' stroke-width='1.8' stroke-linecap='round'/></svg>",
+    cap: "<svg class='guide-card-ic' viewBox='0 0 36 36' fill='none'><rect x='12' y='15' width='12' height='16' rx='3' fill='#E8F6ED' stroke='#1B8A45' stroke-width='2'/><rect x='13' y='5' width='10' height='4.5' rx='1.5' fill='#FFE6B3' stroke='#E89B00' stroke-width='2'/><path d='M18 11.5v2' stroke='#E3211D' stroke-width='2' stroke-linecap='round'/><path d='M27 13h4M29.5 10.5l2.5 2.5-2.5 2.5' stroke='#2A7DE1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>",
+    canempty: "<svg class='guide-card-ic' viewBox='0 0 36 36' fill='none'><rect x='12' y='9' width='12' height='20' rx='3' fill='#E8F6ED' stroke='#1B8A45' stroke-width='2'/><ellipse cx='18' cy='9.5' rx='6' ry='2.2' fill='#FFFFFF' stroke='#1B8A45' stroke-width='2'/><path d='M18 18v8M18 26l-2.6-2.6M18 26l2.6-2.6' stroke='#2A7DE1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>",
+    canrinse: "<svg class='guide-card-ic' viewBox='0 0 36 36' fill='none'><rect x='11' y='16' width='14' height='15' rx='3' fill='#E8F6ED' stroke='#1B8A45' stroke-width='2'/><ellipse cx='18' cy='16.5' rx='7' ry='2.2' fill='#FFFFFF' stroke='#1B8A45' stroke-width='2'/><path d='M13.5 3c-1.6 2.4-2.8 3.9-2.8 5.4a2.8 2.8 0 005.6 0C16.3 6.9 15.1 5.4 13.5 3z' fill='#DDF0FF' stroke='#2A7DE1' stroke-width='1.8'/><path d='M22.5 3c-1.6 2.4-2.8 3.9-2.8 5.4a2.8 2.8 0 005.6 0C25.3 6.9 24.1 5.4 22.5 3z' fill='#DDF0FF' stroke='#2A7DE1' stroke-width='1.8'/></svg>",
+    cancrush: "<svg class='guide-card-ic' viewBox='0 0 36 36' fill='none'><rect x='12.5' y='9' width='11' height='20' rx='3' fill='#E8F6ED' stroke='#1B8A45' stroke-width='2'/><ellipse cx='18' cy='9.5' rx='5.5' ry='2' fill='#FFFFFF' stroke='#1B8A45' stroke-width='2'/><path d='M5 19h5M10 19l-2.4-2.4M10 19l-2.4 2.4' stroke='#2A7DE1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><path d='M31 19h-5M26 19l2.4-2.4M26 19l2.4 2.4' stroke='#2A7DE1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>",
+    bagshake: "<svg class='guide-card-ic' viewBox='0 0 36 36' fill='none'><path d='M13.5 9h9l2 6-2 14h-9l-2-14 2-6z' fill='#E8F6ED' stroke='#1B8A45' stroke-width='2' stroke-linejoin='round'/><path d='M15 6.5c1-1.5 1.9-2.3 3-2.3s2 .8 3 2.3' stroke='#1B8A45' stroke-width='2' stroke-linecap='round'/><path d='M4.5 17l3.5-1M4.5 21.5h3.5' stroke='#E89B00' stroke-width='2' stroke-linecap='round'/><path d='M30 15c-1.5 2.2-2.6 3.6-2.6 5a2.6 2.6 0 005.2 0C32.6 18.6 31.5 17.2 30 15z' fill='#DDF0FF' stroke='#2A7DE1' stroke-width='1.8'/></svg>",
+    bagsticker: "<svg class='guide-card-ic' viewBox='0 0 36 36' fill='none'><path d='M11 9h12l2.5 6-2.5 14H11L8.5 15 11 9z' fill='#E8F6ED' stroke='#1B8A45' stroke-width='2' stroke-linejoin='round'/><path d='M12.5 6.5c1-1.5 2.5-2.3 4.5-2.3s3.5.8 4.5 2.3' stroke='#1B8A45' stroke-width='2' stroke-linecap='round'/><circle cx='16' cy='20' r='3' fill='#FFE6B3' stroke='#E89B00' stroke-width='1.8'/><path d='M19.5 17.5l6-4' stroke='#E3211D' stroke-width='1.8' stroke-linecap='round' stroke-dasharray='2 2'/></svg>",
+    bagfold: "<svg class='guide-card-ic' viewBox='0 0 36 36' fill='none'><path d='M6 22l12-5 12 5-12 5-12-5z' fill='#E8F6ED' stroke='#1B8A45' stroke-width='2' stroke-linejoin='round'/><path d='M12 19.5l6 2.5 6-2.5M18 22v5' stroke='#1B8A45' stroke-width='1.6' stroke-linecap='round'/><path d='M18 16c-2.6-3.2-5.4-2.2-4.2.6M18 16c2.6-3.2 5.4-2.2 4.2.6' stroke='#E3211D' stroke-width='1.8' stroke-linecap='round'/><path d='M18 13v9' stroke='#E3211D' stroke-width='1.8' stroke-linecap='round'/></svg>",
+    foamtape: "<svg class='guide-card-ic' viewBox='0 0 36 36' fill='none'><rect x='5' y='14' width='20' height='15' rx='2.5' fill='#F4F8FF' stroke='#2A7DE1' stroke-width='2'/><path d='M10 14v15' stroke='#E89B00' stroke-width='1.8' stroke-dasharray='2 2'/><path d='M25 15l5.5-4.5 1.8 4.2-4.8 3.4' fill='#FFE6B3' stroke='#E89B00' stroke-width='1.8' stroke-linejoin='round'/></svg>",
+    foamclean: "<svg class='guide-card-ic' viewBox='0 0 36 36' fill='none'><rect x='5' y='14' width='23' height='15' rx='3' fill='#F4F8FF' stroke='#2A7DE1' stroke-width='2'/><path d='M5 19h23' stroke='#2A7DE1' stroke-width='1.6' stroke-dasharray='3 2'/><path d='M28 3l1.2 3.2L32.4 7.4 29.2 8.6 28 11.8 26.8 8.6 23.6 7.4 26.8 6.2z' fill='#FFE6B3' stroke='#E89B00' stroke-width='1.4' stroke-linejoin='round'/></svg>",
+    foamsep: "<svg class='guide-card-ic' viewBox='0 0 36 36' fill='none'><rect x='7' y='19' width='22' height='11' rx='2.5' fill='#F4F8FF' stroke='#2A7DE1' stroke-width='2'/><rect x='14' y='3.5' width='8' height='8' rx='2' fill='#DDF0FF' stroke='#2A7DE1' stroke-width='1.8'/><path d='M18 17v-4M18 13l-2 2M18 13l2 2' stroke='#E89B00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>"
+  };
+
+  var GUIDE_TIER_ORDER = ['fail', 'basic', 'good', 'ok'];
+  var GUIDE_TIER_LBL = { fail: '안되요', basic: '기본 ×1.0', good: '좋아요 ×1.2', ok: '완벽 ×1.5' };
+  var GUIDE_TIER_MULT = { fail: 0, basic: 1, good: 1.2, ok: 1.5 };
+  var guideCode = null;
+
+  function guideTierBoot(it, tier) {
+    return tier === 'fail' ? 0 : Math.round(it.base * GUIDE_TIER_MULT[tier]);
+  }
+
+  function renderGuide(code) {
+    var it = ITEMS[code], g = GUIDES[code];
+    var cols = g.short.length >= 4 ? 'guide-cards' : 'guide-cards col3';
+    var stepsHTML = g.short.map(function (s, i) {
+      return "<div class='guide-card'>" +
+        "<span class='guide-card-num'>" + (i + 1) + "</span>" +
+        (GUIDE_ICONS[s.ic] || '') +
+        "<span class='guide-card-lbl'>" + s.t + "</span>" +
+        "<span class='guide-card-desc'>" + s.d + "</span>" +
+        (i < g.short.length - 1 ? "<span class='guide-card-arrow'>›</span>" : '') +
+      "</div>";
+    }).join('');
+    var tiersHTML = GUIDE_TIER_ORDER.map(function (t) {
+      var best = t === 'ok';
+      return "<button class='guide-tier" + (best ? ' best' : '') + "' type='button' data-tier='" + t + "' aria-label='" + it.name + ' ' + GUIDE_TIER_LBL[t] + " " + guideTierBoot(it, t) + " Boot'>" +
+        "<span class='guide-tier-img'><img src='" + samplePhoto(code, t) + "' alt='" + it.name + ' ' + GUIDE_TIER_LBL[t] + " 실사 예시'></span>" +
+        "<span class='guide-tier-info'><span class='guide-tier-lbl " + t + "'>" + GUIDE_TIER_LBL[t] + "</span>" +
+        "<span class='guide-tier-boot'>" + guideTierBoot(it, t) + " Boot</span></span>" +
+      "</button>";
+    }).join('');
+    $('#guideDetail').innerHTML =
+      "<section class='guide-hero'>" +
+        "<div class='guide-hero-img'>" +
+          "<img src='" + samplePhoto(code, 'ok') + "' alt='" + it.name + " 완벽 모범 사례'>" +
+          "<span class='guide-badge-perfect'>✓ 완벽 모범 사례 · 5.0★</span>" +
+          "<span class='guide-badge-boot'>최대 +" + guideTierBoot(it, 'ok') + " Boot</span>" +
+        "</div>" +
+        "<div class='guide-hero-meta'>" +
+          "<div class='guide-hero-name'>" + it.name + " <span>" + g.mat + "</span></div>" +
+          "<span class='guide-hero-base'>기본 " + it.base + " Boot</span>" +
+        "</div>" +
+      "</section>" +
+      "<section class='guide-sec'>" +
+        "<div class='guide-sec-head'>" +
+          "<div class='guide-sec-title'>♻️ 올바른 배출 " + g.short.length + "원칙</div>" +
+          "<span class='guide-sec-pill'>글로벌 공통 기준</span>" +
+        "</div>" +
+        "<div class='" + cols + "' id='guideCards'>" + stepsHTML + "</div>" +
+      "</section>" +
+      "<section class='guide-sec'>" +
+        "<div class='guide-sec-head'>" +
+          "<div class='guide-sec-title'>🏆 AI 검수 4단계 보상 기준</div>" +
+          "<span class='guide-sec-pill blue'>실사 예시</span>" +
+        "</div>" +
+        "<div class='guide-tiers' id='guideTiers'>" + tiersHTML + "</div>" +
+      "</section>" +
+      "<div class='guide-region'>" +
+        "<span class='guide-region-tag'>" + g.regionTag + "</span>" +
+        "<div class='guide-region-text'>" + g.region + "</div>" +
+      "</div>" +
+      "<div class='guide-std'><span>표준 프레임</span><span><b>ISO 14021 · ASTM D7611</b> 기반</span></div>";
+    $('#guideItemChip').textContent = it.name;
+    $('#guideDetail').hidden = false;
+    $('#guideOverview').hidden = true;
+  }
+
+  function renderGuideOverview() {
+    $('#guideOvGrid').innerHTML = ITEM_CODES.map(function (c) {
+      var it = ITEMS[c], g = GUIDES[c];
+      return "<button class='guide-ov-card' type='button' data-code='" + c + "'>" +
+        "<span class='guide-ov-top'><img src='" + it.icon + "' alt=''><b>" + it.name + "</b><span class='guide-ov-boot'>기본 " + it.base + " Boot</span></span>" +
+        "<span class='guide-ov-steps'>" + g.short.map(function (s) { return s.t; }).join(' › ') + "</span>" +
+      "</button>";
+    }).join('');
+    $('#guideItemChip').textContent = '6대 품목';
+    $('#guideDetail').hidden = true;
+    $('#guideOverview').hidden = false;
+  }
+
   function samplePhoto(code, tier) { return 'assets/samples/sample_' + code + '_' + (tier || 'ok') + '.jpg'; }
 
 
@@ -1340,49 +1543,26 @@ img{display:block}
   function showGuideSheet() {
     var bd = $('#recycleGuideBackdrop');
     bd.hidden = false;
-    var sheet = $('#recycleGuideSheet');
-    sheet.style.animation = 'none';
-    void sheet.offsetWidth;
-    sheet.style.animation = '';
-    var gb = $('#recycleGuideSheet .guide-body');
-    if (gb) gb.scrollTop = 0;
+    var sc = $('#guideScroll');
+    if (sc) sc.scrollTop = 0;
     try { $('#guideClose').focus(); } catch (e) {}
   }
 
   function openGuide(code) {
-    var it = code ? ITEMS[code] : null, g = code ? GUIDES[code] : null;
-    var note = $('#guideNote');
-    if (!it || !g) {
-      /* 품목을 고르기 전 — 6대 품목 공통 가이드(RECYCLING_GUIDE.md) */
-      $('#guideIcon').src = 'assets/icons/tree_ic.svg';
-      $('#guideIcon').alt = '분리배출 가이드';
-      $('#guideSheetTitle').innerHTML = '분리배출 가이드 <span>6대 품목</span>';
-      $('#guideSheetEn').textContent = '공통 원칙과 품목별 배출 방법';
-      $('#guideBoot').textContent = '공통 4원칙';
-      $('#guideSteps').innerHTML = ITEM_CODES.map(function (c) {
-        var ci = ITEMS[c], cg = GUIDES[c];
-        return '<li><div class="gs-body"><b>' + ci.name + ' · 기본 ' + ci.base + ' Boot</b><p>' +
-          cg.steps.map(function (s) { return '· ' + s.t + ' — ' + s.d; }).join('<br>') + '</p></div></li>';
-      }).join('');
-      note.hidden = false;
-      note.textContent = '지역 예외 · 한국 등은 페트병·캔 압축을 권장하지만, 일부 해외 자동선별장은 원형 유지를 권장해요.';
-      showGuideSheet();
-      return;
+    if (code && ITEMS[code] && GUIDES[code]) {
+      guideCode = code;
+      renderGuide(code);
+    } else {
+      guideCode = null;
+      renderGuideOverview();
     }
-    $('#guideIcon').src = it.icon;
-    $('#guideIcon').alt = it.name;
-    $('#guideSheetTitle').innerHTML = it.name + ' <span>(' + it.en + ')</span>';
-    $('#guideSheetEn').textContent = it.waste;
-    $('#guideBoot').textContent = '기본 ' + it.base + ' Boot';
-    $('#guideSteps').innerHTML = g.steps.map(function (s) {
-      return '<li><div class="gs-body"><b>' + s.t + '</b><p>' + s.d + '</p></div></li>';
-    }).join('');
-    if (g.note) { note.hidden = false; note.textContent = g.note; } else { note.hidden = true; note.textContent = ''; }
     showGuideSheet();
   }
+
   function closeGuide() {
     var bd = $('#recycleGuideBackdrop');
     if (bd) bd.hidden = true;
+    guideCode = null;
   }
 
   function setCamStep(n) {
@@ -1652,9 +1832,22 @@ img{display:block}
   $('#guideStartBtn').addEventListener('click', function () {
     closeGuide();
     $('#camStep1Scroll').scrollTop = 0;
+    try { $('#photoInput').click(); } catch (e) {}
   });
-  $('#recycleGuideBackdrop').addEventListener('click', function (e) {
-    if (e.target === $('#recycleGuideBackdrop')) closeGuide();
+  $('#guideDetail').addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('.guide-tier') : null;
+    if (!el || !guideCode) return;
+    var t = el.getAttribute('data-tier');
+    if (TIERS.indexOf(t) < 0) return;
+    cam.photo = null; cam.photoName = ''; $('#photoInput').value = '';
+    cam.code = guideCode; cam.tier = t;
+    updateCamPreview();
+    closeGuide();
+  });
+  $('#guideOvGrid').addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('.guide-ov-card') : null;
+    if (!el) return;
+    openGuide(el.getAttribute('data-code'));
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !$('#recycleGuideBackdrop').hidden) closeGuide();
