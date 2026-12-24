@@ -531,6 +531,10 @@ img{display:block}
 .guide-hero-img{position:relative;width:100%;height:164px;border-radius:13px;overflow:hidden;background:#EAEFEF}
 .guide-hero-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.06)}
 .guide-badge-perfect{position:absolute;top:10px;left:10px;background:rgba(27,138,69,.94);color:#FFFFFF;font-size:11px;line-height:14px;font-weight:800;padding:5px 10px;border-radius:999px;letter-spacing:-.1px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.guide-badge-perfect.t-fail{background:rgba(198,40,40,.94)}
+.guide-badge-perfect.t-basic{background:rgba(92,102,109,.94)}
+.guide-badge-perfect.t-good{background:rgba(42,125,225,.94)}
+.guide-badge-perfect.t-ok{background:rgba(27,138,69,.94)}
 .guide-badge-boot{position:absolute;bottom:10px;right:10px;background:rgba(22,26,29,.86);color:#FFD166;font-size:11.5px;line-height:15px;font-weight:800;padding:5px 10px;border-radius:999px}
 .guide-hero-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 4px 1px}
 .guide-hero-name{font-size:17px;line-height:22px;font-weight:800;letter-spacing:-.3px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#161A1D}
@@ -554,8 +558,14 @@ img{display:block}
 .guide-card-arrow{position:absolute;right:-7px;top:42%;width:14px;height:14px;border-radius:50%;background:#FFFFFF;border:1px solid #C8DEC9;display:flex;align-items:center;justify-content:center;font-size:9px;line-height:1;color:#1B8A45;font-weight:900;z-index:2}
 /* 4-tier reward grid */
 .guide-tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.guide-tier{border-radius:12px;overflow:hidden;border:1.5px solid #EAEFED;background:#FAFCFB;padding:0;font-family:inherit;text-align:center;min-width:0;display:block}
+.guide-tier{border-radius:12px;overflow:hidden;border:1.5px solid #EAEFED;background:#FAFCFB;padding:0;font-family:inherit;text-align:center;min-width:0;display:block;cursor:pointer}
 .guide-tier.best{border-color:#1B8A45;background:#F2FAF5}
+.guide-tier.best:not(.selected){border-color:#CBE5D4;background:#F7FBF9}
+.guide-tier.selected{box-shadow:0 0 0 2px rgba(22,26,29,.08)}
+.guide-tier.selected.sel-fail{border-color:#C62828;background:#FFF5F5;box-shadow:0 0 0 2px rgba(198,40,40,.18)}
+.guide-tier.selected.sel-basic{border-color:#6B757C;background:#F4F6F7;box-shadow:0 0 0 2px rgba(107,117,124,.20)}
+.guide-tier.selected.sel-good{border-color:#2A7DE1;background:#EFF6FF;box-shadow:0 0 0 2px rgba(42,125,225,.18)}
+.guide-tier.selected.sel-ok{border-color:#1B8A45;background:#F2FAF5;box-shadow:0 0 0 2px rgba(27,138,69,.18)}
 .guide-tier:active{opacity:.8}
 .guide-tier-img{width:100%;height:56px;overflow:hidden;position:relative;display:block;background:#EAEFEF}
 .guide-tier-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
@@ -1291,13 +1301,53 @@ img{display:block}
   var GUIDE_TIER_LBL = { fail: '안되요', basic: '기본 ×1.0', good: '좋아요 ×1.2', ok: '완벽 ×1.5' };
   var GUIDE_TIER_MULT = { fail: 0, basic: 1, good: 1.2, ok: 1.5 };
   var guideCode = null;
+  var guideTier = 'ok';
+  var GUIDE_HERO_TIER = {
+    fail:  { badge: '✕ 안되요 사례 · 1.0★',  alt: '안되요 사례',    cls: 't-fail',  boot: function (it) { return '0 Boot'; } },
+    basic: { badge: '● 기본 사례 · 2.0★',    alt: '기본 사례',      cls: 't-basic', boot: function (it) { return '+' + guideTierBoot(it, 'basic') + ' Boot'; } },
+    good:  { badge: '★ 좋아요 사례 · 3.5★',  alt: '좋아요 사례',    cls: 't-good',  boot: function (it) { return '+' + guideTierBoot(it, 'good') + ' Boot'; } },
+    ok:    { badge: '✓ 완벽 모범 사례 · 5.0★', alt: '완벽 모범 사례', cls: 't-ok',   boot: function (it) { return '최대 +' + guideTierBoot(it, 'ok') + ' Boot'; } }
+  };
 
   function guideTierBoot(it, tier) {
     return tier === 'fail' ? 0 : Math.round(it.base * GUIDE_TIER_MULT[tier]);
   }
 
+  /* 가이드 내부 등급 선택: 열린 상태에서 히어로·배지·Boot·카드 선택 상태를 즉시 교체 */
+  function setGuideTier(t, syncCam) {
+    if (!guideCode || GUIDE_TIER_ORDER.indexOf(t) < 0) return;
+    guideTier = t;
+    var it = ITEMS[guideCode], cfg = GUIDE_HERO_TIER[t];
+    var heroImg = $('#guideDetail .guide-hero-img img');
+    if (heroImg) {
+      heroImg.src = samplePhoto(guideCode, t);
+      heroImg.alt = it.name + ' ' + cfg.alt;
+    }
+    var badge = $('#guideDetail .guide-badge-perfect');
+    if (badge) {
+      badge.textContent = cfg.badge;
+      badge.className = 'guide-badge-perfect ' + cfg.cls;
+    }
+    var boot = $('#guideDetail .guide-badge-boot');
+    if (boot) boot.textContent = cfg.boot(it);
+    $$('#guideTiers .guide-tier').forEach(function (el) {
+      var tr = el.getAttribute('data-tier');
+      var sel = tr === t;
+      el.classList.toggle('best', tr === 'ok');
+      el.classList.toggle('selected', sel);
+      GUIDE_TIER_ORDER.forEach(function (k) { el.classList.toggle('sel-' + k, sel && tr === k); });
+      el.setAttribute('aria-pressed', sel ? 'true' : 'false');
+    });
+    if (syncCam) {
+      cam.photo = null; cam.photoName = ''; $('#photoInput').value = '';
+      cam.code = guideCode; cam.tier = t;
+      updateCamPreview();
+    }
+  }
+
   function renderGuide(code) {
     var it = ITEMS[code], g = GUIDES[code];
+    var hb = GUIDE_HERO_TIER[guideTier] || GUIDE_HERO_TIER.ok;
     var cols = g.short.length >= 4 ? 'guide-cards' : 'guide-cards col3';
     var stepsHTML = g.short.map(function (s, i) {
       return "<div class='guide-card'>" +
@@ -1309,8 +1359,8 @@ img{display:block}
       "</div>";
     }).join('');
     var tiersHTML = GUIDE_TIER_ORDER.map(function (t) {
-      var best = t === 'ok';
-      return "<button class='guide-tier" + (best ? ' best' : '') + "' type='button' data-tier='" + t + "' aria-label='" + it.name + ' ' + GUIDE_TIER_LBL[t] + " " + guideTierBoot(it, t) + " Boot'>" +
+      var best = t === 'ok', sel = t === guideTier;
+      return "<button class='guide-tier" + (best ? ' best' : '') + (sel ? ' selected sel-' + t : '') + "' type='button' data-tier='" + t + "' aria-pressed='" + (sel ? 'true' : 'false') + "' aria-label='" + it.name + ' ' + GUIDE_TIER_LBL[t] + " " + guideTierBoot(it, t) + " Boot'>" +
         "<span class='guide-tier-img'><img src='" + samplePhoto(code, t) + "' alt='" + it.name + ' ' + GUIDE_TIER_LBL[t] + " 실사 예시'></span>" +
         "<span class='guide-tier-info'><span class='guide-tier-lbl " + t + "'>" + GUIDE_TIER_LBL[t] + "</span>" +
         "<span class='guide-tier-boot'>" + guideTierBoot(it, t) + " Boot</span></span>" +
@@ -1319,9 +1369,9 @@ img{display:block}
     $('#guideDetail').innerHTML =
       "<section class='guide-hero'>" +
         "<div class='guide-hero-img'>" +
-          "<img src='" + samplePhoto(code, 'ok') + "' alt='" + it.name + " 완벽 모범 사례'>" +
-          "<span class='guide-badge-perfect'>✓ 완벽 모범 사례 · 5.0★</span>" +
-          "<span class='guide-badge-boot'>최대 +" + guideTierBoot(it, 'ok') + " Boot</span>" +
+          "<img src='" + samplePhoto(code, guideTier) + "' alt='" + it.name + ' ' + hb.alt + "'>" +
+          "<span class='guide-badge-perfect " + hb.cls + "'>" + hb.badge + "</span>" +
+          "<span class='guide-badge-boot'>" + hb.boot(it) + "</span>" +
         "</div>" +
         "<div class='guide-hero-meta'>" +
           "<div class='guide-hero-name'>" + it.name + " <span>" + g.mat + "</span></div>" +
@@ -1551,6 +1601,7 @@ img{display:block}
   function openGuide(code) {
     if (code && ITEMS[code] && GUIDES[code]) {
       guideCode = code;
+      guideTier = (cam.tier && GUIDE_TIER_ORDER.indexOf(cam.tier) >= 0) ? cam.tier : 'ok';
       renderGuide(code);
     } else {
       guideCode = null;
@@ -1839,10 +1890,8 @@ img{display:block}
     if (!el || !guideCode) return;
     var t = el.getAttribute('data-tier');
     if (TIERS.indexOf(t) < 0) return;
-    cam.photo = null; cam.photoName = ''; $('#photoInput').value = '';
-    cam.code = guideCode; cam.tier = t;
-    updateCamPreview();
-    closeGuide();
+    /* 가이드는 열린 채로 히어로·배지·Boot·선택 상태를 즉시 교체하고 Step 01 상태를 동기화 */
+    setGuideTier(t, true);
   });
   $('#guideOvGrid').addEventListener('click', function (e) {
     var el = e.target.closest ? e.target.closest('.guide-ov-card') : null;
