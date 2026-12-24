@@ -1,0 +1,1013 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>RED BOOTS V.1 프리뷰</title>
+<style>
+@font-face{font-family:'Manrope';font-weight:400;font-style:normal;font-display:swap;src:url('assets/fonts/Manrope-Regular.ttf') format('truetype')}
+@font-face{font-family:'Manrope';font-weight:500;font-style:normal;font-display:swap;src:url('assets/fonts/Manrope-Medium.ttf') format('truetype')}
+@font-face{font-family:'Manrope';font-weight:600;font-style:normal;font-display:swap;src:url('assets/fonts/Manrope-SemiBold.ttf') format('truetype')}
+@font-face{font-family:'Manrope';font-weight:700;font-style:normal;font-display:swap;src:url('assets/fonts/Manrope-Bold.ttf') format('truetype')}
+
+:root{
+  --red50:#FFF2F1; --red100:#FFE1DF; --red500:#FF6C64; --red600:#FF2C20; --red700:#ED2115;
+  --grey50:#FAFAFA; --grey100:#E9EAEB; --grey200:#D5D7DA; --grey300:#A4A7AE; --grey400:#717680;
+  --grey500:#535862; --grey600:#414651; --grey700:#252B37; --grey800:#181D27; --grey900:#0A0D12;
+  --white:#FFFFFF; --bg:#F5F5F5;
+  --font:'Manrope','Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+body{background:#e4e6ea;color:var(--grey900);font-family:var(--font);font-size:14px;line-height:20px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button{font-family:var(--font);cursor:pointer;color:inherit}
+img{display:block}
+[hidden]{display:none !important}
+.ic{display:block;flex:none;width:24px;height:24px}
+.ic.s12{width:12px;height:12px}.ic.s14{width:14px;height:14px}.ic.s16{width:16px;height:16px}
+.ic.s18{width:18px;height:18px}.ic.s20{width:20px;height:20px}.ic.s25{width:24px;height:25px}.ic.s32{width:32px;height:32px}
+.empty-space{width:16px;height:1px;flex:none}
+
+#stage{min-height:100dvh;display:flex;align-items:center;justify-content:center}
+.device{position:relative;width:100%;max-width:430px;height:100dvh;background:var(--grey50);overflow:hidden;display:flex;flex-direction:column}
+@media (min-width:540px) and (min-height:720px){
+  #stage{padding:20px}
+  .device{width:390px;height:844px;max-height:calc(100dvh - 40px);border-radius:46px;
+    box-shadow:0 0 0 10px #171a21,0 0 0 12px #343a46,0 34px 90px rgba(10,13,18,.35)}
+  .home-indicator{display:block}
+}
+.home-indicator{display:none;position:absolute;left:50%;bottom:8px;width:120px;height:5px;border-radius:3px;background:rgba(10,13,18,.28);transform:translateX(-50%);z-index:60;pointer-events:none}
+
+/* ---------- tabs & scaffold ---------- */
+.tab{display:none;flex-direction:column;flex:1;min-height:0;height:100%}
+.tab.active{display:flex}
+.scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.tab[data-tab="home"] .scroll{background:var(--grey50)}
+.tab[data-tab="tot"] .scroll,.tab[data-tab="redeem"] .scroll{background:var(--bg)}
+.tab[data-tab="mypage"] .scroll{background:var(--grey50)}
+
+.appbar{flex:none;background:var(--white);padding-top:env(safe-area-inset-top);z-index:10}
+.appbar--soft{background:var(--grey50)}
+.appbar-inner{height:56px;display:flex;align-items:center;padding:0 8px}
+.appbar-inner.tall{height:64px;padding:0 4px 0 16px}
+.appbar-title{flex:1;min-width:0;font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appbar-title.center{text-align:center}
+.appbar-title.bold{font-weight:700}
+.icon-btn{position:relative;width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;background:none;border:0;border-radius:50%;color:var(--grey900);padding:0;transition:background .15s}
+.icon-btn:active{background:rgba(10,13,18,.06)}
+.flag-btn{width:44px;height:44px;flex:none;background:none;border:0;display:flex;align-items:center;justify-content:center;padding:0}
+.flag-btn img{width:24px;height:24px;border-radius:50%;border:1px solid var(--grey200);object-fit:cover}
+.badge-count{position:absolute;top:4px;right:2px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--red600);color:#fff;font-size:10px;line-height:16px;font-weight:500;text-align:center}
+
+/* ---------- bottom nav (V.1 MainScreen) ---------- */
+.bottom-nav{position:absolute;left:0;right:0;bottom:0;height:calc(75px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);display:flex;align-items:center;z-index:30}
+.nav-tab{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:none;border:0;color:var(--grey300);font-size:12px;line-height:16px;font-weight:500;padding:0;transition:color .15s}
+.nav-tab:active{background:rgba(10,13,18,.04)}
+.nav-tab.active{color:var(--red700)}
+.nav-cam{width:54px;height:54px;margin:0 23px;border-radius:50%;background:var(--red700);border:0;display:flex;align-items:center;justify-content:center;color:#fff;flex:none;padding:0;box-shadow:0 2px 8px rgba(237,33,21,.32);transition:transform .12s}
+.nav-cam:active{transform:scale(.94)}
+.tab-bottom-space{height:calc(75px + env(safe-area-inset-bottom) + 24px)}
+.tab-bottom-space.short{height:calc(75px + env(safe-area-inset-bottom) + 4px)}
+.foot-note{font-size:11px;line-height:16px;color:var(--grey400);text-align:center;padding:24px 16px 8px;letter-spacing:-.1px}
+
+/* ---------- home: header ---------- */
+.home-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:4px 16px 0}
+.hh-name{font-size:18px;line-height:28px;font-weight:600;letter-spacing:-.2px}
+.hh-loc{margin-top:4px;display:inline-flex;align-items:center;gap:4px;max-width:190px;padding:4px 8px;border-radius:16px;background:var(--grey100);font-size:14px;line-height:20px;color:var(--grey900)}
+.hh-loc .ic{width:16px;height:16px}
+.hh-loc span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hh-right{display:flex;flex-direction:column;align-items:flex-end;flex:none}
+.hh-coin{display:flex;align-items:center;gap:4px;font-size:20px;line-height:28px;font-weight:600}
+.hh-coin img{width:18px;height:18px}
+.hh-meta{margin-top:6px;display:flex;align-items:center;gap:16px}
+.hh-meta span{display:inline-flex;align-items:center;gap:4px;font-size:16px;line-height:24px}
+
+/* ---------- home: point card + EarthWidget ---------- */
+.point-card{margin:16px 16px 0;height:440px;background:var(--white);border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.15);display:flex;flex-direction:column;overflow:hidden}
+.earth-area{position:relative;flex:1;min-height:0}
+.earth-wrap{position:absolute;left:50%;top:50%;width:240px;height:240px;margin:-120px 0 0 -120px}
+.earth-glow{position:absolute;inset:0;border-radius:50%;pointer-events:none}
+.earth-wrap canvas{position:absolute;inset:0;width:240px;height:240px;border-radius:50%}
+.earth-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;padding-bottom:2px}
+.earth-date{font-size:14px;line-height:20px;color:var(--grey600)}
+.earth-point{display:flex;align-items:center;justify-content:center;gap:2px;margin-top:0}
+.earth-num{font-size:36px;line-height:44px;font-weight:700;letter-spacing:-.5px}
+.earth-num.done{width:200px;font-size:24px;line-height:32px;text-align:center;letter-spacing:-.3px}
+.earth-point img{width:32px;height:32px}
+.hero-shadow{position:absolute;left:50%;bottom:32.5px;width:65px;height:65px;margin-left:-32.5px;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 4px rgba(0,0,0,.25);background:linear-gradient(135deg,#0CE800,#09AC00)}
+.hero{position:absolute;left:50%;bottom:47px;width:120px;height:80px;margin-left:-60px;padding:0;border:0;background:none;display:flex;align-items:center;justify-content:center;z-index:3;transition:transform .1s ease-out}
+.hero:active{transform:translate(2px,-6px)}
+.hero.jump{transform:translate(7px,-20px)}
+.hero img{width:120px;height:80px;object-fit:contain;pointer-events:none;animation:idle-bob 1.6s ease-in-out infinite}
+@keyframes idle-bob{0%{transform:translateY(0)}37.5%{transform:translateY(-10px)}75%{transform:translateY(0)}100%{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.hero img{animation:none}}
+.hero-tip{position:absolute;bottom:130px;left:calc(50% + 30px);z-index:4;background:var(--red600);color:#fff;font-size:10px;line-height:14px;font-weight:600;padding:4px 8px;border-radius:8px;box-shadow:0 2px 4px rgba(0,0,0,.2);white-space:nowrap;pointer-events:none;transition:opacity .3s}
+.coin-fly{position:absolute;width:24px;height:24px;z-index:50;pointer-events:none;will-change:transform}
+
+.point-earn{margin-top:1px;padding:0 16px;display:flex;flex-wrap:wrap;gap:0 24px}
+.point-earn span{display:inline-flex;align-items:center;gap:8px;font-size:16px;line-height:24px}
+.point-earn img{width:18px;height:18px}
+.point-earn b{font-weight:400}
+.counters{display:flex;margin-top:16px}
+.counter{flex:1;min-width:0;padding:0;border:0;background:none;position:relative;display:flex;justify-content:center}
+.counter-box{position:relative;display:flex;align-items:center;justify-content:center;width:100%;padding:16px 0;border:1px solid var(--grey100);border-radius:0}
+.counter-icon{position:relative;display:block;width:21px;height:20px}
+.counter-icon img{width:21px;height:20px}
+.counter-badge{position:absolute;top:-9px;right:-9px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--grey900);color:#fff;font-size:12px;line-height:16px;font-weight:400;text-align:center}
+.counter-tip{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%) translateY(4px);background:rgba(0,0,0,.72);color:#fff;font-size:12px;line-height:16px;padding:5px 8px;border-radius:4px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:8}
+.counter.show .counter-tip{opacity:1;transform:translateX(-50%) translateY(0)}
+.counter:active .counter-box{background:var(--grey50)}
+
+/* ---------- home: notice banner ---------- */
+.notice-banner{margin:16px 16px 0;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;background:var(--red100) url('assets/img/bg_notification.png') center/cover no-repeat;font-size:14px;line-height:20px}
+.notice-banner img{width:20px;height:20px;flex:none}
+
+/* ---------- home: mobile gift voucher categories ---------- */
+.vouchers{margin-top:24px}
+.sec-head{display:flex;align-items:center;justify-content:space-between;padding:0 16px;min-height:32px}
+.sec-title{font-size:16px;line-height:24px;font-weight:700;letter-spacing:-.2px}
+.see-all{display:inline-flex;align-items:center;gap:4px;height:40px;padding:0 2px 0 8px;margin-right:-6px;border:0;background:none;color:var(--red600);font-size:14px;line-height:20px;font-weight:500}
+.see-all:active{opacity:.6}
+.voucher-row{margin-top:8px;display:flex;gap:16px;padding:0 16px 4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.voucher-row::-webkit-scrollbar{display:none}
+.voucher{flex:none;width:66px;padding:0;border:0;background:none;display:flex;flex-direction:column;align-items:center}
+.voucher:active{transform:scale(.96)}
+.voucher-icon{width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;letter-spacing:-.3px}
+.voucher-icon.dark{color:#3a2c00}
+.voucher-name{margin-top:6px;max-width:66px;font-size:14px;line-height:20px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scroll-indicator{position:relative;width:32px;height:4px;margin:16px auto 0;border-radius:2px;background:#d9d9d9}
+.scroll-thumb{position:absolute;left:0;top:0;height:4px;width:13px;border-radius:2px;background:var(--red600)}
+
+/* ---------- home / tot: filter + post grid ---------- */
+.feed-sec{margin-top:24px;padding:0 16px}
+.filter-row{margin-top:16px;display:flex;gap:8px}
+.filter-btn{flex:1;min-width:0;height:40px;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 4px;border:1px solid var(--grey200);border-radius:6px;background:transparent;font-size:14px;line-height:20px;font-weight:500;color:var(--grey900);white-space:nowrap}
+.filter-btn:active{background:var(--grey100)}
+.filter-btn img{width:20px;height:20px;flex:none}
+.filter-btn.reset{flex:none;width:42px;padding:0}
+.post-grid{margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:8px 0 0}
+.post{height:279px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.post-img-wrap{position:relative;flex:1;min-height:0;border-radius:4px;overflow:hidden;padding:0;border:0;background:var(--grey100);width:100%;display:block}
+.post-img{width:100%;height:100%;object-fit:cover;transition:transform .25s}
+.post-img-wrap:active .post-img{transform:scale(.98)}
+.post-tags{position:absolute;top:4px;left:4px;display:flex;gap:4px}
+.tag-new{display:flex;padding:4px 8px;border-radius:4px;background:linear-gradient(90deg,#ff2f2a,#c61410)}
+.tag-seen{display:flex;padding:4px 8px;border-radius:4px;background:rgba(10,13,18,.7)}
+.tag-new img,.tag-seen img{width:16px;height:16px}
+.post-bottom{display:flex;flex-direction:column;gap:12px}
+.post-meta-row{display:flex;align-items:flex-start;justify-content:space-between;gap:4px}
+.post-author-block{flex:1;min-width:0}
+.post-author{display:flex;align-items:center;gap:4px;min-width:0}
+.post-avatar{width:24px;height:24px;border-radius:50%;border:1px solid #fff;object-fit:cover;flex:none;background:var(--grey100)}
+.post-author-txt{min-width:0;flex:1}
+.post-name{font-size:14px;line-height:20px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.post-time{font-size:12px;line-height:16px;font-weight:300;color:var(--grey500);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.post-addr{margin-top:4px;font-size:12px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--grey900)}
+.post-more{width:28px;height:28px;margin:-2px -2px 0 0;padding:0;border:0;background:none;display:flex;align-items:center;justify-content:center;color:var(--grey900);border-radius:50%}
+.post-actions{display:flex;gap:8px}
+.act{flex:1;min-width:0;height:28px;display:flex;align-items:center;justify-content:center;gap:4px;padding:0;border:0;border-radius:14px;background:var(--grey100);color:var(--grey900);font-size:14px;line-height:20px;font-weight:500;position:relative}
+.act::after{content:'';position:absolute;left:0;right:0;top:-8px;bottom:-8px}
+.act:active{background:var(--grey200)}
+.act.liked{color:var(--red700)}
+.more-btn{margin-top:8px;width:100%;height:40px;display:flex;align-items:center;justify-content:center;gap:4px;border:1px solid var(--grey200);border-radius:6px;background:transparent;color:var(--red600);font-size:14px;line-height:20px;font-weight:500}
+.more-btn:active{background:var(--grey100)}
+
+/* ---------- ranking list (shared by home + ranking page style) ---------- */
+.ranking-sec{margin-top:24px}
+.top3-card{margin:16px 16px 0;padding:16px 0;display:flex;align-items:flex-end;background:var(--white);border-radius:8px;box-shadow:0 1px 8px rgba(0,0,0,.06)}
+.contrib{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center}
+.contrib-frame{position:relative;width:85px;height:120px}
+.contrib-frame img.avatar{position:absolute;left:0;top:10px;width:85px;height:85px;border-radius:50%;object-fit:cover;background:var(--grey100)}
+.contrib-frame img.frame{position:absolute;inset:0;width:85px;height:120px;object-fit:cover;pointer-events:none}
+.contrib-name{margin-top:10px;width:92%;max-width:96px;height:40px;font-size:14px;line-height:20px;font-weight:600;text-align:center;overflow:hidden}
+.contrib-pts{margin-top:2px;font-size:12px;line-height:16px}
+.rank-rest{margin:8px 16px 0;display:flex;flex-direction:column;gap:8px}
+.rank-row{display:flex;align-items:center;gap:6px;padding:8px 12px;background:var(--white);border-radius:8px;box-shadow:0 1px 8px rgba(0,0,0,.06)}
+.rank-no{width:40px;flex:none;text-align:center;font-size:16px;line-height:24px;font-weight:700}
+.rank-avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;background:var(--grey100)}
+.rank-name{flex:1;min-width:0;font-size:14px;line-height:20px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank-pts{font-size:12px;line-height:16px;font-weight:700}
+.rank-row .ic{padding:0}
+.rank-row img.booth{width:20px;height:20px;flex:none}
+.rank-row.me{outline:1.5px solid var(--red100)}
+
+/* ---------- T.O.T tab ---------- */
+.tot-body{padding:16px 16px 0}
+.tot-body .filter-row{margin-top:0}
+.tot-grid{margin-top:0;padding-top:16px}
+.tot-bottom-space{height:calc(120px + env(safe-area-inset-bottom))}
+
+/* ---------- Redeem tab ---------- */
+.subtabs{display:flex;background:var(--white)}
+.subtab{flex:1;height:44px;position:relative;border:0;background:none;font-size:16px;line-height:24px;font-weight:500;color:var(--grey500);padding:0}
+.subtab.active{color:var(--red600)}
+.subtab.active::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--red600)}
+.rw-block{background:var(--white);padding:16px}
+.rw-block + .rw-block,.rw-block + .invite-banner,.invite-banner + .rw-block{margin-top:4px}
+.rw-title{font-size:16px;line-height:24px;font-weight:700;letter-spacing:-.2px}
+.rw-head{display:flex;align-items:center;justify-content:space-between}
+.country-btn{width:44px;height:40px;display:flex;align-items:center;justify-content:flex-end;padding:0;border:0;background:none}
+.country-btn img{width:24px;height:24px;border-radius:50%;border:1px solid var(--grey200)}
+.daily-cards{margin-top:8px;display:flex;gap:6px}
+.daily-card{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px;border:1px solid var(--grey100);border-radius:8px;background:var(--grey50)}
+.daily-desc{font-size:16px;line-height:22px;font-weight:600;text-align:center;white-space:pre-line}
+.pill-btn{width:100%;height:28px;display:flex;align-items:center;justify-content:center;gap:4px;border:1px solid var(--grey200);border-radius:6px;background:var(--white);font-size:14px;line-height:20px;font-weight:500;color:var(--grey900);padding:0 2px;position:relative;white-space:nowrap}
+.pill-btn::after{content:'';position:absolute;left:0;right:0;top:-8px;bottom:-8px}
+.pill-btn:active{opacity:.8}
+.pill-btn.red{background:var(--red600);border-color:var(--red600);color:#fff}
+.pill-btn.muted{background:var(--grey300);border-color:var(--grey300);color:#fff}
+.pill-btn img{width:16px;height:16px}
+.invite-banner{position:relative;height:150px;background:var(--red50);overflow:hidden;padding:0 16px;display:flex;align-items:center}
+.invite-waves{position:absolute;right:0;top:0;height:100%;width:auto;pointer-events:none}
+.invite-text{position:relative;z-index:1;flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.invite-title{font-size:16px;line-height:24px;font-weight:700}
+.invite-sub{font-size:14px;line-height:20px;max-width:170px}
+.invite-btn{margin-top:8px;height:32px;min-width:74px;padding:0 14px;border:1px solid var(--grey200);border-radius:6px;background:var(--white);font-size:16px;line-height:24px;font-weight:500;color:var(--grey900);position:relative}
+.invite-btn:active{background:var(--grey100)}
+.invite-img{position:relative;z-index:1;width:204px;max-width:58%;height:125px;object-fit:contain;flex:none;margin-right:-8px}
+.brand-row{margin-top:12px;display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.brand-row::-webkit-scrollbar{display:none}
+.brand{flex:none;width:60px;padding:0;border:0;background:none;display:flex;flex-direction:column;align-items:center}
+.brand-icon{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:-.2px}
+.brand-name{margin-top:4px;max-width:60px;font-size:12px;line-height:16px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.deal-list{margin-top:4px}
+.deal{display:flex;align-items:flex-start;gap:12px;padding:16px 0;width:100%;border:0;border-top:1px solid var(--grey100);background:none;text-align:left}
+.deal:first-child{border-top:0}
+.deal:active{opacity:.7}
+.deal-img{width:60px;height:60px;border-radius:4px;object-fit:cover;flex:none;background:var(--grey100)}
+.deal-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.deal-brand{display:flex;align-items:center;gap:8px;min-width:0;font-size:14px;line-height:20px}
+.deal-brand-icon{width:20px;height:20px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:8px;font-weight:700}
+.deal-brand span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.deal-title{font-size:16px;line-height:24px;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.deal-price{display:flex;align-items:center;gap:4px;font-size:14px;line-height:20px}
+.deal-price img{width:16px;height:16px}
+.redeem-bottom-space{height:calc(100px + env(safe-area-inset-bottom))}
+.rank-cards{margin-top:8px;display:flex;gap:6px}
+.rank-card{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 8px;border-radius:8px;border:1px solid}
+.rank-desc{font-size:16px;line-height:24px;font-weight:600}
+.rank-card.orange{background:rgba(255,146,10,.1);border-color:rgba(255,146,10,.5)}
+.rank-card.gold{background:rgba(255,214,0,.12);border-color:rgba(255,214,0,.55)}
+.rank-card.red{background:rgba(255,44,32,.1);border-color:rgba(255,44,32,.5)}
+.rank-card .pill-btn.orange{background:#FF920A;border-color:#FF920A}
+.rank-card .pill-btn.gold{background:#FFD600;border-color:#FFD600}
+.rank-card .pill-btn.red{background:var(--red600);border-color:var(--red600)}
+
+/* ---------- My Page tab ---------- */
+.mp-header{background:var(--white);display:flex;align-items:center;gap:12px;padding:16px}
+.mp-avatar{width:48px;height:48px;border-radius:8px;object-fit:cover;background:var(--grey100);flex:none}
+.mp-user{flex:1;min-width:0}
+.mp-name{font-size:16px;line-height:24px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-loc{margin-top:2px;display:flex;align-items:center;gap:2px;min-width:0;font-size:14px;line-height:20px;font-weight:500}
+.mp-loc .ic{width:16px;height:16px;color:var(--grey600)}
+.mp-loc span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-edit{flex:none;height:32px;padding:0 12px;display:flex;align-items:center;gap:4px;border:1px solid var(--grey200);border-radius:6px;background:transparent;font-size:14px;line-height:20px;font-weight:500}
+.mp-edit:active{background:var(--grey100)}
+.mp-edit .ic{width:20px;height:20px}
+.mp-settings-label{margin-top:16px;padding:0 16px;font-size:16px;line-height:24px;font-weight:700}
+.mp-card{margin:12px 16px 0;background:var(--white);border-radius:8px;box-shadow:0 1px 8px rgba(0,0,0,.06);overflow:hidden}
+.mp-item{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border:0;background:none;text-align:left;font-size:14px;line-height:20px;font-weight:500}
+.mp-item:active{background:var(--grey50)}
+.mp-item + .mp-item{border-top:1px solid var(--grey100)}
+.mp-item img{width:24px;height:24px;flex:none}
+.mp-item span{flex:1}
+.mp-item .ic{width:18px;height:18px;color:var(--grey800)}
+.mp-bottom-space{height:calc(80px + env(safe-area-inset-bottom))}
+
+/* ---------- camera screen (V.1 MainCamera) ---------- */
+.camera-screen{position:absolute;inset:0;z-index:40;background:var(--white);display:flex;flex-direction:column}
+.cam-appbar{padding-top:env(safe-area-inset-top);background:var(--white);flex:none}
+.cam-appbar-row{height:56px;display:flex;align-items:center;padding:0 4px}
+.cam-title{flex:1;display:flex;justify-content:center;align-items:center;gap:8px;height:28px;padding-right:4px}
+.cam-title img{width:27px;height:18px}
+.cam-title b{font-size:18px;line-height:28px;font-weight:800;letter-spacing:.3px}
+.cam-body{flex:1;min-height:0;display:flex;flex-direction:column;gap:16px;padding:16px}
+.cam-preview{position:relative;flex:1;min-height:0;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,#e9eaeb 0%,#d5d7da 55%,#f5f5f5 100%);display:flex;align-items:center;justify-content:center}
+.cam-preview-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:24px}
+.cam-preview-inner img{width:96px;height:96px;opacity:.9}
+.cam-preview-inner p{margin:0;font-size:14px;line-height:20px;color:var(--grey600);max-width:230px}
+.cam-tag{position:absolute;top:10px;left:10px;padding:4px 8px;border-radius:12px;background:var(--red600);color:#fff;font-size:10px;line-height:14px;font-weight:600}
+.cam-loc{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:4px;padding:4px 8px;border-radius:12px;background:rgba(255,255,255,.9);font-size:12px;line-height:16px;font-weight:500}
+.cam-loc img{width:14px;height:14px}
+.cam-steps{display:flex;gap:8px;flex:none}
+.cam-step{flex:1;position:relative;height:110px;border:1px solid var(--grey100);border-radius:8px;background:var(--white);overflow:hidden;padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:4px}
+.cam-step .step-no{position:absolute;top:0;right:0;width:50px;height:28px;background:var(--grey100);border-bottom-left-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;line-height:24px;font-weight:700}
+.cam-step img{width:32px;height:32px}
+.cam-step span{font-size:14px;line-height:20px;padding-right:8px}
+.cam-step.active{border-color:var(--red600)}
+.cam-shoot-wrap{flex:none;display:flex;justify-content:center;padding-bottom:8px}
+.cam-shoot{width:80px;height:80px;border-radius:50%;border:2px solid var(--red600);background:var(--red600);padding:0;transition:transform .12s}
+.cam-shoot:active{transform:scale(.94)}
+.cam-gallery{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;color:var(--grey600)}
+.cam-gallery img{width:64px;height:64px}
+.cam-gallery p{margin:0;font-size:14px;line-height:20px}
+
+/* ---------- toast + bottom sheet ---------- */
+.toast{position:absolute;left:50%;bottom:calc(95px + env(safe-area-inset-bottom));transform:translate(-50%,8px);max-width:calc(100% - 48px);padding:10px 16px;border-radius:20px;background:rgba(10,13,18,.86);color:#fff;font-size:13px;line-height:18px;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:70}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.sheet-backdrop{position:absolute;inset:0;z-index:80;background:rgba(10,13,18,.45);display:flex;align-items:flex-end}
+.sheet{width:100%;background:#fff;border-radius:20px 20px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;text-align:center;animation:sheet-up .22s ease-out}
+@keyframes sheet-up{from{transform:translateY(30px);opacity:.6}to{transform:translateY(0);opacity:1}}
+.sheet-grip{width:40px;height:4px;border-radius:2px;background:var(--grey200);margin-bottom:16px}
+.sheet-title{font-size:18px;line-height:26px;font-weight:700}
+.sheet-body{margin-top:8px;font-size:14px;line-height:22px;color:var(--grey700)}
+.sheet-note{margin-top:10px;font-size:12px;line-height:16px;color:var(--grey400)}
+.sheet-btn{margin-top:16px;width:100%;height:48px;border:0;border-radius:8px;background:var(--red600);color:#fff;font-size:16px;font-weight:600}
+.sheet-btn:active{background:var(--red700)}
+.press:active{opacity:.8}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="i-home_tab_ic" viewBox="0 0 24 24" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M13.717 15.2913C14.921 15.2913 15.901 16.2643 15.901 17.4603V20.5362C15.901 20.7932 16.107 20.9992 16.371 21.0052H18.277C19.779 21.0052 21 19.7993 21 18.3173V9.59325C20.993 9.08325 20.75 8.60325 20.333 8.28425L13.74 3.02625C12.855 2.32525 11.617 2.32525 10.729 3.02825L4.181 8.28225C3.748 8.61125 3.505 9.09125 3.5 9.61025V18.3173C3.5 19.7993 4.721 21.0052 6.223 21.0052H8.147C8.418 21.0052 8.638 20.7902 8.638 20.5262C8.638 20.4682 8.645 20.4102 8.657 20.3552V17.4603C8.657 16.2713 9.631 15.2993 10.826 15.2913H13.717ZM18.277 22.5053H16.353C15.251 22.4793 14.401 21.6143 14.401 20.5363V17.4603C14.401 17.0913 14.094 16.7913 13.717 16.7913H10.831C10.462 16.7933 10.157 17.0943 10.157 17.4603V20.5263C10.157 20.6013 10.147 20.6733 10.126 20.7413C10.018 21.7313 9.172 22.5053 8.147 22.5053H6.223C3.894 22.5053 2 20.6262 2 18.3172V9.60325C2.01 8.60925 2.468 7.69925 3.259 7.10025L9.794 1.85525C11.233 0.71525 13.238 0.71525 14.674 1.85325L21.256 7.10325C22.029 7.69225 22.487 8.60025 22.5 9.58225V18.3172C22.5 20.6262 20.606 22.5053 18.277 22.5053Z" fill="currentColor"/></symbol><symbol id="i-chat_ic" viewBox="0 0 17 16" fill="none"><path d="M5.25 5.5H11.25M5.25 7.5H8.25M1.75 8.50623C1.75 9.57362 2.49894 10.5027 3.55497 10.658C4.30731 10.7686 5.06816 10.853 5.83657 10.9103C6.07003 10.9277 6.28345 11.0502 6.41331 11.245L8.25 14L10.0867 11.245C10.2165 11.0502 10.43 10.9278 10.6634 10.9104C11.4318 10.8531 12.1927 10.7687 12.945 10.6581C14.001 10.5028 14.75 9.5737 14.75 8.5063V4.4937C14.75 3.42631 14.001 2.49722 12.945 2.34196C11.4127 2.11668 9.84507 2 8.25019 2C6.65517 2 5.08741 2.1167 3.55498 2.34202C2.49894 2.49729 1.75 3.42637 1.75 4.49376V8.50623Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-home_redeem_ic" viewBox="0 0 24 24" fill="none"><path d="M16.5 6V6.75M16.5 9.75V10.5M16.5 13.5V14.25M16.5 17.25V18M7.5 12.75H12.75M7.5 15H10.5M3.375 5.25C2.75368 5.25 2.25 5.75368 2.25 6.375V9.40135C3.1467 9.92006 3.75 10.8896 3.75 12C3.75 13.1104 3.1467 14.0799 2.25 14.5987V17.625C2.25 18.2463 2.75368 18.75 3.375 18.75H20.625C21.2463 18.75 21.75 18.2463 21.75 17.625V14.5987C20.8533 14.0799 20.25 13.1104 20.25 12C20.25 10.8896 20.8533 9.92006 21.75 9.40135V6.375C21.75 5.75368 21.2463 5.25 20.625 5.25H3.375Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-home_profile_ic" viewBox="0 0 24 24" fill="none"><path d="M15.7498 6C15.7498 8.07107 14.0709 9.75 11.9998 9.75C9.92877 9.75 8.24984 8.07107 8.24984 6C8.24984 3.92893 9.92877 2.25 11.9998 2.25C14.0709 2.25 15.7498 3.92893 15.7498 6Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M4.50098 20.1182C4.57128 16.0369 7.90171 12.75 11.9998 12.75C16.0981 12.75 19.4286 16.0371 19.4987 20.1185C17.2159 21.166 14.6762 21.75 12.0002 21.75C9.32384 21.75 6.78394 21.1659 4.50098 20.1182Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-home_camera_ic" viewBox="0 0 24 25" fill="none"><path d="M6.82689 6.6749C6.46581 7.25354 5.86127 7.63398 5.186 7.72994C4.80655 7.78386 4.42853 7.84223 4.05199 7.90497C2.99912 8.08042 2.25 9.00663 2.25 10.074V18.5C2.25 19.7426 3.25736 20.75 4.5 20.75H19.5C20.7426 20.75 21.75 19.7426 21.75 18.5V10.074C21.75 9.00664 21.0009 8.08043 19.948 7.90498C19.5715 7.84223 19.1934 7.78387 18.814 7.72995C18.1387 7.63398 17.5342 7.25354 17.1731 6.67491L16.3519 5.35889C15.9734 4.75237 15.3294 4.35838 14.6155 4.32005C13.7496 4.27355 12.8775 4.25 12 4.25C11.1225 4.25 10.2504 4.27355 9.3845 4.32005C8.6706 4.35838 8.02658 4.75237 7.64809 5.35889L6.82689 6.6749Z" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M16.5 13.25C16.5 15.7353 14.4853 17.75 12 17.75C9.51472 17.75 7.5 15.7353 7.5 13.25C7.5 10.7647 9.51472 8.75 12 8.75C14.4853 8.75 16.5 10.7647 16.5 13.25Z" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M18.75 11H18.7575V11.0075H18.75V11Z" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-ic_notification" viewBox="0 0 24 24" fill="none"><path d="M14.8559 17.0817C16.7504 16.857 18.5773 16.4116 20.3102 15.7719C18.8734 14.177 17.9988 12.0656 17.9988 9.75V9.04919C17.999 9.03281 17.999 9.01641 17.999 9C17.999 5.68629 15.3127 3 11.999 3C8.68531 3 5.99902 5.68629 5.99902 9L5.99883 9.75C5.99883 12.0656 5.1243 14.177 3.6875 15.7719C5.42043 16.4116 7.24746 16.857 9.14216 17.0818M14.8559 17.0817C13.919 17.1928 12.9656 17.25 11.9988 17.25C11.0322 17.25 10.0789 17.1929 9.14216 17.0818M14.8559 17.0817C14.9488 17.3711 14.999 17.6797 14.999 18C14.999 19.6569 13.6559 21 11.999 21C10.3422 21 8.99902 19.6569 8.99902 18C8.99902 17.6797 9.04921 17.3712 9.14216 17.0818" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-ticker_ic" viewBox="0 0 16 16" fill="none"><path d="M11 4V4.5M11 6.5V7M11 9V9.5M11 11.5V12M5 8.5H8.5M5 10H7M2.25 3.5C1.83579 3.5 1.5 3.83579 1.5 4.25V6.26756C2.0978 6.61337 2.5 7.25972 2.5 8C2.5 8.74028 2.0978 9.38663 1.5 9.73244V11.75C1.5 12.1642 1.83579 12.5 2.25 12.5H13.75C14.1642 12.5 14.5 12.1642 14.5 11.75V9.73244C13.9022 9.38663 13.5 8.74028 13.5 8C13.5 7.25972 13.9022 6.61337 14.5 6.26756V4.25C14.5 3.83579 14.1642 3.5 13.75 3.5H2.25Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-trophy_ic" viewBox="0 0 16 16" fill="none"><path d="M11.0002 12.5H5.00017M11.0002 12.5C12.1047 12.5 13.0002 13.3954 13.0002 14.5H3.00017C3.00017 13.3954 3.8956 12.5 5.00017 12.5M11.0002 12.5V10.25C11.0002 9.83579 10.6644 9.5 10.2502 9.5H9.66908M5.00017 12.5V10.25C5.00017 9.83579 5.33596 9.5 5.75017 9.5H6.33126M9.66908 9.5H6.33126M9.66908 9.5C9.30419 8.86922 9.07315 8.15132 9.01479 7.38515M6.33126 9.5C6.69615 8.86922 6.92719 8.15132 6.98556 7.38515M3.50017 2.82424C2.84531 2.91947 2.19708 3.03517 1.55615 3.17067C1.85636 4.94899 3.33012 6.32855 5.15327 6.48517M3.50017 2.82424V3C3.50017 4.40519 4.14424 5.65994 5.15327 6.48517M3.50017 2.82424V1.81393C4.97045 1.60701 6.47282 1.5 8.00017 1.5C9.52753 1.5 11.0299 1.60701 12.5002 1.81393V2.82424M5.15327 6.48517C5.67832 6.91457 6.30219 7.22767 6.98556 7.38515M12.5002 2.82424V3C12.5002 4.40519 11.8561 5.65994 10.8471 6.48517M12.5002 2.82424C13.155 2.91947 13.8033 3.03517 14.4442 3.17067C14.144 4.94899 12.6702 6.32855 10.8471 6.48517M10.8471 6.48517C10.322 6.91457 9.69815 7.22767 9.01479 7.38515M9.01479 7.38515C8.6887 7.46029 8.34907 7.5 8.00017 7.5C7.65127 7.5 7.31164 7.46029 6.98556 7.38515" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-wallet_ic" viewBox="0 0 18 18" fill="none"><g clip-path="url(#wallet_ic-clip0_29966_2450)"> <path d="M12.9256 6.31289C12.9256 8.34844 11.2732 10.0148 9.2377 10.0148C7.20215 10.0148 5.5498 8.35195 5.5498 6.31289C5.5498 4.27383 7.20215 2.625 9.2377 2.625C11.2732 2.625 12.9256 4.27383 12.9256 6.31289Z" fill="url(#wallet_ic-paint0_linear_29966_2450)"/> <path d="M9.45 8.7999C10.9412 8.7999 12.15 7.59107 12.15 6.0999C12.15 4.60873 10.9412 3.3999 9.45 3.3999C7.95883 3.3999 6.75 4.60873 6.75 6.0999C6.75 7.59107 7.95883 8.7999 9.45 8.7999Z" fill="#FFDA00"/> <path d="M9.19125 5.49444C9.13853 5.54861 9.11061 5.62361 9.11061 5.71944C9.11061 5.81528 9.14163 5.89444 9.20365 5.95139C9.26568 6.00833 9.36492 6.0625 9.50138 6.11528C9.63784 6.16667 9.76654 6.22083 9.88749 6.27639C10.0084 6.33194 10.1123 6.39583 10.2007 6.46667C10.2891 6.5375 10.3573 6.62083 10.407 6.71528C10.4256 6.75139 10.4814 6.81944 10.4814 6.81944C10.4814 6.81944 10.4814 7.05 10.4814 7.05694C10.4814 7.28194 10.4023 7.46528 10.2426 7.60694C10.0829 7.74861 9.86733 7.83194 9.59287 7.85556V8.25H9.24242V7.85139C8.92298 7.82083 8.67798 7.72361 8.50586 7.55694C8.33529 7.39028 8.25 7.17222 8.25 6.9V6.69167L8.99121 6.9C8.99121 7.05 9.02843 7.16389 9.10286 7.24167C9.17729 7.31944 9.28274 7.35833 9.41919 7.35833C9.51844 7.35833 9.59752 7.33194 9.65489 7.27778C9.71227 7.22361 9.74018 7.15139 9.74018 7.05833C9.74018 6.95417 9.71227 6.87361 9.65489 6.81389C9.59752 6.75417 9.49673 6.69861 9.35407 6.64583C9.20986 6.59306 9.07805 6.54028 8.95555 6.48611C8.83305 6.43194 8.72915 6.36944 8.64077 6.29861C8.55238 6.22778 8.4857 6.14583 8.43763 6.05278C8.39111 5.95972 8.36785 5.84722 8.36785 5.71389V5.49306C8.36785 5.49306 8.50586 5.26111 8.61906 5.16528C8.78653 5.02083 9.00982 4.9375 9.28739 4.91389V4.5H9.63784V4.92361C9.9061 4.95972 10.117 5.05833 10.2705 5.22083C10.3759 5.33194 10.5 5.63056 10.5 5.63056V5.83889H9.75569C9.75569 5.70278 9.72622 5.59722 9.6673 5.52361C9.60837 5.45 9.52464 5.41389 9.41609 5.41389C9.31995 5.4125 9.24552 5.44028 9.19125 5.49444Z" fill="#EE9D03"/> <path d="M14.6249 18.0035H4.05693C3.22725 18.0035 2.55225 17.3285 2.55225 16.4988V8.71172C2.55225 7.88203 3.22725 7.20703 4.05693 7.20703H14.6249C15.4546 7.20703 16.1296 7.88203 16.1296 8.71172V16.5023C16.1296 17.332 15.4581 18.0035 14.6249 18.0035Z" fill="url(#wallet_ic-paint1_linear_29966_2450)"/> <path d="M13.7671 14.4423H16.1718C16.5022 14.4423 16.7659 14.1751 16.7659 13.8481V11.6649C16.7659 11.3345 16.4987 11.0708 16.1718 11.0708H13.7671C12.8354 11.0708 12.0796 11.8267 12.0796 12.7583C12.0796 13.6864 12.8354 14.4423 13.7671 14.4423Z" fill="url(#wallet_ic-paint2_linear_29966_2450)"/> <path d="M13.7321 13.4296C14.1049 13.4296 14.4071 13.1274 14.4071 12.7546C14.4071 12.3818 14.1049 12.0796 13.7321 12.0796C13.3593 12.0796 13.0571 12.3818 13.0571 12.7546C13.0571 13.1274 13.3593 13.4296 13.7321 13.4296Z" fill="url(#wallet_ic-paint3_linear_29966_2450)"/> <path d="M5.38594 2.025C5.38594 3.14297 4.47891 4.06055 3.36094 4.06055C2.24297 4.06055 1.33594 3.14648 1.33594 2.025C1.33594 0.903516 2.24297 0 3.36094 0C4.47891 0 5.38594 0.907031 5.38594 2.025Z" fill="url(#wallet_ic-paint4_linear_29966_2450)"/> <path d="M3.36104 3.46279C4.15128 3.46279 4.79189 2.82218 4.79189 2.03193C4.79189 1.24169 4.15128 0.601074 3.36104 0.601074C2.57079 0.601074 1.93018 1.24169 1.93018 2.03193C1.93018 2.82218 2.57079 3.46279 3.36104 3.46279Z" fill="#FFDA00"/> <path d="M16.9312 3.30469C16.9312 4.18711 16.214 4.91133 15.3315 4.91133C14.4491 4.91133 13.7319 4.19062 13.7319 3.30469C13.7319 2.41875 14.4491 1.70508 15.3315 1.70508C16.214 1.70508 16.9312 2.41875 16.9312 3.30469Z" fill="url(#wallet_ic-paint5_linear_29966_2450)"/> <path d="M15.3317 4.44033C15.9569 4.44033 16.4638 3.9335 16.4638 3.3083C16.4638 2.6831 15.9569 2.17627 15.3317 2.17627C14.7065 2.17627 14.1997 2.6831 14.1997 3.3083C14.1997 3.9335 14.7065 4.44033 15.3317 4.44033Z" fill="#FFDA00"/> </g> <defs> <linearGradient id="wallet_ic-paint0_linear_29966_2450" x1="5.54847" y1="6.31855" x2="12.9243" y2="6.31855" gradientUnits="userSpaceOnUse"> <stop stop-color="#FFB600"/> <stop offset="1" stop-color="#FF9100"/> </linearGradient> <linearGradient id="wallet_ic-paint1_linear_29966_2450" x1="2.55464" y1="12.6061" x2="16.1305" y2="12.6061" gradientUnits="userSpaceOnUse"> <stop stop-color="#FF6700"/> <stop offset="1" stop-color="#F39E09"/> </linearGradient> <linearGradient id="wallet_ic-paint2_linear_29966_2450" x1="12.0812" y1="12.7552" x2="16.7679" y2="12.7552" gradientUnits="userSpaceOnUse"> <stop stop-color="#373E49"/> <stop offset="0.4758" stop-color="#2E343D"/> <stop offset="1" stop-color="#282D35"/> </linearGradient> <linearGradient id="wallet_ic-paint3_linear_29966_2450" x1="13.0561" y1="12.755" x2="14.4059" y2="12.755" gradientUnits="userSpaceOnUse"> <stop stop-color="#FFB600"/> <stop offset="1" stop-color="#FF9100"/> </linearGradient> <linearGradient id="wallet_ic-paint4_linear_29966_2450" x1="1.33407" y1="2.03031" x2="5.38748" y2="2.03031" gradientUnits="userSpaceOnUse"> <stop stop-color="#FFB600"/> <stop offset="1" stop-color="#FF9100"/> </linearGradient> <linearGradient id="wallet_ic-paint5_linear_29966_2450" x1="13.7308" y1="3.30655" x2="16.9316" y2="3.30655" gradientUnits="userSpaceOnUse"> <stop stop-color="#FFB600"/> <stop offset="1" stop-color="#FF9100"/> </linearGradient> <clipPath id="wallet_ic-clip0_29966_2450"> <rect width="18" height="18" fill="white"/> </clipPath> </defs></symbol><symbol id="i-tree_ic" viewBox="0 0 18 18" fill="none"><path d="M9.00008 0C4.25193 0 0.402832 4.0294 0.402832 8.99997C0.402832 13.7362 3.89764 17.6179 8.3349 17.9734L8.41693 17.3095V9.24067H9.59939V17.324L9.68142 17.9719C14.111 17.6083 17.5974 13.7304 17.5974 8.99997C17.5973 4.0294 13.7482 0 9.00008 0Z" fill="#FFB380"/> <path d="M0.419078 3.65147C2.67901 2.74448 5.33531 3.24306 7.1572 5.15089C8.97908 7.05873 9.45519 9.8404 8.58903 12.2069C6.3291 13.1139 3.6728 12.6153 1.85091 10.7075C0.0290247 8.79962 -0.447078 6.01795 0.419078 3.65147Z" fill="#00CA0F"/> <path d="M7.15706 5.15089C8.97887 7.05864 9.45505 9.8404 8.5889 12.2069L0.418945 3.65147C2.67887 2.74448 5.33526 3.24306 7.15706 5.15089Z" fill="#00AE0C"/> <path d="M17.5807 3.65147C15.3208 2.74448 12.6645 3.24306 10.8426 5.15089C9.02072 7.05873 8.54462 9.8404 9.41078 12.2069C11.6707 13.1139 14.327 12.6153 16.1489 10.7075C17.9708 8.79962 18.4469 6.01795 17.5807 3.65147Z" fill="#00CA0F"/> <path d="M17.5806 3.65137L9.41064 12.2068C11.6705 13.1138 14.3269 12.6152 16.1488 10.7074C17.9707 8.79961 18.4468 6.01785 17.5806 3.65137Z" fill="#00AE0C"/> <path d="M8.33496 17.9734C8.55447 17.991 8.77636 18 9.00014 18C9.2295 18 9.45664 17.9904 9.6814 17.9719V9.15479H8.33496V17.9734Z" fill="#54E072"/></symbol><symbol id="i-social_media_ic" viewBox="0 0 18 18" fill="none"><g clip-path="url(#social_media_ic-clip0_29896_18166)"> <path d="M8.63762 0.794922C3.89309 0.794922 0.046875 4.64114 0.046875 9.38567C0.046875 9.89245 0.0911263 10.3889 0.175281 10.8715L7.25678 17.8654C7.70638 17.9381 8.16748 17.9764 8.63759 17.9764C13.3821 17.9764 17.2283 14.1302 17.2283 9.3857C17.2283 4.64117 13.3822 0.794922 8.63762 0.794922Z" fill="#746BF9"/> <path d="M11.0891 4.17619C12.2358 4.17619 13.1654 3.24656 13.1654 2.09981C13.1654 0.953062 12.2358 0.0234375 11.0891 0.0234375C9.94232 0.0234375 9.0127 0.953062 9.0127 2.09981C9.0127 3.24656 9.94232 4.17619 11.0891 4.17619Z" fill="#42C3FC"/> <path d="M11.9978 3.96703C11.9829 3.95465 11.966 3.9441 11.9466 3.93733C11.4001 3.74704 11.4451 3.3169 11.5077 3.10153C11.5283 3.03049 11.5015 2.95525 11.4413 2.91222C11.2271 2.7592 11.2947 2.5202 11.3411 2.41154C11.3579 2.37219 11.3599 2.32812 11.3453 2.2879L10.965 1.23618C10.9493 1.1928 10.9162 1.15841 10.8744 1.1388C10.4035 0.917863 10.4757 0.394527 10.527 0.18372C10.5338 0.156124 10.533 0.127862 10.526 0.101318C9.65294 0.346839 9.0127 1.14827 9.0127 2.09978C9.0127 3.24653 9.94232 4.17615 11.0891 4.17615C11.415 4.17615 11.7233 4.10087 11.9978 3.96703Z" fill="#1AA9E8"/> <path d="M11.089 1.15918C10.4725 1.15918 9.93464 1.49566 9.64897 1.99494C9.6118 2.05991 9.6118 2.13958 9.64897 2.20455C9.93464 2.70384 10.4725 3.04032 11.089 3.04032C11.7054 3.04032 12.2433 2.70384 12.529 2.20455C12.5662 2.13958 12.5662 2.05991 12.529 1.99494C12.2433 1.49566 11.7054 1.15918 11.089 1.15918Z" fill="#E9EFFF"/> <path d="M11.4412 2.91231C11.227 2.75929 11.2946 2.52029 11.341 2.41163C11.3578 2.37229 11.3598 2.32821 11.3452 2.28799L10.9649 1.23627C10.9553 1.20987 10.9388 1.18735 10.9183 1.16895C10.3743 1.22466 9.90792 1.54252 9.64897 1.99506C9.6118 2.06004 9.6118 2.1397 9.64897 2.20468C9.93464 2.70396 10.4725 3.04044 11.089 3.04044C11.2313 3.04044 11.3692 3.02175 11.501 2.98802C11.4887 2.95842 11.4686 2.93191 11.4412 2.91231Z" fill="#BEC8F7"/> <path d="M17.6803 5.50928C17.9441 4.39349 17.2533 3.27516 16.1376 3.0114C15.0218 2.74765 13.9034 3.43836 13.6397 4.55415C13.3759 5.66994 14.0666 6.78828 15.1824 7.05203C16.2982 7.31578 17.4165 6.62507 17.6803 5.50928Z" fill="#FF4155"/> <path d="M16.3461 5.73401C16.3406 5.665 16.2897 5.60911 16.2227 5.5915C16.1663 5.57667 16.1293 5.54175 16.1106 5.51959C16.1026 5.51019 16.0962 5.49988 16.0908 5.48884C16.0581 5.42186 15.8701 5.06754 15.4429 4.83811C15.1131 4.661 15.1422 4.41316 15.1902 4.27915C15.2116 4.21926 15.1955 4.15281 15.15 4.10842C14.7442 3.71233 14.9376 3.28732 15.0515 3.10877C15.0663 3.08545 15.0745 3.05936 15.0767 3.03296C14.2127 3.28427 13.5811 4.08135 13.5811 5.02641C13.5811 6.17315 14.5107 7.10278 15.6574 7.10278C16.2762 7.10278 16.8314 6.83184 17.2118 6.40247C16.4967 6.43305 16.3657 5.97592 16.3461 5.73401Z" fill="#E80054"/> <path d="M16.7717 4.54808C16.584 4.20417 16.1432 4.09035 15.8013 4.28191L15.7178 4.32872C15.6801 4.34986 15.6342 4.34986 15.5965 4.32872L15.4978 4.27345C15.1536 4.0806 14.7182 4.21055 14.536 4.56042H14.5359C14.364 4.89055 14.4797 5.29905 14.8016 5.48595C15.0731 5.6436 15.3304 5.84111 15.5467 6.07706C15.6058 6.14155 15.7085 6.14155 15.7676 6.07703C15.9839 5.84111 16.2411 5.64363 16.5127 5.48595C16.8385 5.29667 16.9531 4.88028 16.7717 4.54808Z" fill="#E9EFFF"/> <path d="M14.8016 5.48588C15.0731 5.64353 15.3304 5.84104 15.5467 6.07699C15.6058 6.14148 15.7085 6.14148 15.7676 6.07696C15.9237 5.90661 16.1014 5.75664 16.2903 5.62691C16.2711 5.61046 16.2479 5.59815 16.2224 5.59142C16.166 5.57659 16.129 5.54166 16.1103 5.5195C16.1023 5.51011 16.0958 5.4998 16.0905 5.48875C16.0578 5.42178 15.8698 5.06745 15.4426 4.83803C15.1128 4.66092 15.1419 4.41308 15.1899 4.27906C15.2008 4.24842 15.2018 4.21609 15.1942 4.18583C14.9293 4.17156 14.6671 4.30855 14.536 4.56032H14.5359C14.364 4.89048 14.4797 5.29898 14.8016 5.48588Z" fill="#BEC8F7"/> <path d="M17.3889 11.8281C18.1996 11.0174 18.1996 9.70286 17.3889 8.89211C16.5781 8.08136 15.2636 8.08136 14.4529 8.89211C13.6421 9.70286 13.6421 11.0174 14.4529 11.8281C15.2636 12.6389 16.5781 12.6389 17.3889 11.8281Z" fill="#FFB332"/> <path d="M16.332 11.585L15.8347 9.33982C15.1029 9.0672 15.3977 8.35269 15.3986 8.35034C14.5061 8.58289 13.8472 9.39428 13.8472 10.3597C13.8472 11.5064 14.7768 12.436 15.9235 12.436C16.1943 12.436 16.4527 12.3837 16.6899 12.2894C16.1744 12.1172 16.332 11.585 16.332 11.585Z" fill="#FF9100"/> <path d="M14.9907 9.33984H16.8562C17.021 9.33984 17.1559 9.47474 17.1559 9.63957V10.9653C17.1559 11.1302 17.021 11.2651 16.8562 11.2651H16.5894C16.5596 11.2651 16.5319 11.28 16.5156 11.3049L16.3318 11.5851C16.2872 11.6531 16.1874 11.6531 16.1427 11.5851L15.959 11.3049C15.9427 11.2801 15.9149 11.2651 15.8852 11.2651H14.9906C14.8258 11.2651 14.6909 11.1302 14.6909 10.9653V9.63957C14.691 9.4747 14.8259 9.33984 14.9907 9.33984Z" fill="#E9EFFF"/> <path d="M15.5348 10.9653V9.63957C15.5348 9.4747 15.6697 9.33984 15.8346 9.33984H14.9906C14.8258 9.33984 14.6909 9.47474 14.6909 9.63957V10.9653C14.6909 11.1302 14.8258 11.2651 14.9906 11.2651H15.8346C15.6697 11.2651 15.5348 11.1302 15.5348 10.9653Z" fill="#BEC8F7"/> <path d="M10.5636 1.24425C10.4536 1.36823 10.3867 1.53132 10.3867 1.71011C10.3867 2.09806 10.7012 2.41256 11.0892 2.41256C11.4771 2.41256 11.7916 2.09806 11.7916 1.71011C11.7916 1.53132 11.7247 1.36827 11.6147 1.24428C11.4496 1.18912 11.2729 1.15918 11.0892 1.15918C10.9055 1.15914 10.7288 1.18909 10.5636 1.24425Z" fill="#47477F"/> <path d="M5.19166 14.1038C5.01398 14.2064 4.78733 14.1779 4.64044 14.0344L4.60867 14.0033L3.91016 14.4067L5.29723 15.8596C5.32778 15.8449 5.35814 15.8294 5.38802 15.8121C6.04242 15.4343 6.26662 14.5975 5.88881 13.9431C5.85322 13.8815 5.81352 13.8237 5.77032 13.7698L5.19166 14.1038Z" fill="#D3DCFB"/> <path d="M4.64044 14.0345L4.60867 14.0034L3.91016 14.4067L5.29723 15.8597C5.32781 15.845 5.35814 15.8294 5.38802 15.8122C5.61015 15.6839 5.78256 15.5027 5.89883 15.2938C4.9285 15.0535 5.19169 14.1039 5.19169 14.1039C5.01398 14.2065 4.78733 14.1779 4.64044 14.0345Z" fill="#BEC8F7"/> <path d="M3.94832 14.3621L2.37793 15.2687C3.65585 16.6279 5.3712 17.5709 7.2994 17.8725L3.94832 14.3621Z" fill="#E9EFFF"/> <path d="M5.35171 15.8322L3.94832 14.3621L2.37793 15.2687C2.92543 15.851 3.55339 16.3566 4.24378 16.7684C4.20615 15.6969 5.35171 15.8322 5.35171 15.8322Z" fill="#D3DCFB"/> <path d="M1.46488 10.1713L0.984852 9.33989C0.839124 9.08746 0.516391 9.00099 0.263962 9.14672C0.0115336 9.29245 -0.0749352 9.61518 0.0707925 9.86761L0.550824 10.6991L1.46488 10.1713Z" fill="#E9EFFF"/> <path d="M1.03363 9.42432C1.03548 9.44339 1.03654 9.46271 1.03654 9.48224C1.03654 9.80561 0.774394 10.0677 0.45103 10.0677C0.333003 10.0677 0.223322 10.0325 0.131348 9.97244L0.550858 10.6991L1.46492 10.1714L1.03363 9.42432Z" fill="#D3DCFB"/> <path d="M2.4332 15.3272L4.69843 14.0193C4.66526 13.9869 4.63556 13.9499 4.61122 13.9077L2.23778 9.79688C2.21345 9.75473 2.1962 9.71048 2.18473 9.66553L0.168457 10.8296C0.461245 12.5595 1.27074 14.1136 2.4332 15.3272Z" fill="#FF7186"/> <path d="M3.31044 11.8831L3.31216 11.6577L2.23782 9.79688C2.21348 9.75473 2.19623 9.71048 2.18477 9.66553L0.168457 10.8296C0.309872 11.6651 0.572154 12.4594 0.936157 13.1943C0.983775 12.7431 1.28554 12.5962 1.28554 12.5962C1.28554 12.5962 1.89917 12.2368 2.43344 11.9428C2.96768 11.6489 3.31044 11.8831 3.31044 11.8831Z" fill="#FF4155"/> <path d="M7.30088 12.7129C8.89904 12.0756 10.6131 11.9838 12.2077 12.3731L7.36483 3.98511C6.90468 5.56073 5.96815 6.99917 4.61719 8.06461C4.71667 8.10717 4.80394 8.18056 4.86222 8.28148L7.23559 12.3923C7.29383 12.4932 7.31375 12.6054 7.30088 12.7129Z" fill="#D3DCFB"/> <path d="M9.05866 6.91884L7.36483 3.98511C6.90472 5.56073 5.96815 6.99917 4.61719 8.06461C4.71667 8.10717 4.80394 8.18056 4.86222 8.28148L6.01805 10.2834C7.37094 9.30462 8.41354 8.12572 9.05866 6.91884Z" fill="#BEC8F7"/> <path d="M7.11359 13.0619L5.22102 14.1546C4.97287 14.2979 4.65561 14.2128 4.51234 13.9647L2.13893 9.85387C1.99566 9.60572 2.08069 9.28842 2.32884 9.14518L4.22141 8.05251C4.46956 7.90923 4.78686 7.99427 4.93009 8.24238L7.30346 12.3532C7.44674 12.6014 7.36171 12.9186 7.11359 13.0619Z" fill="#FF4155"/> <path d="M4.93008 8.24239C4.78681 7.99424 4.46954 7.90924 4.22139 8.05252L2.32883 9.14519C2.08067 9.28847 1.99568 9.60576 2.13892 9.85388L3.31049 11.8831C3.44426 11.2918 3.93485 11.5576 3.93485 11.5576L5.50748 10.6496C5.58014 10.0811 6.0817 10.2372 6.0817 10.2372L4.93008 8.24239Z" fill="#E80054"/> <path d="M3.19393 10.0104C3.10304 10.0104 3.01464 9.96322 2.96594 9.87886C2.89332 9.75308 2.93642 9.59224 3.06219 9.51962L4.17934 8.87465C4.30512 8.80199 4.46596 8.84512 4.53858 8.9709C4.6112 9.09667 4.5681 9.25752 4.44233 9.33013L3.32517 9.97511C3.28376 9.99902 3.23853 10.0104 3.19393 10.0104Z" fill="#FF7186"/> <path d="M3.6783 10.8497C3.58742 10.8497 3.49902 10.8026 3.45032 10.7182C3.3777 10.5924 3.42079 10.4316 3.54657 10.359L4.66372 9.714C4.7895 9.64135 4.95034 9.68448 5.02295 9.81026C5.09557 9.93603 5.05248 10.0969 4.9267 10.1695L3.80955 10.8145C3.76814 10.8384 3.72291 10.8497 3.6783 10.8497Z" fill="#FF7186"/> <path d="M4.16268 11.6891C4.07179 11.6891 3.98339 11.6419 3.93469 11.5576C3.86207 11.4318 3.90517 11.271 4.03094 11.1983L5.14809 10.5534C5.27387 10.4807 5.43471 10.5238 5.50733 10.6496C5.57995 10.7754 5.53685 10.9362 5.41108 11.0088L4.29392 11.6538C4.25251 11.6777 4.20728 11.6891 4.16268 11.6891Z" fill="#FF7186"/> <path d="M4.64754 12.5282C4.55665 12.5282 4.46826 12.481 4.41955 12.3967C4.34694 12.2709 4.39003 12.1101 4.51581 12.0374L5.63296 11.3925C5.75873 11.3198 5.91957 11.3629 5.99219 11.4887C6.06481 11.6145 6.02172 11.7753 5.89594 11.848L4.77879 12.4929C4.73738 12.5168 4.69214 12.5282 4.64754 12.5282Z" fill="#FF7186"/> <path d="M5.13192 13.3676C5.04103 13.3676 4.95263 13.3204 4.90393 13.236C4.83131 13.1103 4.8744 12.9494 5.00018 12.8768L6.11733 12.2318C6.24311 12.1592 6.40395 12.2023 6.47657 12.3281C6.54919 12.4539 6.50609 12.6147 6.38032 12.6873L5.26316 13.3323C5.22175 13.3562 5.17652 13.3676 5.13192 13.3676Z" fill="#FF7186"/> <path d="M12.8857 12.632C12.6333 12.7778 12.3105 12.6913 12.1648 12.4389L7.28661 3.98968C7.14088 3.73725 7.22738 3.41452 7.47978 3.26879C7.73217 3.12306 8.05494 3.20953 8.20066 3.46196L13.0788 11.9112C13.2246 12.1636 13.1381 12.4863 12.8857 12.632Z" fill="#E9EFFF"/> <path d="M9.32164 6.41687C9.50331 6.312 9.7159 6.31007 9.89266 6.39237L8.20066 3.46172C8.05494 3.20929 7.73217 3.12282 7.47978 3.26855C7.22738 3.41427 7.14088 3.73701 7.28661 3.98944L9.01311 6.9798C9.00353 6.75679 9.11493 6.53623 9.32164 6.41687Z" fill="#D3DCFB"/> <path d="M14.8363 15.3331C14.2908 14.4963 13.3363 13.5332 12.1862 13.6701C10.2191 13.9042 5.34499 14.1642 9.04088 17.9667C11.3158 17.8615 13.3596 16.8717 14.8363 15.3331Z" fill="#827DF9"/> <path d="M0.710938 6.06945C1.36363 9.79213 6.06348 3.85134 6.31265 2.53411C6.4244 1.94335 6.13638 1.54628 5.77171 1.2854C3.48506 2.09451 1.64309 3.84398 0.710938 6.06945Z" fill="#827DF9"/> <path d="M11.294 1.86222C11.4356 1.86222 11.5505 1.74741 11.5505 1.60579C11.5505 1.46417 11.4356 1.34937 11.294 1.34937C11.1524 1.34937 11.0376 1.46417 11.0376 1.60579C11.0376 1.74741 11.1524 1.86222 11.294 1.86222Z" fill="#5F5F9B"/> </g> <defs> <clipPath id="social_media_ic-clip0_29896_18166"> <rect width="18" height="18" fill="white"/> </clipPath> </defs></symbol><symbol id="i-box_ic_v2" viewBox="0 0 21 20" fill="none"><g clip-path="url(#box_ic_v2-clip0_33509_12096)"> <path d="M13.2946 13.0067C13.2508 13.0305 13.2028 13.0418 13.1551 13.0418C13.0793 13.0418 13.0043 13.0125 12.9481 12.9563L10.9192 10.9274C10.8637 10.8719 10.8332 10.7969 10.8332 10.7199C10.8332 10.7969 10.8028 10.8719 10.7473 10.9274L8.71838 12.9563C8.66213 13.0125 8.58713 13.0418 8.51135 13.0418C8.46369 13.0418 8.41565 13.0305 8.3719 13.0067L3.31372 10.2651V15.7998C3.31368 15.8099 3.31419 15.82 3.31521 15.83C3.31564 15.8342 3.31646 15.8384 3.31704 15.8425C3.31779 15.8476 3.31837 15.8528 3.31939 15.8578C3.32064 15.8642 3.32236 15.8704 3.324 15.8766C3.32478 15.8794 3.32536 15.8823 3.32622 15.8852C3.32814 15.8915 3.33044 15.8976 3.33275 15.9037C3.33376 15.9065 3.33462 15.9093 3.33575 15.912C3.33802 15.9175 3.34064 15.9228 3.34321 15.9282C3.34482 15.9314 3.34626 15.9347 3.34798 15.938C3.35032 15.9423 3.3529 15.9466 3.35544 15.9507C3.35786 15.9548 3.36017 15.9588 3.36275 15.9628C3.36489 15.9661 3.36732 15.9691 3.36962 15.9723C3.37294 15.9769 3.37622 15.9815 3.37982 15.9859C3.38181 15.9884 3.38404 15.9907 3.38611 15.993C3.39025 15.9978 3.39439 16.0026 3.39884 16.0071C3.40118 16.0094 3.40368 16.0116 3.40611 16.0138C3.41056 16.018 3.41493 16.0222 3.41966 16.0261C3.42423 16.0299 3.42907 16.0333 3.43384 16.0368C3.43665 16.0389 3.43927 16.0411 3.44216 16.0431C3.45056 16.0487 3.45927 16.054 3.46825 16.0589L10.6939 19.9646C10.7374 19.9881 10.7853 19.9998 10.8332 19.9998C10.8812 19.9998 10.9291 19.988 10.9725 19.9646L18.1982 16.0589C18.2071 16.054 18.2159 16.0487 18.2243 16.0431C18.2272 16.0411 18.2298 16.0389 18.2326 16.0368C18.2374 16.0333 18.2422 16.0299 18.2468 16.0261C18.2515 16.0222 18.2559 16.018 18.2603 16.0138C18.2627 16.0116 18.2652 16.0094 18.2675 16.0071C18.272 16.0026 18.2761 15.9978 18.2803 15.993C18.2823 15.9907 18.2846 15.9884 18.2866 15.9859C18.2902 15.9815 18.2934 15.9769 18.2968 15.9723C18.2991 15.9691 18.3015 15.9661 18.3036 15.9628C18.3062 15.9588 18.3085 15.9548 18.3109 15.9507C18.3135 15.9465 18.3161 15.9423 18.3184 15.938C18.3201 15.9347 18.3216 15.9314 18.3232 15.9282C18.3257 15.9228 18.3284 15.9175 18.3306 15.912C18.3318 15.9093 18.3326 15.9065 18.3336 15.9037C18.3359 15.8976 18.3382 15.8915 18.3402 15.8852C18.341 15.8824 18.3416 15.8794 18.3424 15.8766C18.344 15.8704 18.3457 15.8642 18.347 15.8578C18.348 15.8528 18.3486 15.8476 18.3493 15.8425C18.3499 15.8384 18.3508 15.8342 18.3512 15.83C18.3522 15.82 18.3527 15.8099 18.3527 15.7998V10.2651L13.2946 13.0067Z" fill="#E2AE83"/> <path d="M10.6796 2.57969C10.7609 2.53598 10.8167 2.45586 10.83 2.36445C10.8319 2.35043 10.8331 2.33637 10.8331 2.32227C10.8331 2.33637 10.8343 2.35043 10.8362 2.36406C10.8495 2.45547 10.9054 2.5352 10.9866 2.5793L18.2132 6.48556C18.2574 6.50942 18.305 6.52071 18.3527 6.52071C18.305 6.52071 18.2574 6.53247 18.2132 6.55626L10.9866 10.4625C10.9054 10.5063 10.8495 10.5863 10.8362 10.6778C10.8343 10.6919 10.8331 10.7059 10.8331 10.7199C10.8331 10.7059 10.8319 10.6919 10.83 10.6778C10.8167 10.5863 10.7609 10.5063 10.6796 10.4625L3.45303 6.55626C3.41436 6.53559 3.37295 6.52384 3.33154 6.5211C3.37295 6.51837 3.41436 6.50669 3.45303 6.48595L10.6796 2.57969Z" fill="#C48D69"/> <path d="M20.652 4.15649C20.6653 4.24789 20.6352 4.34004 20.57 4.40567L18.5606 6.43426C18.5044 6.49126 18.429 6.52094 18.3528 6.52094C18.3051 6.52094 18.2575 6.50965 18.2133 6.48579L10.9868 2.57953C10.9055 2.53543 10.8497 2.4557 10.8364 2.36429C10.8344 2.35062 10.8333 2.3366 10.8333 2.3225C10.8333 2.32211 10.8333 2.32211 10.8333 2.32172C10.8333 2.2448 10.8637 2.16972 10.9192 2.11472L12.9481 0.0857746C13.0395 -0.00602245 13.1805 -0.0262959 13.2946 0.0354229L20.5016 3.94168C20.5829 3.98535 20.6383 4.06508 20.652 4.15649Z" fill="#D39C72"/> <path d="M20.57 8.63663C20.6352 8.70225 20.6653 8.79448 20.652 8.88588C20.6383 8.9769 20.5829 9.05655 20.5016 9.10073L13.2946 13.007C13.2508 13.0308 13.2028 13.0421 13.1551 13.0421C13.0793 13.0421 13.0044 13.0128 12.9481 12.9566L10.9192 10.9277C10.8637 10.8722 10.8333 10.7972 10.8333 10.7202C10.8333 10.7062 10.8344 10.6921 10.8364 10.678C10.8497 10.5866 10.9055 10.5066 10.9868 10.4628L18.2133 6.55654C18.2575 6.53275 18.3051 6.521 18.3528 6.521C18.429 6.521 18.5044 6.55107 18.5606 6.60775L20.57 8.63663Z" fill="#F2C397"/> <path d="M20.5701 8.63663L18.5607 6.60775C18.5044 6.55107 18.429 6.521 18.3529 6.521C18.3052 6.521 18.2575 6.53275 18.2134 6.55654L17.4504 6.9692C17.4946 6.94541 17.5422 6.93365 17.5899 6.93365C17.6661 6.93365 17.7415 6.96373 17.7977 7.02041L19.8071 9.04928C19.8723 9.11491 19.9024 9.20713 19.8891 9.29854C19.8754 9.38956 19.82 9.4692 19.7387 9.51338L20.5017 9.10073C20.5829 9.05655 20.6384 8.9769 20.6521 8.88588C20.6654 8.79448 20.6353 8.70225 20.5701 8.63663Z" fill="#E2AE83"/> <path d="M10.8333 2.32175C10.8333 2.32214 10.8333 2.32214 10.8333 2.32253C10.8333 2.33663 10.8322 2.35069 10.8302 2.36472C10.8169 2.45612 10.7611 2.53624 10.6798 2.57995L3.45323 6.48621C3.41456 6.50695 3.37315 6.51863 3.33175 6.52136C3.32354 6.52097 3.31495 6.52097 3.30675 6.52136C3.23292 6.51984 3.16065 6.49015 3.10597 6.43507L1.09659 4.40609C1.03135 4.34046 1.00127 4.24831 1.01456 4.15691C1.02823 4.06589 1.0837 3.98616 1.16495 3.94206L8.37199 0.0358042C8.48606 -0.0259147 8.62707 -0.00525054 8.71848 0.0861559L10.7474 2.11511C10.8029 2.17061 10.8329 2.24522 10.8333 2.32175Z" fill="#E2AE83"/> <path d="M10.8302 10.6781C10.8322 10.6922 10.8333 10.7063 10.8333 10.7203C10.8333 10.7973 10.8029 10.8723 10.7474 10.9278L8.71848 12.9567C8.66223 13.0129 8.58723 13.0422 8.51145 13.0422C8.46379 13.0422 8.41574 13.0309 8.37199 13.0071L1.16495 9.10082C1.0837 9.05665 1.02823 8.977 1.01456 8.88598C1.00127 8.79457 1.03135 8.70235 1.09659 8.63672L3.10597 6.60785C3.16065 6.55277 3.23292 6.52309 3.30675 6.52148C3.30909 6.52188 3.31144 6.52187 3.31378 6.52187C3.31964 6.52187 3.3255 6.52188 3.33175 6.52148C3.37315 6.52422 3.41456 6.53598 3.45323 6.55664L10.6798 10.4629C10.7611 10.5067 10.8169 10.5867 10.8302 10.6781Z" fill="#FFD2A6"/> <path d="M3.33164 6.52129C3.32539 6.52168 3.31953 6.52168 3.31367 6.52168C3.31133 6.52168 3.30898 6.52168 3.30664 6.52129C3.31484 6.5209 3.32344 6.5209 3.33164 6.52129Z" fill="#E2AE83"/> <path d="M18.2681 10.311C18.2642 10.3183 18.2603 10.3211 18.2563 10.3174H18.2562L17.1807 10.9004V16.4346C17.1807 16.4447 17.1802 16.4548 17.1792 16.4648C17.1788 16.469 17.1779 16.4732 17.1774 16.4773C17.1766 16.4825 17.176 16.4876 17.175 16.4926C17.1738 16.499 17.1721 16.5052 17.1704 16.5114C17.1696 16.5143 17.169 16.5171 17.1682 16.52C17.1663 16.5263 17.164 16.5324 17.1617 16.5385C17.1606 16.5413 17.1598 16.5441 17.1587 16.5468C17.1564 16.5523 17.1538 16.5576 17.1512 16.563C17.1496 16.5662 17.1481 16.5695 17.1464 16.5728C17.1441 16.5771 17.1415 16.5814 17.139 16.5855C17.1366 16.5896 17.1342 16.5936 17.1317 16.5976C17.1295 16.6009 17.1271 16.6039 17.1248 16.6071C17.1215 16.6117 17.1182 16.6163 17.1146 16.6207C17.1126 16.6232 17.1104 16.6255 17.1083 16.6278C17.1041 16.6326 17.1 16.6374 17.0956 16.6419C17.0932 16.6443 17.0907 16.6464 17.0883 16.6486C17.0839 16.6528 17.0795 16.657 17.0748 16.6609C17.0702 16.6647 17.0654 16.6681 17.0606 16.6716C17.0578 16.6737 17.0552 16.6759 17.0523 16.6778C17.0504 16.6791 17.0483 16.6802 17.0464 16.6814L18.1982 16.0588C18.2072 16.0539 18.2159 16.0487 18.2243 16.043C18.2272 16.041 18.2298 16.0389 18.2326 16.0368C18.2374 16.0333 18.2422 16.0298 18.2468 16.026C18.2515 16.0221 18.2559 16.018 18.2603 16.0137C18.2627 16.0115 18.2653 16.0094 18.2676 16.007C18.272 16.0025 18.2762 15.9978 18.2803 15.993C18.2824 15.9906 18.2846 15.9884 18.2866 15.9859C18.2902 15.9815 18.2935 15.9769 18.2968 15.9722C18.2991 15.9691 18.3015 15.966 18.3037 15.9628C18.3062 15.9588 18.3085 15.9548 18.311 15.9507C18.3135 15.9465 18.3161 15.9423 18.3184 15.938C18.3201 15.9347 18.3216 15.9314 18.3232 15.9281C18.3258 15.9228 18.3284 15.9175 18.3306 15.9119C18.3318 15.9092 18.3326 15.9064 18.3337 15.9037C18.336 15.8976 18.3383 15.8915 18.3402 15.8851C18.341 15.8823 18.3416 15.8794 18.3424 15.8765C18.344 15.8703 18.3458 15.8642 18.347 15.8578C18.348 15.8527 18.3486 15.8476 18.3494 15.8425C18.3499 15.8383 18.3508 15.8342 18.3512 15.8299C18.3522 15.8199 18.3527 15.8098 18.3527 15.7997V10.2651L18.2681 10.311Z" fill="#D39C72"/> <path d="M10.7473 10.9274L8.71838 12.9563C8.66213 13.0125 8.58713 13.0418 8.51135 13.0418C8.46369 13.0418 8.41565 13.0305 8.3719 13.0067L3.31372 10.2651V15.7998C3.31368 15.8099 3.31419 15.82 3.31521 15.83C3.31564 15.8342 3.31646 15.8384 3.31704 15.8425C3.31779 15.8476 3.31837 15.8528 3.31939 15.8578C3.32064 15.8642 3.32236 15.8704 3.324 15.8766C3.32478 15.8794 3.32536 15.8823 3.32622 15.8852C3.32814 15.8915 3.33044 15.8976 3.33275 15.9037C3.33376 15.9065 3.33462 15.9093 3.33575 15.912C3.33802 15.9175 3.34064 15.9228 3.34321 15.9282C3.34482 15.9314 3.34626 15.9347 3.34798 15.938C3.35032 15.9423 3.3529 15.9466 3.35544 15.9507C3.35786 15.9548 3.36017 15.9588 3.36275 15.9628C3.36489 15.9661 3.36732 15.9691 3.36962 15.9723C3.37294 15.9769 3.37622 15.9815 3.37982 15.9859C3.38181 15.9884 3.38404 15.9907 3.38611 15.993C3.39025 15.9978 3.39439 16.0026 3.39884 16.0071C3.40118 16.0094 3.40368 16.0116 3.40611 16.0138C3.41056 16.018 3.41493 16.0222 3.41966 16.0261C3.42423 16.0299 3.42907 16.0333 3.43384 16.0368C3.43665 16.0389 3.43927 16.0411 3.44216 16.0431C3.45056 16.0487 3.45927 16.054 3.46825 16.0589L10.6939 19.9646C10.7374 19.9881 10.7853 19.9998 10.8332 19.9998V10.7199C10.8332 10.7969 10.8028 10.8719 10.7473 10.9274Z" fill="#F2C397"/> </g> <defs> <clipPath id="box_ic_v2-clip0_33509_12096"> <rect width="20" height="20" fill="white" transform="translate(0.833252)"/> </clipPath> </defs></symbol><symbol id="i-glass_ic_v2" viewBox="0 0 21 20" fill="none"><path d="M11.9061 13.125C14.4696 11.2327 17.414 10.3769 16.1249 5.9375L14.5624 0.625C14.5054 0.422969 14.3035 0.3125 14.0936 0.3125H10.4999H6.90614C6.6963 0.3125 6.49442 0.422969 6.43739 0.625L4.87489 5.9375C3.58755 10.0711 6.52849 11.1748 9.09364 13.125C9.96005 13.7837 9.87489 14.4905 9.87489 14.6875V17.6562C7.68739 17.9688 6.51786 18.7062 5.96864 19.2188C5.67567 19.4922 5.86146 19.6875 5.96864 19.6875H10.4986H10.4999H10.5011H15.0311C15.1383 19.6875 15.3241 19.4922 15.0311 19.2188C14.4819 18.7062 13.2538 18.0403 11.1249 17.6562V14.6875C11.1249 14.4905 11.0305 13.7714 11.9061 13.125Z" fill="#D5D7DA"/> <path d="M15.1875 5.3125L14.0937 1.40625C14.0434 1.22781 13.9375 1.09375 13.625 1.09375H10.5H7.37497C7.06247 1.09375 6.95653 1.22781 6.90622 1.40625L5.81247 5.3125C4.63997 9.46359 7.11606 11.7964 10.5 11.875C13.8839 11.7964 16.36 9.46359 15.1875 5.3125Z" fill="#E9EAEB"/> <path d="M15.1875 5.31253L15.0378 4.77784C13.8417 4.26519 12.179 4.28284 10.5 5.00003C8.82747 5.66628 7.0206 5.52659 5.8906 5.03331L5.81247 5.31253C4.63997 9.46362 7.11606 11.7964 10.5 11.875C13.8839 11.7964 16.36 9.46362 15.1875 5.31253Z" fill="url(#glass_ic_v2-paint0_linear_33509_12110)"/> <defs> <linearGradient id="glass_ic_v2-paint0_linear_33509_12110" x1="10.6426" y1="1.72644" x2="10.4603" y2="8.83581" gradientUnits="userSpaceOnUse"> <stop stop-color="#FF4852"/> <stop offset="1" stop-color="#CD000C"/> </linearGradient> </defs></symbol><symbol id="i-bottle_ic_v2" viewBox="0 0 21 20" fill="none"><path d="M7.0415 6.75225C7.0467 6.07866 7.23447 5.41909 7.58482 4.84375C7.85528 4.38498 8.2026 3.97612 8.6116 3.63503C8.75583 3.51594 8.87197 3.36645 8.95169 3.19724C9.03141 3.02803 9.07275 2.8433 9.07275 2.65625H11.2603C11.2603 2.8433 11.3016 3.02803 11.3813 3.19724C11.461 3.36645 11.5772 3.51594 11.7214 3.63503C12.1304 3.97612 12.4777 4.38498 12.7482 4.84375C13.0985 5.41909 13.2863 6.07866 13.2915 6.75225V13.4643C13.2915 13.7473 13.1791 14.0187 12.979 14.2188C13.1791 14.4188 13.2915 14.6902 13.2915 14.9732V17.8125C13.2915 18.244 12.8251 18.5938 12.2498 18.5938C12.0768 18.6006 11.9045 18.5677 11.7462 18.4975C11.5879 18.4273 11.4479 18.3217 11.3368 18.1889C11.3224 18.1681 11.3032 18.1511 11.2808 18.1394C11.2583 18.1277 11.2334 18.1216 11.2082 18.1216C11.1829 18.1216 11.158 18.1277 11.1356 18.1394C11.1132 18.1511 11.0939 18.1681 11.0795 18.1889C10.964 18.3164 10.8231 18.4183 10.6659 18.488C10.5086 18.5577 10.3385 18.5938 10.1665 18.5938C9.99449 18.5938 9.82438 18.5577 9.66713 18.488C9.50988 18.4183 9.36898 18.3164 9.2535 18.1889C9.23908 18.1681 9.21984 18.1511 9.19744 18.1394C9.17504 18.1277 9.15013 18.1216 9.12485 18.1216C9.09957 18.1216 9.07466 18.1277 9.05226 18.1394C9.02985 18.1511 9.01062 18.1681 8.99619 18.1889C8.88514 18.3217 8.74507 18.4273 8.58678 18.4975C8.42848 18.5677 8.25618 18.6006 8.08316 18.5938C7.50788 18.5938 7.0415 18.244 7.0415 17.8125V14.9732C7.0415 14.6902 7.15391 14.4188 7.354 14.2188C7.15391 14.0187 7.0415 13.7473 7.0415 13.4643V6.75225Z" fill="#A3DFEE"/> <path d="M12.6665 17.8125V14.9732C12.6701 14.7008 12.582 14.4351 12.4165 14.2188C12.582 14.0024 12.6701 13.7367 12.6665 13.4643V6.75225C12.6654 6.09167 12.5169 5.43967 12.2318 4.84375C12.0251 4.39914 11.7477 3.99095 11.4104 3.63503C11.1668 3.36794 11.0348 3.01768 11.0415 2.65625H11.2603C11.2603 2.8433 11.3016 3.02803 11.3813 3.19724C11.461 3.36645 11.5772 3.51594 11.7214 3.63503C12.1304 3.97612 12.4777 4.38498 12.7482 4.84375C13.0985 5.41909 13.2863 6.07866 13.2915 6.75225V13.4643C13.2915 13.7473 13.1791 14.0187 12.979 14.2188C13.1791 14.4188 13.2915 14.6902 13.2915 14.9732V17.8125C13.2915 18.244 12.8251 18.5938 12.2498 18.5938C12.1723 18.5937 12.095 18.5871 12.0186 18.5741C12.1975 18.5406 12.3595 18.4467 12.4774 18.308C12.5954 18.1694 12.6621 17.9945 12.6665 17.8125Z" fill="#88CEDC"/> <path d="M11.8852 17.8125V14.9732C11.8903 14.7115 11.8313 14.4525 11.7133 14.2188C11.8313 13.985 11.8903 13.726 11.8852 13.4643V6.75225C11.8865 6.10433 11.7856 5.46027 11.5864 4.84375C11.4529 4.41746 11.263 4.01095 11.0217 3.63503C10.8464 3.33925 10.7585 2.99991 10.768 2.65625H11.0415C11.0348 3.01768 11.1668 3.36794 11.4104 3.63503C11.7477 3.99095 12.0251 4.39914 12.2318 4.84375C12.5168 5.43967 12.6653 6.09167 12.6665 6.75225V13.4643C12.6701 13.7367 12.582 14.0024 12.4165 14.2188C12.582 14.4351 12.6701 14.7008 12.6665 14.9732V17.8125C12.6621 17.9945 12.5953 18.1694 12.4774 18.308C12.3595 18.4467 12.1975 18.5406 12.0186 18.5741C11.8881 18.5525 11.7621 18.51 11.6452 18.4482C11.8059 18.2762 11.8922 18.0478 11.8852 17.8125Z" fill="#94DAEB"/> <path d="M7.66661 6.75225C7.66774 6.09167 7.81624 5.43967 8.10127 4.84375C8.30801 4.39914 8.5854 3.99095 8.92267 3.63503C9.16626 3.36794 9.29829 3.01768 9.29161 2.65625H9.56505C9.57459 2.99991 9.48666 3.33925 9.31142 3.63503C9.07012 4.01095 8.88019 4.41746 8.7467 4.84375C8.54744 5.46027 8.44659 6.10433 8.44786 6.75225V13.4643C8.44282 13.726 8.50182 13.985 8.61973 14.2188C8.50182 14.4525 8.44282 14.7115 8.44786 14.9732V17.8125C8.4409 18.0478 8.52719 18.2762 8.68792 18.4482C8.57103 18.51 8.44494 18.5525 8.31451 18.5741C8.13561 18.5406 7.97363 18.4467 7.85569 18.308C7.73775 18.1694 7.671 17.9945 7.66661 17.8125V14.9732C7.66303 14.7008 7.75107 14.4351 7.91661 14.2188C7.75107 14.0024 7.66303 13.7367 7.66661 13.4643V6.75225Z" fill="#BDE8F2"/> <path d="M7.0415 6.71875H13.2915V12.9688H7.0415V6.71875Z" fill="#4E88E8"/> <path d="M12.6665 6.75225C12.6665 6.74103 12.6661 6.72994 12.666 6.71875H13.291C13.291 6.72994 13.2916 6.74103 13.2916 6.75225V12.9688H12.6665V6.75225Z" fill="#4173DA"/> <path d="M12.6661 6.71875C12.6661 6.72994 12.6666 6.74103 12.6666 6.75225V12.9688H11.8854V6.75225C11.8854 6.74103 11.8851 6.72994 11.885 6.71875H12.6661Z" fill="#477DE0"/> <path d="M8.44775 6.75225V12.9688H7.6665V6.75225C7.6665 6.74103 7.66691 6.72994 7.667 6.71875H8.44825C8.44804 6.72994 8.44775 6.74103 8.44775 6.75225Z" fill="#6799EB"/> <path d="M9.07275 2.65625H11.2603C11.3017 2.65625 11.3414 2.63979 11.3707 2.61049C11.4 2.58118 11.4165 2.54144 11.4165 2.5V1.71875C11.4165 1.63587 11.3836 1.55638 11.325 1.49778C11.2664 1.43917 11.1869 1.40625 11.104 1.40625H9.229C9.14612 1.40625 9.06664 1.43917 9.00803 1.49778C8.94943 1.55638 8.9165 1.63587 8.9165 1.71875V2.5C8.9165 2.54144 8.93297 2.58118 8.96227 2.61049C8.99157 2.63979 9.03131 2.65625 9.07275 2.65625Z" fill="#4E88E8"/> <path d="M10.8335 1.40625H11.1041C11.187 1.40625 11.2665 1.43917 11.3251 1.49778C11.3837 1.55638 11.4166 1.63587 11.4166 1.71875V2.5C11.4166 2.54144 11.4002 2.58118 11.3709 2.61049C11.3416 2.63979 11.3018 2.65625 11.2604 2.65625H11.1041V1.67688C11.1041 1.6051 11.0756 1.53627 11.0249 1.48551C10.9741 1.43476 10.9053 1.40625 10.8335 1.40625Z" fill="#4173DA"/> <path d="M10.5706 1.40625H10.8334C10.9052 1.40625 10.974 1.43476 11.0248 1.48551C11.0755 1.53627 11.104 1.6051 11.104 1.67688V2.65625H10.7915V1.62722C10.7915 1.56861 10.7682 1.51241 10.7268 1.47097C10.6854 1.42953 10.6292 1.40625 10.5706 1.40625Z" fill="#477DE0"/> <path d="M9.49963 1.40625H9.76247C9.70387 1.40625 9.64766 1.42953 9.60622 1.47097C9.56478 1.51241 9.5415 1.56861 9.5415 1.62722V2.65625H9.229V1.67688C9.229 1.6051 9.25752 1.53627 9.30827 1.48551C9.35902 1.43476 9.42785 1.40625 9.49963 1.40625Z" fill="#6799EB"/> <path d="M11.3696 2.90625H8.96338C8.89434 2.90625 8.83838 2.96221 8.83838 3.03125C8.83838 3.10029 8.89434 3.15625 8.96338 3.15625H11.3696C11.4387 3.15625 11.4946 3.10029 11.4946 3.03125C11.4946 2.96221 11.4387 2.90625 11.3696 2.90625Z" fill="#CAECF4"/></symbol><symbol id="i-can_ic_v2" viewBox="0 0 21 20" fill="none"><path d="M10.8332 19.2836C13.7468 19.2836 16.1088 18.3909 16.1088 17.2898C16.1088 16.1886 13.7468 15.2959 10.8332 15.2959C7.91958 15.2959 5.55762 16.1886 5.55762 17.2898C5.55762 18.3909 7.91958 19.2836 10.8332 19.2836Z" fill="#F03974"/> <path d="M13.0924 7.79326C12.3206 9.06826 11.176 10.221 9.48228 10.93C7.54634 11.7401 6.14556 12.869 5.13892 14.0116V5.8042C5.13892 7.21709 8.00337 7.95615 10.8331 7.95615C11.603 7.95615 12.3756 7.90146 13.0924 7.79326Z" fill="#FF8EB9"/> <path d="M16.5276 5.8042V16.362C16.5276 17.7749 13.6627 18.514 10.8331 18.514C8.00337 18.514 5.13892 17.7749 5.13892 16.362V14.0116C6.14556 12.869 7.54634 11.7401 9.48228 10.93C11.176 10.221 12.3206 9.06826 13.0924 7.79326C15.0096 7.5042 16.5276 6.83271 16.5276 5.8042Z" fill="#FF78AD"/> <path d="M14.2167 5.08184C13.9811 5.97363 13.6256 6.91269 13.0924 7.79316C12.3756 7.90137 11.603 7.95605 10.8331 7.95605C8.00337 7.95605 5.13892 7.21699 5.13892 5.8041C5.13892 5.58223 5.20962 5.37676 5.3397 5.18809C5.74087 4.43027 5.94478 3.76348 5.96626 3.69238C5.96587 3.69785 5.96587 3.70371 5.96587 3.70918C5.96587 4.92988 8.41431 5.56895 10.8331 5.56895C12.0616 5.56895 13.2975 5.4041 14.2167 5.08184Z" fill="#FFAECB"/> <path d="M16.5277 5.804C16.5277 6.83252 15.0097 7.504 13.0925 7.79307C13.6257 6.9126 13.9812 5.97354 14.2167 5.08174C15.1074 4.76963 15.7003 4.30947 15.7003 3.70908C15.7003 3.70166 15.7003 3.69385 15.7 3.68643L15.7003 3.68604C15.7003 3.68604 15.9066 4.39424 16.3359 5.20205C16.3781 5.26455 16.4132 5.329 16.4417 5.39541C16.4976 5.52471 16.5277 5.66064 16.5277 5.804Z" fill="#FF8EB9"/> <path d="M14.3889 4.33965C14.3645 4.46074 14.338 4.58332 14.3093 4.70707C14.2807 4.83082 14.2498 4.95586 14.2166 5.08184C13.757 5.24297 13.2182 5.36473 12.6408 5.44625C12.0634 5.52777 11.4473 5.56895 10.833 5.56895C9.62363 5.56895 8.40684 5.40918 7.49238 5.09684C6.57793 4.78449 5.96582 4.31953 5.96582 3.70918V3.36973V3.03027C5.96582 3.64082 6.57793 4.10578 7.49238 4.41809C8.40684 4.73039 9.62363 4.89008 10.833 4.89008C11.4865 4.89008 12.1422 4.84348 12.7511 4.75141C13.3601 4.65934 13.9223 4.52168 14.3889 4.33965Z" fill="#FF78AD"/> <path d="M15.7001 3.68609H15.6998H15.6994C15.6996 3.69 15.6998 3.69379 15.6999 3.69762C15.7001 3.70145 15.7001 3.70523 15.7001 3.70914C15.7001 4.00934 15.5519 4.27449 15.2923 4.50359C15.0328 4.7327 14.6619 4.92578 14.2166 5.08184C14.2498 4.95586 14.2806 4.83086 14.3093 4.70707C14.338 4.58328 14.3644 4.46074 14.3888 4.33965C14.7859 4.18457 15.1137 3.99754 15.3423 3.77914C15.5709 3.56074 15.7001 3.31094 15.7001 3.03027V3.3582V3.68609Z" fill="#FF5E91"/> <path d="M16.5277 9.00146C16.5277 9.00146 12.1687 9.10447 10.8337 12.9826C10.8337 12.9826 13.6807 10.6919 16.5277 12.4922V9.00146Z" fill="#F9D65B"/> <path d="M6.07485 13.0663C5.73032 13.3761 5.41938 13.6933 5.13892 14.0116V12.0151C5.13892 12.0151 5.44321 12.5729 6.07485 13.0663Z" fill="#FFECB1"/> <path d="M10.8334 12.9829C10.8194 13.0345 9.80532 16.6513 5.13892 15.9036V14.0114C5.41938 13.6931 5.73032 13.3759 6.07485 13.0661C6.97446 13.7696 8.53892 14.3419 10.8334 12.9829Z" fill="#F9D65B"/> <path d="M10.8333 4.8901C9.62392 4.8901 8.40712 4.73037 7.49267 4.41807C6.57821 4.10576 5.96606 3.64076 5.96606 3.03025C5.96606 2.41975 6.57817 1.95479 7.49267 1.64244C8.40716 1.3301 9.62392 1.17041 10.8333 1.17041C12.0426 1.17041 13.2594 1.33014 14.1738 1.64244C15.0883 1.95475 15.7004 2.41975 15.7004 3.03025C15.7004 3.64076 15.0883 4.10572 14.1738 4.41807C13.2593 4.73041 12.0426 4.8901 10.8333 4.8901Z" fill="#87D2ED"/> <path d="M14.8329 2.98904C14.8329 3.05893 14.8167 3.12748 14.7855 3.19443C14.7543 3.26139 14.7081 3.32666 14.648 3.38998C14.3925 3.12045 13.8861 2.88803 13.2199 2.72299C12.5536 2.55795 11.7275 2.46025 10.8329 2.46025C9.93841 2.46025 9.11247 2.55791 8.44626 2.72299C7.78005 2.88807 7.2736 3.12049 7.01817 3.38998C6.9581 3.3267 6.91185 3.26139 6.88063 3.19443C6.84942 3.12748 6.83325 3.05893 6.83325 2.98904C6.83325 2.62178 7.28099 2.2892 8.00478 2.04842C8.72856 1.80764 9.72853 1.65869 10.8329 1.65869C11.9375 1.65869 12.9374 1.80764 13.6613 2.04842C14.3852 2.2892 14.8329 2.62178 14.8329 2.98904Z" fill="#2273D1"/> <path d="M14.6481 3.38969C14.1369 3.92844 12.6223 4.3191 10.833 4.3191C9.04409 4.3191 7.52948 3.92844 7.01831 3.38969C7.52917 2.85063 9.04409 2.45996 10.833 2.45996C12.6223 2.45996 14.1373 2.85063 14.6481 3.38969Z" fill="#D0EFF9"/> <path d="M10.806 3.78795C11.4643 3.78795 11.998 3.6097 11.998 3.38982C11.998 3.16995 11.4643 2.9917 10.806 2.9917C10.1477 2.9917 9.61401 3.16995 9.61401 3.38982C9.61401 3.6097 10.1477 3.78795 10.806 3.78795Z" fill="#162068"/> <path d="M12.1298 1.27861C12.1298 0.779277 11.5371 0.374512 10.806 0.374512C10.0748 0.374512 9.48218 0.779277 9.48218 1.27861C9.48218 1.38104 9.50745 1.47936 9.55343 1.57115L10.0053 3.00889C10.0417 3.12498 10.1494 3.20396 10.271 3.20396H11.3409C11.4626 3.20396 11.5702 3.12498 11.6067 3.00889L12.0585 1.57115C12.1045 1.47936 12.1298 1.38104 12.1298 1.27861Z" fill="#2273D1"/> <path d="M11.671 1.19639C11.394 1.1792 11.1132 1.17061 10.8331 1.17061C10.5347 1.17061 10.2354 1.18037 9.94092 1.19951C9.95459 0.906543 10.3366 0.671387 10.8058 0.671387C11.2737 0.671387 11.6546 0.904981 11.671 1.19639Z" fill="white"/> <path d="M11.6718 1.21611C11.6718 1.51689 11.2843 1.76104 10.8058 1.76104C10.3277 1.76104 9.94019 1.51689 9.94019 1.21611C9.94019 1.21064 9.94019 1.20479 9.94097 1.19932C10.2355 1.18018 10.5347 1.17041 10.8332 1.17041C11.1132 1.17041 11.3941 1.179 11.671 1.19619C11.6718 1.20283 11.6718 1.20947 11.6718 1.21611Z" fill="#5BC1E7"/> <path d="M9.84556 2.50088C9.76411 2.50791 9.68376 2.51561 9.6045 2.52412C9.52524 2.53264 9.44712 2.54189 9.37017 2.55205L9.24966 2.16865L9.12915 1.78525C9.20532 1.77334 9.28274 1.76213 9.36142 1.7517C9.44009 1.74127 9.51997 1.73174 9.60103 1.72314L9.72329 2.11201L9.84556 2.50088Z" fill="#0F4CB8"/> <path d="M12.4853 1.77705L12.3644 2.16123L12.2435 2.54541C12.1664 2.53564 12.088 2.52674 12.0086 2.51865C11.9292 2.51057 11.8488 2.50322 11.7673 2.49658L11.8898 2.10693L12.0123 1.71729C12.0933 1.72568 12.1734 1.73486 12.2523 1.74482C12.3312 1.75479 12.4089 1.76553 12.4853 1.77705Z" fill="#0F4CB8"/> <path d="M9.60103 1.72295C9.51997 1.73154 9.44009 1.74111 9.36142 1.7515C9.28274 1.76189 9.20532 1.77314 9.12915 1.78506L9.12251 1.76396C9.12251 1.76396 9.05806 1.59748 9.04103 1.5226C9.02399 1.44771 9.01489 1.37158 9.01392 1.29443C9.09087 1.2835 9.16853 1.27326 9.24677 1.26377C9.32505 1.25428 9.40396 1.24561 9.48345 1.23779C9.48306 1.24443 9.48228 1.27158 9.48228 1.27842C9.48228 1.32959 9.48853 1.37979 9.50056 1.42865C9.51255 1.47752 9.53032 1.5251 9.55337 1.571L9.5772 1.64697L9.60103 1.72295Z" fill="#5BC1E7"/> <path d="M12.5984 1.28711C12.5978 1.36543 12.5889 1.44289 12.5718 1.51898C12.5548 1.59508 12.4908 1.75996 12.4908 1.75996L12.4855 1.77695C12.4091 1.76543 12.3314 1.75469 12.2525 1.74473C12.1736 1.73477 12.0935 1.72559 12.0125 1.71719L12.0355 1.64414L12.0585 1.57109C12.0816 1.5252 12.0994 1.47762 12.1114 1.42875C12.1234 1.37988 12.1296 1.32969 12.1296 1.27852C12.1296 1.2707 12.1287 1.24004 12.1281 1.23242C12.2076 1.24004 12.2866 1.24844 12.365 1.25758C12.4434 1.26672 12.5212 1.27656 12.5984 1.28711Z" fill="#5BC1E7"/></symbol><symbol id="i-plastic_bag_ic_v2" viewBox="0 0 21 20" fill="none"><path d="M2.19702 16.3033C2.19702 16.6669 2.34854 17.0305 2.62126 17.3033C3.37884 18.0608 4.31823 18.7578 5.19702 19.0911C5.43945 19.1821 5.68187 19.2427 5.92429 19.273L6.71217 7.6669L6.80308 6.54569C6.34854 6.48509 5.9849 6.15175 5.77278 5.72751C5.59096 5.30327 5.56066 4.84872 5.62126 4.39418C5.71217 3.57599 6.07581 2.78812 6.62126 2.18205L5.80308 0.757812C5.31823 0.909328 4.92429 1.33357 4.68187 1.75781C4.43945 2.18205 4.28793 2.69721 4.16672 3.18205C4.10611 3.39418 4.07581 3.57599 4.0152 3.78812C2.9546 7.78812 2.28793 11.7275 2.19702 15.8487V16.3033Z" fill="#B4C1C7"/> <path d="M2.19702 16.3033C2.19702 16.6669 2.34854 17.0305 2.62126 17.3033C3.37884 18.0608 4.31823 18.7578 5.19702 19.0911C4.25763 18.3639 3.65157 17.273 3.34854 16.1215C3.0152 14.8487 2.9849 13.5457 3.04551 12.2124C3.13642 9.36387 3.46975 6.54569 4.0152 3.75781C2.9546 7.78812 2.28793 11.7275 2.19702 15.8487V16.3033Z" fill="#8090A0"/> <path d="M14.5304 6.00027C14.5304 5.3033 14.5304 4.60633 14.5304 3.90936C14.5304 3.57602 14.5304 3.24269 14.591 2.90936C14.6516 2.57602 14.8334 2.27299 15.0758 2.06087C15.197 1.3336 14.894 0.909357 14.2273 0.727539C13.894 0.788145 13.5607 1.00027 13.288 1.27299C13.0152 1.54572 12.8637 1.87905 12.7425 2.24269C12.2273 3.48511 11.9243 4.81845 11.9243 6.18208L14.5304 6.00027Z" fill="#B4C1C7"/> <path d="M5.1061 17.6668C5.1364 18.0304 5.1667 18.394 5.22731 18.6971C5.22731 18.7274 5.25761 18.7577 5.25761 18.788C5.34852 18.9698 5.53034 19.1516 5.71216 19.2122C5.92428 19.3031 6.19701 19.3334 6.40913 19.3031C10.3788 18.7577 14.8637 19.4546 18.0152 19.2122C18.4394 19.1819 18.5909 18.6971 18.7122 18.3031C18.8031 17.9698 18.8334 17.6061 18.8031 17.2425C18.7122 15.1213 18.7122 12.8183 18.5606 10.6971C18.4394 9.1213 18.3182 7.69705 18.0758 6.21221C18.0152 5.75766 17.9243 5.27281 17.8637 4.81827C17.7728 4.24251 17.5909 3.60615 17.4394 3.06069C17.2576 2.48493 17.0758 1.87887 16.8334 1.30312C16.8334 1.27281 16.8031 1.27281 16.8031 1.24251C16.6516 0.878873 16.2879 0.666752 15.894 0.697055C15.3485 0.697055 14.8031 0.727358 14.2576 0.727358C14.5 0.909176 14.7122 1.1516 14.8334 1.45463C14.9243 1.75766 14.9849 2.06069 15.0152 2.36372C15.1061 3.1516 15.1364 3.90918 15.1061 4.69705C15.1061 4.93948 15.0758 5.21221 14.894 5.36372C14.7425 5.48493 14.5303 5.48493 14.3485 5.45463C13.3485 5.39402 12.3485 5.33342 11.3182 5.33342C10.5606 5.33342 9.80307 5.36372 9.07579 5.42433C8.80307 5.45463 8.59095 5.24251 8.59095 5.00008L8.46973 2.57584C8.43943 2.09099 8.40913 1.54554 8.07579 1.1516C7.80307 0.84857 7.40913 0.697055 7.01519 0.666752C6.62125 0.636449 6.22731 0.697055 5.83337 0.757661C6.77276 1.51524 6.31822 6.51524 5.95458 9.54554C5.59095 12.091 4.98489 15.3637 5.1061 17.6668Z" fill="#D2DCDE"/> <path d="M8.95479 14.5154C9.25782 13.9093 9.59115 13.3336 9.95479 12.7881C9.98509 12.7275 9.98509 12.6366 9.92448 12.6063C9.62145 12.3033 9.28812 12.0608 8.86388 11.9396C8.80327 11.9093 8.74267 11.9396 8.71236 12.0002C8.34873 12.4245 8.13661 12.7881 7.92448 13.3033C7.86388 13.9396 8.22751 14.3336 8.95479 14.5154Z" fill="#0D9374"/> <path d="M7.95471 13.2729C7.95471 13.5457 8.10622 13.8184 8.28804 13.9699C8.50016 14.1214 8.74259 14.2426 9.01531 14.2729C9.59107 14.3336 10.1971 14.3336 10.8032 14.3033C10.8335 14.3033 10.8638 14.2729 10.8638 14.2426V13.6366C10.8638 13.576 10.9244 13.576 10.9547 13.6063L12.3486 14.8184C12.4396 14.879 12.4396 15.0002 12.3486 15.0911L10.9547 16.3639C10.9244 16.3942 10.8638 16.3639 10.8638 16.3336V15.9699C10.8638 15.9396 10.8335 15.9093 10.8032 15.9093C10.4699 15.9093 10.1062 15.879 9.77289 15.879C9.37895 15.879 9.01531 15.879 8.74259 15.6366C8.56077 15.4851 8.43955 15.2426 8.34865 15.0002C8.22743 14.7275 8.13652 14.4851 8.01531 14.2123C7.95471 14.0608 7.8941 13.9093 7.8941 13.7578C7.8638 13.576 7.8638 13.4245 7.95471 13.2729Z" fill="#05C970"/> <path d="M14.9243 14.3335C14.2576 14.3941 13.591 14.3941 12.9243 14.3638C12.8637 14.3638 12.8031 14.3941 12.7728 14.485C12.6516 14.9093 12.6516 15.3335 12.7728 15.7274C12.7728 15.788 12.8334 15.8183 12.894 15.8486C13.4395 15.9396 13.8637 15.9093 14.4092 15.8486C15.0152 15.5456 15.1364 15.0305 14.9243 14.3335Z" fill="#0D9374"/> <path d="M14.4092 15.8181C14.6516 15.6969 14.8031 15.4242 14.8334 15.1515C14.8637 14.8788 14.8334 14.606 14.7122 14.3939C14.4698 13.8788 14.1365 13.3333 13.8031 12.8485C13.7728 12.8181 13.7425 12.8181 13.7425 12.8181L13.2274 13.1515C13.1971 13.1818 13.1365 13.1515 13.1365 13.0909L13.4698 11.2727C13.5001 11.1818 13.591 11.0909 13.6819 11.1212L15.5001 11.6666C15.5304 11.6666 15.5607 11.7272 15.5001 11.7575L15.1971 11.9394C15.1668 11.9697 15.1668 12 15.1668 12C15.3486 12.303 15.5001 12.606 15.6819 12.9091C15.8637 13.2424 16.0759 13.5757 16.0153 13.9394C15.985 14.1818 15.8334 14.4242 15.6819 14.606C15.5001 14.8485 15.3486 15.0606 15.1668 15.303C15.0759 15.4242 14.9547 15.5454 14.8334 15.6666C14.7122 15.7575 14.5607 15.8181 14.4092 15.8181Z" fill="#05C970"/> <path d="M11.7729 9.18208C12.1669 9.72753 12.5002 10.3033 12.7729 10.9094C12.8033 10.97 12.8639 11.0003 12.9548 11.0003C13.379 10.879 13.7426 10.6972 14.0457 10.3942C14.076 10.3639 14.1063 10.3033 14.076 10.2427C13.8942 9.72753 13.6517 9.3639 13.3184 8.90935C12.8033 8.51541 12.2881 8.66693 11.7729 9.18208Z" fill="#0D9374"/> <path d="M13.3183 8.90922C13.1061 8.78801 12.7728 8.75771 12.5304 8.87892C12.288 8.96983 12.0758 9.15165 11.9243 9.36377C11.591 9.84862 11.288 10.3941 11.0152 10.9092C11.0152 10.9395 11.0152 10.9698 11.0455 10.9698L11.591 11.2729C11.6213 11.3032 11.6213 11.3638 11.591 11.3638L9.83341 12.0001C9.74251 12.0304 9.62129 11.9698 9.59099 11.8789L9.16675 10.0304C9.16675 10.0001 9.19705 9.93953 9.25766 9.96983L9.56069 10.1516C9.59099 10.1516 9.62129 10.1516 9.62129 10.1213C9.80311 9.81832 9.98493 9.51528 10.1364 9.21225C10.3183 8.87892 10.5304 8.54559 10.8637 8.42438C11.1061 8.33347 11.3789 8.36377 11.6213 8.39407C11.894 8.42438 12.1971 8.45468 12.4698 8.51528C12.6213 8.54559 12.7728 8.57589 12.9243 8.6365C13.1061 8.6971 13.2274 8.78801 13.3183 8.90922Z" fill="#05C970"/> <path d="M5.25757 18.8184C5.34848 19.0003 5.5303 19.1821 5.71211 19.2427C5.92424 19.3336 6.19696 19.3639 6.40908 19.3336C10.3788 18.7881 14.8636 19.4851 18.0151 19.2427C18.4394 19.2124 18.5909 18.7275 18.7121 18.3336C18.803 18.0003 18.8333 17.6366 18.803 17.273C18.7121 15.1518 18.7121 12.8487 18.5606 10.7275C18.4394 9.15177 18.3182 7.72752 18.0758 6.24268C17.6515 7.84874 17.803 9.57601 17.803 11.2427C17.803 13.1518 17.5606 15.1821 16.2879 16.6063C14.9545 18.0912 12.803 18.5457 10.803 18.6063C8.95454 18.6063 7.07575 18.4245 5.25757 18.8184Z" fill="#B4C1C7"/> <g opacity="0.2"> <path d="M5.10612 17.6667C5.71218 17.8788 6.43945 17.7273 7.07582 17.5455C8.04551 17.2728 9.07582 16.9698 9.74248 16.2122C10.6819 15.1516 10.6516 13.5758 10.6213 12.1516C10.591 9.87884 10.8334 7.60612 11.2879 5.36369C10.5304 5.36369 9.77279 5.39399 9.04551 5.4546C8.77279 5.4849 8.56066 5.27278 8.56066 5.03036L8.43945 2.60612C8.40915 2.12127 8.37885 1.57581 8.04551 1.18187C7.77279 0.878843 7.37885 0.727328 6.98491 0.697025C6.59097 0.666722 6.19703 0.727328 5.80309 0.787934C6.74248 1.54551 6.28794 6.54551 5.9243 9.57581C5.59097 12.091 4.98491 15.3637 5.10612 17.6667Z" fill="white"/> </g> <g opacity="0.4"> <path d="M7.19699 6.63642C7.07578 6.90915 6.83336 7.00006 6.74245 6.87885C6.62123 6.75764 6.65154 6.51521 6.77275 6.27279C6.86366 6.06067 7.04548 5.90915 7.16669 6.00006C7.2879 6.06066 7.3182 6.3637 7.19699 6.63642Z" fill="white"/> <path d="M6.95464 3.87879C6.83343 2.84849 6.5304 2.24243 6.71222 2.03031C6.83343 1.81819 7.5607 2.27273 7.71222 3.72728C7.80313 5.27273 7.22737 5.84849 7.07585 5.69698C6.89404 5.57576 7.04555 4.9697 6.95464 3.87879Z" fill="white"/> </g> <path d="M16.894 15.7271C16.9849 15.6059 17.0455 15.515 17.1364 15.4241C17.1364 15.4241 17.1364 15.4241 17.1061 15.3938C17.0152 15.4544 16.9243 15.5453 16.8031 15.6362C16.7728 15.3029 16.7425 14.9696 16.6819 14.6362H16.6516C16.6213 14.9696 16.591 15.3029 16.5304 15.6362C16.4092 15.5453 16.3182 15.4544 16.2273 15.3938C16.2273 15.3938 16.2273 15.3938 16.197 15.4241C16.2879 15.515 16.3485 15.6059 16.4395 15.7271C16.1061 15.7574 15.7728 15.7877 15.4395 15.8484V15.8787C15.7728 15.909 16.1061 15.9393 16.4395 15.9999C16.3485 16.0908 16.2879 16.212 16.197 16.3029C16.2273 16.3029 16.2273 16.3029 16.3485 16.212C16.4092 16.1817 16.4395 16.1211 16.5001 16.0908C16.5304 16.4241 16.5607 16.7574 16.6213 17.0908H16.6516C16.6819 16.7574 16.7122 16.4241 16.7728 16.0908C16.8637 16.1817 16.9849 16.2423 17.0758 16.3332C17.0758 16.3332 17.0758 16.3332 17.1061 16.3029C17.0152 16.212 16.9546 16.0908 16.8637 15.9999C17.197 15.9696 17.5304 15.9393 17.8637 15.8787V15.8484C17.5607 15.7877 17.2273 15.7574 16.894 15.7271Z" fill="white"/> <path d="M6.07576 7.12109C6.04545 7.27261 6.04545 7.42412 6.01515 7.60594C5.95455 7.57564 5.92424 7.51503 5.86364 7.48473C5.89394 7.51503 5.92424 7.57564 5.98485 7.63625C5.80303 7.66655 5.65152 7.66655 5.5 7.69685C5.65152 7.72715 5.80303 7.72715 5.98485 7.75746C5.95455 7.81806 5.89394 7.84837 5.86364 7.90897C5.89394 7.87867 5.95455 7.84837 6.01515 7.78776C6.04545 7.96958 6.04545 8.12109 6.07576 8.27261C6.10606 8.12109 6.10606 7.96958 6.13636 7.78776C6.19697 7.81806 6.22727 7.87867 6.28788 7.90897C6.25758 7.84837 6.22727 7.81806 6.16667 7.75746C6.31818 7.72715 6.5 7.72715 6.65151 7.69685C6.5 7.66655 6.34849 7.66655 6.16667 7.63625C6.19697 7.57564 6.25758 7.54534 6.28788 7.48473C6.25758 7.51503 6.19697 7.54534 6.13636 7.60594C6.10606 7.42412 6.10606 7.27261 6.07576 7.12109Z" fill="white"/></symbol><symbol id="i-paper_box_ic_v2" viewBox="0 0 21 20" fill="none"><g clip-path="url(#paper_box_ic_v2-clip0_33509_12199)"> <path d="M3.08187 3.59033L0.768311 9.96939H6.79511L7.94425 6.95174L6.79511 3.59033H3.08187Z" fill="#DEECFB"/> <path d="M6.79517 3.59033V9.96939H10.1665L12.7762 8.2135L10.1665 3.59033H6.79517Z" fill="#93E300"/> <path d="M17.2511 3.59033H13.5379L12.5071 6.64217L13.5379 9.96939H19.5647L17.2511 3.59033Z" fill="#B5D8FF"/> <path d="M10.1665 3.59033H13.5378V9.96939H10.1665V3.59033Z" fill="#00DA26"/> <path d="M0.924561 10.7495L2.98698 16.4099H10.1666L13.654 13.8796L10.1666 10.7495H0.924561Z" fill="#FFBE10"/> <path d="M10.1665 16.4099H17.3461L19.4085 10.7495H10.1665V16.4099Z" fill="#F49900"/> <path d="M8.06372 10.9946V13.036H10.1664L11.344 12.0153L10.1664 10.9946H8.06372Z" fill="#F9F7F7"/> <path d="M10.1665 10.9946H12.2692V13.036H10.1665V10.9946Z" fill="#E8F3FF"/> <path d="M0.166504 8.79883V11.2372H10.1665L12.2692 9.82273L10.1665 8.79883H0.166504Z" fill="#FFDE08"/> <path d="M10.1665 8.79883H20.1665V11.2372H10.1665V8.79883Z" fill="#FFBE10"/> </g> <defs> <clipPath id="paper_box_ic_v2-clip0_33509_12199"> <rect width="20" height="20" fill="white" transform="translate(0.166504)"/> </clipPath> </defs></symbol><symbol id="i-location_ic" viewBox="0 0 16 16" fill="none"><path d="M10 7C10 8.10457 9.10457 9 8 9C6.89543 9 6 8.10457 6 7C6 5.89543 6.89543 5 8 5C9.10457 5 10 5.89543 10 7Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M13 7C13 11.7614 8 14.5 8 14.5C8 14.5 3 11.7614 3 7C3 4.23858 5.23858 2 8 2C10.7614 2 13 4.23858 13 7Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-gift_ic" viewBox="0 0 24 24" fill="none"><path d="M21 11.25V19.5C21 20.3284 20.3284 21 19.5 21H5.25C4.42157 21 3.75 20.3284 3.75 19.5V11.25M12 4.875C12 3.42525 10.8247 2.25 9.375 2.25C7.92525 2.25 6.75 3.42525 6.75 4.875C6.75 6.32475 7.92525 7.5 9.375 7.5C10.1095 7.5 12 7.5 12 7.5M12 4.875C12 5.59024 12 7.5 12 7.5M12 4.875C12 3.42525 13.1753 2.25 14.625 2.25C16.0747 2.25 17.25 3.42525 17.25 4.875C17.25 6.32475 16.0747 7.5 14.625 7.5C13.8905 7.5 12 7.5 12 7.5M12 7.5V21M3.375 11.25H21.375C21.9963 11.25 22.5 10.7463 22.5 10.125V8.625C22.5 8.00368 21.9963 7.5 21.375 7.5H3.375C2.75368 7.5 2.25 8.00368 2.25 8.625V10.125C2.25 10.7463 2.75368 11.25 3.375 11.25Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-chervon_double_right_ic" viewBox="0 0 12 12" fill="none"><path d="M5.625 2.25L9.375 6L5.625 9.75M2.625 2.25L6.375 6L2.625 9.75" stroke="#ED2115" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-noti_with_badge_ic" viewBox="0 0 20 20" fill="none"><g clip-path="url(#noti_with_badge_ic-clip0_32072_39823)"> <path d="M12.0964 16.6669C12.0964 18.5079 10.6039 20.0002 8.76297 20.0002C6.922 20.0002 5.42969 18.5079 5.42969 16.6669C5.42969 14.826 6.922 13.3335 8.76297 13.3335C10.6039 13.3335 12.0964 14.826 12.0964 16.6669Z" fill="#FFA000"/> <path d="M14.603 9.93402C11.778 9.53058 9.59641 7.10138 9.59641 4.1665C9.59641 3.33307 9.77463 2.54236 10.0905 1.82474C9.66385 1.72479 9.22058 1.6665 8.76297 1.6665C5.54642 1.6665 2.92969 4.28308 2.92969 7.49979V9.82309C2.92969 11.4723 2.20718 13.029 0.939636 14.1006C0.61554 14.3772 0.429688 14.7814 0.429688 15.2081C0.429688 16.0124 1.08383 16.6665 1.88797 16.6665H15.638C16.4423 16.6665 17.0964 16.0124 17.0964 15.2081C17.0964 14.7814 16.9106 14.3772 16.5781 14.0931C15.3481 13.0523 14.6347 11.5414 14.603 9.93402Z" fill="#FFC107"/> <path d="M19.5964 4.16672C19.5964 6.4679 17.7308 8.33328 15.4297 8.33328C13.1285 8.33328 11.2629 6.4679 11.2629 4.16672C11.2629 1.86554 13.1285 0 15.4297 0C17.7308 0 19.5964 1.86554 19.5964 4.16672Z" fill="#F44336"/> </g> <defs> <clipPath id="noti_with_badge_ic-clip0_32072_39823"> <rect width="20" height="20" fill="white"/> </clipPath> </defs></symbol><symbol id="i-pencil_square_ic" viewBox="0 0 20 20" fill="none"><path d="M18.1093 1.8907C17.255 1.03643 15.87 1.03643 15.0157 1.8907L14.0514 2.85499L17.145 5.94859L18.1093 4.9843C18.9636 4.13002 18.9636 2.74498 18.1093 1.8907Z" fill="#181D27"/> <path d="M16.2611 6.83247L13.1675 3.73888L6.16683 10.7396C5.65284 11.2536 5.27501 11.8875 5.0675 12.5842L4.40101 14.8216C4.3355 15.0415 4.39579 15.2797 4.55806 15.4419C4.72034 15.6042 4.95849 15.6645 5.17843 15.599L7.41584 14.9325C8.11248 14.725 8.74644 14.3472 9.26043 13.8332L16.2611 6.83247Z" fill="#181D27"/> <path d="M4.375 4.37499C2.99429 4.37499 1.875 5.49428 1.875 6.87499V15.625C1.875 17.0057 2.99429 18.125 4.375 18.125H13.125C14.5057 18.125 15.625 17.0057 15.625 15.625V11.25C15.625 10.9048 15.3452 10.625 15 10.625C14.6548 10.625 14.375 10.9048 14.375 11.25V15.625C14.375 16.3154 13.8154 16.875 13.125 16.875H4.375C3.68464 16.875 3.125 16.3154 3.125 15.625V6.87499C3.125 6.18464 3.68464 5.62499 4.375 5.62499H8.75C9.09518 5.62499 9.375 5.34517 9.375 4.99999C9.375 4.65482 9.09518 4.37499 8.75 4.37499H4.375Z" fill="#181D27"/></symbol><symbol id="i-main_leading_ic" viewBox="0 0 24 24" fill="none"><path d="M3.75 9H20.25M3.75 15.75H20.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-browse_ic" viewBox="0 0 24 24" fill="none"><path d="M12 7C11.1716 7 10.5 6.32843 10.5 5.5C10.5 4.67157 11.1716 4 12 4C12.8284 4 13.5 4.67157 13.5 5.5C13.5 6.32843 12.8284 7 12 7Z" fill="currentColor"/> <path d="M12 20C11.1716 20 10.5 19.3284 10.5 18.5C10.5 17.6716 11.1716 17 12 17C12.8284 17 13.5 17.6716 13.5 18.5C13.5 19.3284 12.8284 20 12 20Z" fill="currentColor"/> <path d="M12 13.5C11.1716 13.5 10.5 12.8284 10.5 12C10.5 11.1716 11.1716 10.5 12 10.5C12.8284 10.5 13.5 11.1716 13.5 12C13.5 12.8284 12.8284 13.5 12 13.5Z" fill="currentColor"/></symbol><symbol id="i-chat_ic_filled" viewBox="0 0 16 16" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M3.23224 1.84734C4.78868 1.61849 6.38075 1.5 8.00019 1.5C9.61948 1.5 11.2114 1.61846 12.7677 1.84727C14.0866 2.04118 15 3.1963 15 4.4937V8.5063C15 9.80371 14.0866 10.9588 12.7677 11.1527C12.0036 11.2651 11.2309 11.3508 10.4506 11.409C10.3676 11.4152 10.2954 11.4583 10.2527 11.5224L8.41603 14.2774C8.32329 14.4164 8.16718 14.5 8 14.5C7.83282 14.5 7.67671 14.4164 7.58397 14.2774L5.74728 11.5223C5.7046 11.4583 5.63235 11.4151 5.54939 11.409C4.76905 11.3508 3.99635 11.265 3.23224 11.1527C1.91336 10.9587 1 9.80362 1 8.50623V4.49376C1 3.19637 1.91336 2.04126 3.23224 1.84734ZM4.5 5.5C4.5 5.22386 4.72386 5 5 5H11C11.2761 5 11.5 5.22386 11.5 5.5C11.5 5.77614 11.2761 6 11 6H5C4.72386 6 4.5 5.77614 4.5 5.5ZM5 7C4.72386 7 4.5 7.22386 4.5 7.5C4.5 7.77614 4.72386 8 5 8H8C8.27614 8 8.5 7.77614 8.5 7.5C8.5 7.22386 8.27614 7 8 7H5Z" fill="url(#chat_ic_filled-paint0_linear_31672_2998)"/> <defs> <linearGradient id="chat_ic_filled-paint0_linear_31672_2998" x1="8" y1="1.5" x2="8" y2="14.5" gradientUnits="userSpaceOnUse"> <stop stop-color="#04FBFF"/> <stop offset="1" stop-color="#029C9F"/> </linearGradient> </defs></symbol><symbol id="i-heroicoin_heart_ic" viewBox="0 0 16 16" fill="none"><path d="M7.76331 13.9404L7.75896 13.9381L7.74386 13.9299C7.731 13.9229 7.7126 13.9128 7.68905 13.8997C7.64195 13.8734 7.57416 13.8349 7.48864 13.7846C7.31767 13.684 7.07545 13.5359 6.7857 13.3433C6.20716 12.9587 5.43414 12.3934 4.65906 11.6709C3.12521 10.241 1.5 8.11673 1.5 5.5C1.5 3.54796 3.1424 2 5.125 2C6.29092 2 7.33488 2.53273 8 3.36773C8.66512 2.53273 9.70908 2 10.875 2C12.8576 2 14.5 3.54796 14.5 5.5C14.5 8.11673 12.8748 10.241 11.3409 11.6709C10.5659 12.3934 9.79284 12.9587 9.2143 13.3433C8.92455 13.5359 8.68233 13.684 8.51136 13.7846C8.42584 13.8349 8.35805 13.8734 8.31095 13.8997C8.2874 13.9128 8.269 13.9229 8.25614 13.9299L8.24104 13.9381L8.23669 13.9404L8.23485 13.9414C8.08821 14.0193 7.91179 14.0193 7.76515 13.9414L7.76331 13.9404Z" fill="#ED2115"/></symbol><symbol id="i-heroicoin_heart_outline_ic" viewBox="0 0 17 16" fill="none"><path d="M14.75 5.5C14.75 3.84315 13.3509 2.5 11.625 2.5C10.3346 2.5 9.22685 3.25085 8.75 4.32228C8.27315 3.25085 7.16541 2.5 5.875 2.5C4.14911 2.5 2.75 3.84315 2.75 5.5C2.75 10.3137 8.75 13.5 8.75 13.5C8.75 13.5 14.75 10.3137 14.75 5.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-close_ic" viewBox="0 0 24 24" fill="none"><path d="M6 18L18 6M6 6L18 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-chevron_ic" viewBox="0 0 24 24" fill="none"><path d="M8.25 4.5L15.75 12L8.25 19.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-logo_ic_filled" viewBox="0 0 120 80" fill="none"><g clip-path="url(#logo_ic_filled-clip0_31488_20542)"> <path d="M40.0988 0.441895L74.6502 1.32587C74.6502 1.32587 73.7865 28.7292 74.6502 37.569C74.6502 37.569 62.5572 41.5469 56.0788 51.7126C56.0788 51.7126 52.6237 44.6408 41.8263 39.7789C41.8263 39.7789 42.2582 19.4474 40.0988 0.441895Z" fill="#ED2115"/> <path d="M33.1885 0L36.6436 0.441989C36.6436 0.441989 40.0988 30.9392 39.235 38.895L35.7798 38.453C35.7798 38.453 36.2117 26.9613 33.1885 0Z" fill="#ED2115"/> <path d="M35.3478 41.5469C35.3478 41.5469 58.2382 47.2927 56.0787 65.8563L28.8694 65.4143C28.8694 65.4143 27.5738 53.0386 35.3478 41.5469Z" fill="#ED2115"/> <path d="M75.514 41.105C75.514 41.105 78.9692 49.9448 94.5173 57.4586C94.5173 57.4586 89.3346 64.0884 87.607 71.1602H72.9227L59.534 64.9724C59.534 64.9724 59.9659 62.7624 58.2383 55.2486C58.2383 55.2486 66.0124 43.7569 75.514 41.105Z" fill="#ED2115"/> <path d="M91.0621 70.7184C91.0621 70.7184 95.3811 56.1328 105.315 57.4588C115.248 58.7847 118.703 66.7405 118.703 71.1604L91.0621 70.7184Z" fill="#ED2115"/> <path d="M56.0787 70H28.4375V80.1657H56.0787V70Z" fill="#ED2115"/> <path d="M75.514 74.2541H75.0173C73.3502 74.2541 71.7047 73.896 70.1801 73.2021L60.8296 68.9502C61.2053 70.1082 70.8193 76.6673 73.2379 78.3027C73.6007 78.5458 73.9851 78.7535 74.3867 78.917L74.7754 79.0762C75.5485 79.3944 76.3734 79.5579 77.207 79.5668L119.999 79.9955V74.2496H75.514V74.2541Z" fill="#ED2115"/> <path d="M98.4044 11.2798L101.138 19.8897H109.983L102.827 25.2113L105.561 33.8212L98.4044 28.4997L91.2479 33.8212L93.9818 25.2113L86.8253 19.8897H95.6705L98.4044 11.2798Z" fill="#ED2115"/> <path d="M29.4344 20L0.549943 19.1859C0.243725 19.1787 0 18.6024 0 17.9036C0 17.2048 0.2406 16.6356 0.543693 16.6212L29.4282 15.0003C29.7407 14.9859 30 15.5622 30 16.2826V18.7104C30 19.4237 29.7469 20 29.4376 19.9928L29.4344 20Z" fill="#ED2115"/> <path d="M29.4344 30L0.549943 29.1859C0.243725 29.1787 0 28.6024 0 27.9036C0 27.2048 0.2406 26.6356 0.543693 26.6212L29.4282 25.0003C29.7407 24.9859 30 25.5622 30 26.2826V28.7104C30 29.4237 29.7469 30 29.4376 29.9928L29.4344 30Z" fill="#ED2115"/> <path d="M29.4344 41.1826L0.549943 40.3745C0.243725 40.3673 0 39.7901 0 39.0903C0 38.3905 0.2406 37.8206 0.543693 37.8062L29.4282 36.1829C29.7407 36.1685 30 36.7456 30 37.4671V39.8984C30 40.6126 29.7469 41.1898 29.4376 41.1826H29.4344Z" fill="#ED2115"/> <path d="M24.5309 52.9999L0.457865 52.1919C0.205056 52.1847 0 51.6075 0 50.9077C0 50.2079 0.202247 49.638 0.452247 49.6235L24.5253 48.0003C24.7865 47.9858 25 48.563 25 49.2844V51.7157C25 52.43 24.7893 53.0071 24.5309 52.9999Z" fill="#ED2115"/> <path d="M19.6247 64.9999L0.366292 64.1919C0.164045 64.1847 0 63.6075 0 62.9077C0 62.2079 0.161798 61.638 0.361798 61.6235L19.6202 60.0003C19.8292 59.9858 20 60.563 20 61.2844V63.7157C20 64.43 19.8315 65.0071 19.6247 64.9999Z" fill="#ED2115"/> </g> <defs> <clipPath id="logo_ic_filled-clip0_31488_20542"> <rect width="120" height="80" fill="white"/> </clipPath> </defs></symbol></svg>
+<div id="stage">
+<div class="device" id="device">
+
+  <!-- ================= TAB 0 : HOME (HomeScreen) ================= -->
+  <section class="tab active" data-tab="home" id="tab-home" aria-label="홈">
+    <header class="appbar appbar--soft">
+      <div class="appbar-inner">
+        <button class="icon-btn" data-oos="메뉴" aria-label="메뉴"><svg class="ic"><use href="#i-main_leading_ic"/></svg></button>
+        <div style="flex:1"></div>
+        <button class="flag-btn" data-oos="언어 선택" aria-label="언어 선택"><img src="assets/icons/flag_kr.png" alt="한국어"></button>
+        <button class="icon-btn" data-oos="알림" aria-label="알림"><svg class="ic"><use href="#i-ic_notification"/></svg><span class="badge-count">3</span></button>
+        <div class="empty-space"></div>
+      </div>
+    </header>
+    <div class="scroll" id="homeScroll">
+      <div class="home-header">
+        <div>
+          <div class="hh-name" id="userName">에코 덩어리</div>
+          <div class="hh-loc"><svg class="ic"><use href="#i-location_ic"/></svg><span id="userLoc">대한민국, 서울</span></div>
+        </div>
+        <div class="hh-right">
+          <div class="hh-coin"><span id="coinQty">1,280</span><img src="assets/img/coin.png" alt=""></div>
+          <div class="hh-meta">
+            <span><svg class="ic s16"><use href="#i-ticker_ic"/></svg><span id="ticketQty">12</span></span>
+            <span><svg class="ic s16"><use href="#i-trophy_ic"/></svg><span id="rankQty">128</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="point-card">
+        <div class="earth-area" id="earthArea">
+          <div class="earth-wrap">
+            <div class="earth-glow" id="earthGlow"></div>
+            <canvas id="earthCanvas" aria-label="데일리 부트 포인트 물결 게이지"></canvas>
+          </div>
+          <div class="earth-center">
+            <div class="earth-date">2026년 12월 24일</div>
+            <div class="earth-point">
+              <span class="earth-num" id="earthAvail">78</span>
+              <img id="earthBooth" src="assets/img/ic_booth.png" alt="">
+            </div>
+          </div>
+          <div class="hero-shadow" id="heroShadow"></div>
+          <button class="hero" id="heroBtn" aria-label="터치하여 포인트 획득">
+            <img src="assets/img/new_hero.png" alt="레드부츠 마스코트">
+          </button>
+          <div class="hero-tip" id="heroTip">터치하여 포인트 획득</div>
+        </div>
+        <div class="point-earn">
+          <span><img src="assets/icons/wallet_ic.svg" alt=""><b id="recEarn">40</b></span>
+          <span><img src="assets/icons/tree_ic.svg" alt=""><b id="adEarn">25</b></span>
+          <span><img src="assets/icons/social_media_ic.svg" alt=""><b id="actvEarn">7</b></span>
+        </div>
+        <div class="counters" id="counters"></div>
+      </div>
+
+      <div class="notice-banner">
+        <svg class="ic s20"><use href="#i-noti_with_badge_ic"/></svg>
+        <span>PET 병에서 라벨을 제거해 주세요</span>
+      </div>
+
+      <section class="vouchers" aria-label="모바일 상품권">
+        <div class="sec-head">
+          <div class="sec-title">모바일 상품권</div>
+          <button class="see-all" id="voucherSeeAll">모두 보기<svg class="ic s12"><use href="#i-chervon_double_right_ic"/></svg></button>
+        </div>
+        <div class="voucher-row" id="voucherRow"></div>
+        <div class="scroll-indicator"><div class="scroll-thumb" id="voucherThumb"></div></div>
+      </section>
+
+      <section class="feed-sec" aria-label="쓰레기를 보물로">
+        <div class="sec-title">쓰레기를 보물로</div>
+        <div class="filter-row">
+          <button class="filter-btn" data-oos="정렬 필터"><img src="assets/icons/ic_sort.png" alt="">정렬</button>
+          <button class="filter-btn" data-oos="지역 필터"><img src="assets/icons/ic_location.png" alt="">지역</button>
+          <button class="filter-btn" data-oos="재료 필터"><img src="assets/icons/ic_material.png" alt="">재료</button>
+          <button class="filter-btn reset" data-oos="필터 초기화" aria-label="필터 초기화"><img src="assets/icons/ic_refresh.png" alt=""></button>
+        </div>
+        <div class="post-grid" id="homePosts"></div>
+        <button class="more-btn" data-oos="더 보기">더 보기<svg class="ic s12"><use href="#i-chervon_double_right_ic"/></svg></button>
+      </section>
+
+      <section class="ranking-sec" aria-label="이번 달 인기 순위">
+        <div class="sec-head">
+          <div class="sec-title">이번 달 인기 순위</div>
+          <button class="see-all" data-oos="랭킹 페이지">모두 보기<svg class="ic s12"><use href="#i-chervon_double_right_ic"/></svg></button>
+        </div>
+        <div id="homeRanking"></div>
+      </section>
+
+      <div class="foot-note">V.1 원본 화면 복구 프리뷰 · 샘플 데이터</div>
+      <div class="tab-bottom-space"></div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 1 : T.O.T (TotScreen) ================= -->
+  <section class="tab" data-tab="tot" id="tab-tot" aria-label="T.O.T">
+    <header class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-title center">쓰레기를 보물로</div>
+      </div>
+    </header>
+    <div class="scroll" id="totScroll">
+      <div class="tot-body">
+        <div class="filter-row">
+          <button class="filter-btn" data-oos="정렬 필터"><img src="assets/icons/ic_sort.png" alt="">정렬</button>
+          <button class="filter-btn" data-oos="지역 필터"><img src="assets/icons/ic_location.png" alt="">지역</button>
+          <button class="filter-btn" data-oos="재료 필터"><img src="assets/icons/ic_material.png" alt="">재료</button>
+          <button class="filter-btn reset" data-oos="필터 초기화" aria-label="필터 초기화"><img src="assets/icons/ic_refresh.png" alt=""></button>
+        </div>
+        <div class="post-grid tot-grid" id="totPosts"></div>
+      </div>
+      <div class="foot-note">V.1 원본 화면 복구 프리뷰 · 샘플 데이터</div>
+      <div class="tot-bottom-space"></div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 2 : REDEEM (RedeemScreen) ================= -->
+  <section class="tab" data-tab="redeem" id="tab-redeem" aria-label="교환">
+    <header class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-title center">교환</div>
+      </div>
+      <div class="subtabs" role="tablist">
+        <button class="subtab active" data-sub="daily" role="tab" aria-selected="true">일일 보상</button>
+        <button class="subtab" data-sub="ranking" role="tab" aria-selected="false">랭킹 보상</button>
+      </div>
+    </header>
+    <div class="scroll" id="redeemScroll">
+
+      <!-- 일일 보상 -->
+      <div class="sub-panel" data-panel="daily">
+        <div class="rw-block">
+          <div class="rw-title">최대 10,000P 적립</div>
+          <div class="daily-cards">
+            <div class="daily-card">
+              <div class="daily-desc">150
+포인트</div>
+              <button class="pill-btn red" data-oos="일일 보상 획득">완료</button>
+            </div>
+            <div class="daily-card">
+              <div class="daily-desc">20
+티켓</div>
+              <button class="pill-btn" data-oos="일일 보상 획득">티켓 받기</button>
+            </div>
+            <div class="daily-card">
+              <div class="daily-desc">20장
+사용됨</div>
+              <button class="pill-btn" data-oos="일일 보상 획득">티켓 사용</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="invite-banner">
+          <img class="invite-waves" src="assets/img/waves.png" alt="">
+          <div class="invite-text">
+            <div class="invite-title">친구 초대</div>
+            <div class="invite-sub">두 분 모두 3,000 Red Boots 캐시를 받습니다.</div>
+            <button class="invite-btn" data-oos="친구 초대">초대</button>
+          </div>
+          <img class="invite-img" src="assets/img/people_playing_img.png" alt="">
+        </div>
+
+        <div class="rw-block">
+          <div class="rw-head">
+            <div class="rw-title">Red Boots에서 교환</div>
+            <button class="country-btn" data-oos="국가 선택" aria-label="국가 선택"><img src="assets/icons/flag_vn.png" alt="베트남"></button>
+          </div>
+          <div class="brand-row" id="brandRowDaily"></div>
+          <div class="deal-list" id="dealListDaily"></div>
+        </div>
+      </div>
+
+      <!-- 랭킹 보상 -->
+      <div class="sub-panel" data-panel="ranking" hidden>
+        <div class="rw-block">
+          <div class="rw-title">Get the 50,000P</div>
+          <div class="rank-cards">
+            <div class="rank-card orange">
+              <div class="rank-desc">100th</div>
+              <button class="pill-btn muted" data-oos="랭킹 보상">오렌지 부스</button>
+            </div>
+            <div class="rank-card gold">
+              <div class="rank-desc">50th</div>
+              <button class="pill-btn muted" data-oos="랭킹 보상">골드 부스</button>
+            </div>
+            <div class="rank-card red">
+              <div class="rank-desc">30th</div>
+              <button class="pill-btn muted" data-oos="랭킹 보상">레드 부스</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="invite-banner">
+          <img class="invite-waves" src="assets/img/waves.png" alt="">
+          <div class="invite-text">
+            <div class="invite-title">친구 초대</div>
+            <div class="invite-sub">두 분 모두 3,000 Red Boots 캐시를 받습니다.</div>
+            <button class="invite-btn" data-oos="친구 초대">초대</button>
+          </div>
+          <img class="invite-img" src="assets/img/people_playing_img.png" alt="">
+        </div>
+
+        <div class="rw-block">
+          <div class="rw-head">
+            <div class="rw-title">Red Boots에서 교환</div>
+            <button class="country-btn" data-oos="국가 선택" aria-label="국가 선택"><img src="assets/icons/flag_vn.png" alt="베트남"></button>
+          </div>
+          <div class="brand-row" id="brandRowRank"></div>
+          <div class="deal-list" id="dealListRank"></div>
+        </div>
+      </div>
+
+      <div class="foot-note">V.1 원본 화면 복구 프리뷰 · 샘플 데이터</div>
+      <div class="redeem-bottom-space"></div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 3 : MY PAGE (MyPageScreen) ================= -->
+  <section class="tab" data-tab="mypage" id="tab-mypage" aria-label="내 프로필">
+    <header class="appbar">
+      <div class="appbar-inner tall">
+        <div class="appbar-title bold">마이페이지</div>
+        <button class="icon-btn" data-oos="내 쿠폰" aria-label="내 쿠폰"><svg class="ic"><use href="#i-gift_ic"/></svg></button>
+        <button class="icon-btn" data-oos="알림" aria-label="알림"><svg class="ic"><use href="#i-ic_notification"/></svg><span class="badge-count">3</span></button>
+      </div>
+    </header>
+    <div class="scroll" id="mypageScroll">
+      <div class="mp-header">
+        <img class="mp-avatar" src="assets/img/top_2_avatar.png" alt="">
+        <div class="mp-user">
+          <div class="mp-name">에코 덩어리</div>
+          <div class="mp-loc"><svg class="ic"><use href="#i-location_ic"/></svg><span>대한민국, 서울</span></div>
+        </div>
+        <button class="mp-edit" data-oos="프로필 편집"><svg class="ic"><use href="#i-pencil_square_ic"/></svg>편집</button>
+      </div>
+      <div class="mp-settings-label">설정</div>
+      <div class="mp-card">
+        <button class="mp-item" data-oos="계정 설정"><img src="assets/img/user-circle.png" alt=""><span>계정 설정</span><svg class="ic"><use href="#i-chevron_ic"/></svg></button>
+        <button class="mp-item" data-oos="캐시 사용 내역"><img src="assets/img/banknotes.png" alt=""><span>캐시 사용 내역</span><svg class="ic"><use href="#i-chevron_ic"/></svg></button>
+        <button class="mp-item" data-oos="랭킹"><img src="assets/img/trophy.png" alt=""><span>랭킹</span><svg class="ic"><use href="#i-chevron_ic"/></svg></button>
+        <button class="mp-item" data-oos="친구"><img src="assets/img/contact-book.png" alt=""><span>친구</span><svg class="ic"><use href="#i-chevron_ic"/></svg></button>
+        <button class="mp-item" data-oos="친구 초대"><img src="assets/img/user-group.png" alt=""><span>친구 초대</span><svg class="ic"><use href="#i-chevron_ic"/></svg></button>
+        <button class="mp-item" data-oos="알림 설정"><img src="assets/img/bell-alert.png" alt=""><span>알림 설정</span><svg class="ic"><use href="#i-chevron_ic"/></svg></button>
+        <button class="mp-item" data-oos="고객 지원"><img src="assets/img/list-bullet.png" alt=""><span>고객 지원</span><svg class="ic"><use href="#i-chevron_ic"/></svg></button>
+        <button class="mp-item" data-oos="로그아웃"><img src="assets/img/arrow-right-on-rectangle.png" alt=""><span>로그아웃</span></button>
+      </div>
+      <div class="foot-note">V.1 원본 화면 복구 프리뷰 · 샘플 데이터</div>
+      <div class="mp-bottom-space"></div>
+    </div>
+  </section>
+
+  <!-- ================= Bottom navigation (V.1 MainScreen) ================= -->
+  <nav class="bottom-nav" aria-label="메인 메뉴">
+    <button class="nav-tab active" data-tab="home" aria-selected="true"><svg class="ic"><use href="#i-home_tab_ic"/></svg>홈</button>
+    <button class="nav-tab" data-tab="tot" aria-selected="false"><svg class="ic"><use href="#i-chat_ic"/></svg>T.O.T</button>
+    <button class="nav-cam" id="navCam" aria-label="카메라로 재활용품 촬영"><svg class="ic s25"><use href="#i-home_camera_ic"/></svg></button>
+    <button class="nav-tab" data-tab="redeem" aria-selected="false"><svg class="ic"><use href="#i-home_redeem_ic"/></svg>교환</button>
+    <button class="nav-tab" data-tab="mypage" aria-selected="false"><svg class="ic"><use href="#i-home_profile_ic"/></svg>내 프로필</button>
+  </nav>
+
+  <!-- ================= Camera screen (V.1 MainCamera) ================= -->
+  <div class="camera-screen" id="cameraScreen" hidden role="dialog" aria-label="재활용품 촬영">
+    <div class="cam-appbar">
+      <div class="cam-appbar-row">
+        <button class="icon-btn" id="camClose" aria-label="닫기"><svg class="ic"><use href="#i-close_ic"/></svg></button>
+        <div class="cam-title"><svg class="ic" width="27" height="18" style="width:27px;height:18px"><use href="#i-logo_ic_filled"/></svg><b>REDBOOTS</b></div>
+        <div style="width:44px"></div>
+      </div>
+      <div class="subtabs" role="tablist">
+        <button class="subtab cam-tab active" data-cam="shoot" role="tab" aria-selected="true">카메라</button>
+        <button class="subtab cam-tab" data-cam="gallery" role="tab" aria-selected="false">갤러리</button>
+      </div>
+    </div>
+    <div class="cam-body" data-cam-panel="shoot">
+      <div class="cam-preview">
+        <div class="cam-preview-inner">
+          <img src="assets/img/new_hero.png" alt="" style="width:110px;height:auto">
+          <p>재활용품을 비춰 주세요<br><small style="color:var(--grey400);font-size:12px">카메라 미리보기 · V.1 원본 하위 화면 (복구 범위 외)</small></p>
+        </div>
+        <span class="cam-tag">에코 덩어리</span>
+        <span class="cam-loc"><img src="assets/icons/ic_location.png" alt="">대한민국, 서울</span>
+      </div>
+      <div class="cam-steps">
+        <div class="cam-step active"><span class="step-no">01</span><img src="assets/icons/ic_take_photo.png" alt=""><span>재활용품 사진을 찍으세요</span></div>
+        <div class="cam-step"><span class="step-no">02</span><img src="assets/icons/ic_collect_item.png" alt=""><span>품목 및 수거 수량 등록</span></div>
+      </div>
+      <div class="cam-shoot-wrap">
+        <button class="cam-shoot" id="camShoot" aria-label="촬영"></button>
+      </div>
+    </div>
+    <div class="cam-body" data-cam-panel="gallery" hidden>
+      <div class="cam-gallery">
+        <img src="assets/icons/ic_take_photo.png" alt="">
+        <p>갤러리에서 재활용품 사진 선택<br><small style="color:var(--grey400);font-size:12px">V.1 원본 하위 화면 (복구 범위 외)</small></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= Toast + bottom sheet ================= -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="sheet-backdrop" id="sheetBackdrop" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-grip"></div>
+      <div class="sheet-title" id="sheetTitle">이런! 포인트를 사용할 수 없습니다</div>
+      <div class="sheet-body">더 많은 포인트를 얻으려면:<br>• 재활용품을 수거하세요<br>• 평가에 참여하면 보상을 받을 수 있습니다. (무작위)</div>
+      <div class="sheet-note">V.1 원본 하위 화면 (복구 범위 외)</div>
+      <button class="sheet-btn" id="sheetClose">확인</button>
+    </div>
+  </div>
+
+  <div class="home-indicator" aria-hidden="true"></div>
+</div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var fmt = function (n) { return Number(n).toLocaleString('en-US'); };
+  var OOS = 'V.1 원본 하위 화면 (복구 범위 외)';
+
+  /* ---------- toast ---------- */
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('[data-oos]') : null;
+    if (el) { toast(el.getAttribute('data-oos') + ' · ' + OOS); }
+  });
+
+  /* ---------- sample state ---------- */
+  var state = { dailyTotal: 72, avail: 78, coin: 1280, ticket: 12, rank: 128, rec: 40, ad: 25, actv: 7, taps: 0 };
+
+  /* ---------- tabs (V.1 MainScreen bottom navigation) ---------- */
+  function setTab(name) {
+    $$('.tab').forEach(function (t) { t.classList.toggle('active', t.dataset.tab === name); });
+    $$('.nav-tab').forEach(function (b) {
+      var on = b.dataset.tab === name;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    var sc = $('#' + name + 'Scroll');
+    if (sc) sc.scrollTop = 0;
+  }
+  $$('.nav-tab').forEach(function (b) {
+    b.addEventListener('click', function () { setTab(b.dataset.tab); });
+  });
+
+  function setRedeemSub(sub) {
+    $$('.subtab[data-sub]').forEach(function (x) {
+      var on = x.dataset.sub === sub;
+      x.classList.toggle('active', on);
+      x.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $$('.sub-panel').forEach(function (p) { p.hidden = p.dataset.panel !== sub; });
+    $('#redeemScroll').scrollTop = 0;
+  }
+  $$('.subtab[data-sub]').forEach(function (b) {
+    b.addEventListener('click', function () { setRedeemSub(b.dataset.sub); });
+  });
+  $('#voucherSeeAll').addEventListener('click', function () { setRedeemSub('daily'); setTab('redeem'); });
+
+  /* ---------- camera overlay ---------- */
+  $('#navCam').addEventListener('click', function () { $('#cameraScreen').hidden = false; });
+  $('#camClose').addEventListener('click', function () { $('#cameraScreen').hidden = true; });
+  $('#camShoot').addEventListener('click', function () { toast('사진 촬영 · ' + OOS); });
+  $$('.cam-tab').forEach(function (b) {
+    b.addEventListener('click', function () {
+      $$('.cam-tab').forEach(function (x) {
+        var on = x === b;
+        x.classList.toggle('active', on);
+        x.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      $$('[data-cam-panel]').forEach(function (p) { p.hidden = p.dataset.camPanel !== b.dataset.cam; });
+    });
+  });
+
+  /* ---------- bottom sheet ---------- */
+  function openSheet() { $('#sheetBackdrop').hidden = false; }
+  function closeSheet() { $('#sheetBackdrop').hidden = true; }
+  $('#sheetClose').addEventListener('click', closeSheet);
+  $('#sheetBackdrop').addEventListener('click', function (e) { if (e.target === $('#sheetBackdrop')) closeSheet(); });
+
+  /* ---------- EarthWidget (V.1 liquid wave gauge) ---------- */
+  var canvas = $('#earthCanvas');
+  var ctx = canvas.getContext('2d');
+  var S = 240;
+  var dpr = Math.min(window.devicePixelRatio || 1, 3);
+  canvas.width = S * dpr;
+  canvas.height = S * dpr;
+  var earthImg = new Image();
+  earthImg.src = 'assets/img/earth.png';
+
+  var LEVELS = [
+    { max: 30, front: ['#FF0000', '#D60303'], rear: '#780101', border: '#FF253B', glow: 'rgba(255,0,0,.25)' },
+    { max: 60, front: ['#FFE100', '#C88F00'], rear: '#C6AF00', border: '#FFB600', glow: 'rgba(255,225,0,.25)' },
+    { max: 100, front: ['#0CE800', '#09AC00'], rear: '#077300', border: '#0CE800', glow: 'rgba(12,232,0,.25)' },
+    { max: 149, front: ['rgba(0,182,179,.4)', '#00B6B3'], rear: '#008985', border: '#00B6B3', glow: 'rgba(0,182,179,.25)' },
+    { max: Infinity, front: ['#004DFF', '#6087E1'], rear: 'rgba(0,0,0,0)', border: '#0046E8', glow: 'rgba(96,135,225,.25)' }
+  ];
+  function levelFor(range) {
+    for (var i = 0; i < LEVELS.length; i++) { if (range <= LEVELS[i].max) return LEVELS[i]; }
+    return LEVELS[LEVELS.length - 1];
+  }
+  function waveY(x, base, amp, phase) { return Math.sin((x / S) * Math.PI * 2 + phase) * amp + base; }
+  function drawWave(base, amp, phase, fill) {
+    ctx.beginPath();
+    ctx.moveTo(0, waveY(0, base, amp, phase));
+    for (var x = 1; x <= S; x++) ctx.lineTo(x, waveY(x, base, amp, phase));
+    ctx.lineTo(S, S); ctx.lineTo(0, S); ctx.closePath();
+    ctx.fillStyle = fill; ctx.fill();
+  }
+  var t0 = performance.now();
+  function frame(now) {
+    var t = (now - t0) / 1000;
+    var lvl = levelFor(state.dailyTotal);
+    var value = Math.min(1, state.dailyTotal / 150);
+    var amp = (value === 1 || value === 0) ? 0 : 20;
+    var base = S * (1 - value);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, S, S);
+    ctx.save();
+    ctx.beginPath(); ctx.arc(S / 2, S / 2, S / 2 - 1, 0, Math.PI * 2); ctx.clip();
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, S, S);
+    var theta = (t / 3) * Math.PI * 2;
+    drawWave(base, amp, theta, lvl.rear);
+    var g = ctx.createLinearGradient(0, 0, S, S);
+    g.addColorStop(0, lvl.front[0]); g.addColorStop(1, lvl.front[1]);
+    drawWave(base, amp, -theta, g);
+    if (state.dailyTotal >= 150) { ctx.fillStyle = g; ctx.fillRect(0, 0, S, S); }
+    if (earthImg.complete && earthImg.naturalWidth) {
+      var iw = earthImg.naturalWidth, ih = earthImg.naturalHeight;
+      var sc = Math.min(S / iw, S / ih), w = iw * sc, h = ih * sc;
+      ctx.drawImage(earthImg, (S - w) / 2, (S - h) / 2, w, h);
+    }
+    ctx.restore();
+    ctx.beginPath(); ctx.arc(S / 2, S / 2, S / 2 - 1.5, 0, Math.PI * 2);
+    ctx.lineWidth = 2; ctx.strokeStyle = lvl.border; ctx.stroke();
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  function applyLevel() {
+    var lvl = levelFor(state.dailyTotal);
+    var hero = $('#heroShadow');
+    hero.style.background = 'linear-gradient(135deg,' + lvl.front[0] + ',' + lvl.front[1] + ')';
+    $('#earthGlow').style.boxShadow = '0 0 27px 12px ' + lvl.glow;
+  }
+  applyLevel();
+
+  /* ---------- hero tap: earn 1 Boot point + coin fly ---------- */
+  var heroBtn = $('#heroBtn');
+  var busy = false;
+  heroBtn.addEventListener('click', function () {
+    $('#heroTip').style.opacity = '0';
+    if (state.avail <= 0) { openSheet(); return; }
+    if (busy) return;
+    busy = true;
+    heroBtn.classList.add('jump');
+    setTimeout(function () { heroBtn.classList.remove('jump'); flyCoin(); }, 95);
+  });
+
+  function flyCoin() {
+    var dev = $('#device').getBoundingClientRect();
+    var h = heroBtn.getBoundingClientRect();
+    var c = $('#coinQty').getBoundingClientRect();
+    var size = 24;
+    var sx = h.left + h.width / 2 - dev.left - size / 2;
+    var sy = h.top + h.height / 2 - dev.top - size / 2;
+    var dx = (c.left + c.width / 2 - dev.left - size / 2) - sx;
+    var dy = (c.top + c.height / 2 - dev.top - size / 2) - sy;
+    var coin = document.createElement('img');
+    coin.src = 'assets/img/coin.png';
+    coin.alt = '';
+    coin.className = 'coin-fly';
+    coin.style.left = sx + 'px';
+    coin.style.top = sy + 'px';
+    $('#device').appendChild(coin);
+    var done = false;
+    function finish() { if (done) return; done = true; busy = false; coin.remove(); earnOne(); }
+    if (coin.animate) {
+      var anim = coin.animate([
+        { transform: 'translate(0,0) scale(1.15)', opacity: 1 },
+        { transform: 'translate(' + (dx * 0.45) + 'px,' + (dy * 0.45 - 40) + 'px) scale(1.05)', opacity: 1, offset: 0.55 },
+        { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.55)', opacity: 0.9 }
+      ], { duration: 480, easing: 'cubic-bezier(.35,.1,.5,1)', fill: 'forwards' });
+      if (anim.finished) { anim.finished.then(finish, finish); } else { setTimeout(finish, 500); }
+    } else {
+      setTimeout(finish, 300);
+    }
+  }
+
+  function earnOne() {
+    if (state.avail <= 0) return;
+    state.avail -= 1; state.dailyTotal += 1; state.coin += 1; state.taps += 1;
+    $('#coinQty').textContent = fmt(state.coin);
+    var availEl = $('#earthAvail');
+    if (state.dailyTotal >= 150) {
+      state.dailyTotal = 150; state.avail = 0;
+      availEl.textContent = '임무 완료';
+      availEl.classList.add('done');
+      $('#earthBooth').hidden = true;
+    } else {
+      availEl.textContent = String(state.avail);
+    }
+    applyLevel();
+    if (state.taps % 11 === 0) toast('보상형 광고 시청 · ' + OOS);
+  }
+
+  /* ---------- 6 recycle material counters (TrashType) ---------- */
+  var WASTES = [
+    { code: 'box_paper', name: '박스 및 종이', pts: 15, icon: 'assets/icons/box_ic_v2.svg', count: 3 },
+    { code: 'glass', name: '유리 (병)', pts: 10, icon: 'assets/icons/glass_ic_v2.svg', count: 1 },
+    { code: 'bottle', name: '플라스틱 (PET)', pts: 50, icon: 'assets/icons/bottle_ic_v2.svg', count: 4 },
+    { code: 'can', name: '캔', pts: 70, icon: 'assets/icons/can_ic_v2.svg', count: 2 },
+    { code: 'bag', name: '플라스틱 봉투', pts: 5, icon: 'assets/icons/plastic_bag_ic_v2.svg', count: 0 },
+    { code: 'box_foam', name: '스티로폼', pts: 20, icon: 'assets/icons/paper_box_ic_v2.svg', count: 1 }
+  ];
+  var countersEl = $('#counters');
+  countersEl.innerHTML = WASTES.map(function (w) {
+    var badge = w.count !== 0 ? '<span class="counter-badge">' + w.count + '</span>' : '';
+    return '<button class="counter" data-code="' + w.code + '" aria-label="' + w.name + ' ' + w.count + '개">' +
+      '<span class="counter-box"><span class="counter-icon"><img src="' + w.icon + '" alt="">' + badge + '</span>' +
+      '<span class="counter-tip">' + w.name + ' · 1개당 ' + w.pts + ' 부츠</span></span></button>';
+  }).join('');
+  countersEl.addEventListener('click', function (e) {
+    var c = e.target.closest('.counter');
+    if (!c) return;
+    var wasOpen = c.classList.contains('show');
+    $$('.counter').forEach(function (x) { x.classList.remove('show'); });
+    if (!wasOpen) c.classList.add('show');
+    e.stopPropagation();
+  });
+
+  /* ---------- mobile gift voucher categories (sample) ---------- */
+  var VOUCHERS = [
+    { n: 'GS25', t: 'GS25', c1: '#00A0E9', c2: '#0076C0' },
+    { n: 'CU', t: 'CU', c1: '#8C5AD8', c2: '#5B2FA8' },
+    { n: '스타벅스', t: 'S', c1: '#00754A', c2: '#004E31' },
+    { n: 'CGV', t: 'CGV', c1: '#E71A0F', c2: '#A80F08' },
+    { n: '메가커피', t: '메가', c1: '#FFD400', c2: '#F2B800', dark: true },
+    { n: '배달의민족', t: '배민', c1: '#2AC1BC', c2: '#129C98' }
+  ];
+  $('#voucherRow').innerHTML = VOUCHERS.map(function (v) {
+    return '<button class="voucher" data-oos="모바일 상품권 상세">' +
+      '<span class="voucher-icon' + (v.dark ? ' dark' : '') + '" style="background:linear-gradient(135deg,' + v.c1 + ',' + v.c2 + ')">' + v.t + '</span>' +
+      '<span class="voucher-name">' + v.n + '</span></button>';
+  }).join('');
+  var vRow = $('#voucherRow'), vThumb = $('#voucherThumb');
+  function updateThumb() {
+    var max = vRow.scrollWidth - vRow.clientWidth;
+    if (max <= 0) { vThumb.style.width = '100%'; vThumb.style.left = '0'; return; }
+    vThumb.style.width = '13px';
+    var left = (vRow.scrollLeft / max) * (32 - 13);
+    vThumb.style.left = left + 'px';
+  }
+  vRow.addEventListener('scroll', updateThumb);
+  window.addEventListener('resize', updateThumb);
+  updateThumb();
+
+  /* ---------- community feed posts (sample) ---------- */
+  var POSTS = [
+    { id: 'p1', name: '에코민지', addr: '서울특별시 마포구', time: '2시간 전', img: 'assets/img/green_booster_bg.png', avatar: 'assets/img/top_1_avatar.png', isNew: true, seen: false, likes: 12, comments: 3, liked: false },
+    { id: 'p2', name: '그린하노이', addr: '하노이시 호안끼엠구', time: '5시간 전', img: 'assets/img/dialog_top_img.png', avatar: 'assets/img/top_2_avatar.png', isNew: true, seen: false, likes: 8, comments: 1, liked: false },
+    { id: 'p3', name: '서울 지구지킴이', addr: '서울특별시 강남구', time: '어제', img: 'assets/img/welcome_image.png', avatar: 'assets/img/top_3_avatar.png', isNew: false, seen: true, likes: 21, comments: 4, liked: false },
+    { id: 'p4', name: '싱가폴 리사이클러', addr: '싱가포르', time: '어제', img: 'assets/img/new_hero.png', avatar: 'assets/img/top_1_avatar.png', isNew: false, seen: false, likes: 5, comments: 0, liked: false },
+    { id: 'p5', name: '에코민지', addr: '서울특별시 마포구', time: '2일 전', img: 'assets/img/people_playing_img.png', avatar: 'assets/img/top_1_avatar.png', isNew: false, seen: true, likes: 9, comments: 2, liked: false },
+    { id: 'p6', name: '호치민 그린', addr: '호치민시 1군', time: '2일 전', img: 'assets/img/bg_ranking.png', avatar: 'assets/img/top_2_avatar.png', isNew: false, seen: false, likes: 14, comments: 0, liked: false }
+  ];
+  function postHTML(p) {
+    var tags = '';
+    if (p.isNew) tags += '<span class="tag-new"><img src="assets/icons/ic_new.png" alt="NEW"></span>';
+    if (p.seen) tags += '<span class="tag-seen"><img src="assets/icons/ic_eye.png" alt="읽음"></span>';
+    var heart = p.liked ? 'heroicoin_heart_ic' : 'heroicoin_heart_outline_ic';
+    return '<article class="post" data-id="' + p.id + '">' +
+      '<button class="post-img-wrap" data-oos="게시글 상세" aria-label="' + p.name + ' 게시글">' +
+        '<img class="post-img" src="' + p.img + '" alt="샘플 재활용 사진">' +
+        '<span class="post-tags">' + tags + '</span>' +
+      '</button>' +
+      '<div class="post-bottom">' +
+        '<div class="post-meta-row">' +
+          '<div class="post-author-block">' +
+            '<div class="post-author"><img class="post-avatar" src="' + p.avatar + '" alt="">' +
+              '<div class="post-author-txt"><div class="post-name">' + p.name + '</div><div class="post-time">' + p.time + '</div></div></div>' +
+            '<div class="post-addr">' + p.addr + '</div>' +
+          '</div>' +
+          '<button class="post-more" data-oos="게시글 더보기" aria-label="더보기"><svg class="ic"><use href="#i-browse_ic"/></svg></button>' +
+        '</div>' +
+        '<div class="post-actions">' +
+          '<button class="act act-like' + (p.liked ? ' liked' : '') + '" data-like="' + p.id + '" aria-pressed="' + (p.liked ? 'true' : 'false') + '" aria-label="좋아요">' +
+            '<svg class="ic s16"><use href="#i-' + heart + '"/></svg><span>' + p.likes + '</span></button>' +
+          '<button class="act act-comment" data-oos="댓글" aria-label="댓글"><svg class="ic s16"><use href="#i-chat_ic"/></svg><span>' + p.comments + '</span></button>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }
+  function renderPosts(el, list) { el.innerHTML = list.map(postHTML).join(''); }
+  renderPosts($('#homePosts'), POSTS.slice(0, 4));
+  renderPosts($('#totPosts'), POSTS);
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.act-like') : null;
+    if (!btn) return;
+    var p = POSTS.filter(function (x) { return x.id === btn.dataset.like; })[0];
+    if (!p) return;
+    p.liked = !p.liked;
+    p.likes += p.liked ? 1 : -1;
+    btn.classList.toggle('liked', p.liked);
+    btn.setAttribute('aria-pressed', p.liked ? 'true' : 'false');
+    btn.innerHTML = '<svg class="ic s16"><use href="#i-' + (p.liked ? 'heroicoin_heart_ic' : 'heroicoin_heart_outline_ic') + '"/></svg><span>' + p.likes + '</span>';
+  });
+
+  /* ---------- ranking (RankingList sample) ---------- */
+  var RANKING = [
+    { rank: 1, name: '빨간 장화 민수', short: '빨간 장화\n민수', pts: 348, avatar: 'assets/img/top_1_avatar.png' },
+    { rank: 2, name: '에코 민지', short: '에코\n민지', pts: 312, avatar: 'assets/img/top_2_avatar.png' },
+    { rank: 3, name: '그린 하노이', short: '그린\n하노이', pts: 287, avatar: 'assets/img/top_3_avatar.png' },
+    { rank: 4, name: '지구 수호대', pts: 241, avatar: 'assets/img/top_1_avatar.png' },
+    { rank: 5, name: '싱가폴 리사이클러', pts: 198, avatar: 'assets/img/top_2_avatar.png' },
+    { rank: 6, name: '에코 덩어리', pts: 128, avatar: 'assets/img/top_3_avatar.png', me: true }
+  ];
+  $('#homeRanking').innerHTML = (function () {
+    var top = [RANKING[1], RANKING[0], RANKING[2]]; // V.1 order: 2nd, 1st, 3rd
+    var topHTML = '<div class="top3-card">' + top.map(function (r) {
+      return '<div class="contrib"><div class="contrib-frame">' +
+        '<img class="avatar" src="' + r.avatar + '" alt="">' +
+        '<img class="frame" src="assets/icons/contributor_top_' + r.rank + '.png" alt="' + r.rank + '위">' +
+        '</div><div class="contrib-name">' + r.short.replace(/\n/g, '<br>') + '</div>' +
+        '<div class="contrib-pts">' + fmt(r.pts) + ' 포인트</div></div>';
+    }).join('') + '</div>';
+    var rest = RANKING.slice(3).map(function (r) {
+      return '<div class="rank-row' + (r.me ? ' me' : '') + '"><div class="rank-no">' + r.rank + '</div>' +
+        '<img class="rank-avatar" src="' + r.avatar + '" alt="">' +
+        '<div class="rank-name">' + r.name + '</div><div class="rank-pts">' + fmt(r.pts) + '</div>' +
+        '<img class="booth" src="assets/img/ic_booth.png" alt="부츠"></div>';
+    }).join('');
+    return topHTML + '<div class="rank-rest">' + rest + '</div>';
+  })();
+
+  /* ---------- redeem: brands + deals (sample) ---------- */
+  var BRANDS = [
+    { n: 'Highlands', t: 'Hi', c1: '#B01F24', c2: '#7C1216' },
+    { n: 'GS25', t: 'GS', c1: '#00A0E9', c2: '#0076C0' },
+    { n: 'CGV', t: 'CGV', c1: '#E71A0F', c2: '#A80F08' },
+    { n: 'Shopee', t: 'S', c1: '#EE4D2D', c2: '#C4351A' },
+    { n: 'Grab', t: 'G', c1: '#00B14F', c2: '#00813A' },
+    { n: 'Lotteria', t: 'L', c1: '#FFC300', c2: '#E0A800', dark: true }
+  ];
+  var DEALS = [
+    { brand: 'Highlands Coffee', b: 0, title: 'Highlands Coffee 50,000₫ e-Gift', price: 4500, img: 'assets/img/green_booster_bg.png' },
+    { brand: 'GS25', b: 1, title: 'GS25 모바일 금액권 10,000원', price: 9800, img: 'assets/img/welcome_image.png' },
+    { brand: 'CGV', b: 2, title: 'CGV 영화 관람권 1매 (2D)', price: 11000, img: 'assets/img/dialog_top_img.png' }
+  ];
+  function brandRowHTML() {
+    return BRANDS.map(function (b) {
+      return '<button class="brand" data-oos="브랜드 상품"><span class="brand-icon" style="background:linear-gradient(135deg,' + b.c1 + ',' + b.c2 + ')' + (b.dark ? ';color:#3a2c00' : '') + '">' + b.t + '</span><span class="brand-name">' + b.n + '</span></button>';
+    }).join('');
+  }
+  function dealListHTML() {
+    return DEALS.map(function (d) {
+      var b = BRANDS[d.b];
+      return '<button class="deal" data-oos="교환 상품 상세"><img class="deal-img" src="' + d.img + '" alt="">' +
+        '<span class="deal-info"><span class="deal-brand"><span class="deal-brand-icon" style="background:linear-gradient(135deg,' + b.c1 + ',' + b.c2 + ')' + (b.dark ? ';color:#3a2c00' : '') + '">' + b.t + '</span><span>' + d.brand + '</span></span>' +
+        '<span class="deal-title">' + d.title + '</span>' +
+        '<span class="deal-price">' + fmt(d.price) + '<img src="assets/img/ic_booth.png" alt="부츠"></span></span></button>';
+    }).join('');
+  }
+  $('#brandRowDaily').innerHTML = brandRowHTML();
+  $('#dealListDaily').innerHTML = dealListHTML();
+  $('#brandRowRank').innerHTML = brandRowHTML();
+  $('#dealListRank').innerHTML = dealListHTML();
+
+  /* ---------- close counter tooltips on outside tap ---------- */
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('.counter')) {
+      $$('.counter').forEach(function (x) { x.classList.remove('show'); });
+    }
+  });
+})();
+</script>
+</body>
+</html>
