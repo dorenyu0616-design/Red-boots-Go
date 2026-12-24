@@ -2,14 +2,15 @@
  * Network-first for the app shell (index.html), cache fallback when offline.
  * Static assets (icons, images, fonts) are served from cache and refreshed in background.
  */
-var CACHE_NAME = 'redboots-go-shell-v5';
+var CACHE_NAME = 'redboots-go-shell-v6';
 var SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
   './apple-touch-icon.png',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './assets/intro/intro_anim.webp'
 ];
 
 self.addEventListener('install', function (event) {
