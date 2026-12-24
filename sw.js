@@ -2,7 +2,7 @@
  * Network-first for the app shell (index.html), cache fallback when offline.
  * Static assets (icons, images, fonts) are served from cache and refreshed in background.
  */
-var CACHE_NAME = 'redboots-go-shell-v1';
+var CACHE_NAME = 'redboots-go-shell-v2';
 var SHELL = [
   './',
   './index.html',
