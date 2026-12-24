@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RED BOOTS">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>RED BOOTS GO (V.2) 프리뷰</title>
 <style>
 @font-face{font-family:'Manrope';font-weight:400;font-style:normal;font-display:swap;src:url('assets/fonts/Manrope-Regular.ttf') format('truetype')}
@@ -302,6 +308,15 @@ img{display:block}
 .cam-hint{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:var(--grey50);font-size:12px;line-height:18px;color:var(--grey600)}
 .cam-hint img{width:28px;height:28px;flex:none}
 .cam-hint b{color:var(--grey900);font-weight:700}
+.cam-hint-tap{width:100%;border:1.5px solid var(--red100);background:var(--red50);text-align:left;color:var(--grey600);font-family:inherit}
+.cam-hint-tap .cam-hint-text{flex:1;min-width:0}
+.cam-hint-tap b{color:var(--red700);font-weight:800}
+.cam-hint-tap small{display:inline;font-size:11px;line-height:16px;color:var(--grey500);font-weight:500}
+.cam-hint-go{flex:none;width:16px;height:16px;color:var(--red600)}
+.cam-hint-tap:active{background:var(--red100)}
+.cam-preview-tap{border:0;background:transparent;font-family:inherit;color:inherit;width:100%;height:100%;justify-content:center;cursor:pointer}
+.cam-preview-tap:active{opacity:.72}
+.cam-preview-tap b{color:var(--red700);font-weight:800}
 .upload-box{width:100%;display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px;border:1.5px dashed var(--grey300);border-radius:12px;background:var(--grey50);color:var(--grey800);font-size:14px;line-height:20px}
 .upload-box b{font-weight:700}
 .upload-box small{font-size:11px;line-height:16px;color:var(--grey400)}
@@ -760,10 +775,11 @@ img{display:block}
       </div>
       <div class="cam-scroll" id="camStep1Scroll">
         <div class="cam-body" data-cam-panel="shoot">
-          <div class="cam-hint">
+          <button class="cam-hint cam-hint-tap" id="camShootTap" type="button" aria-label="눌러서 바로 촬영 또는 사진 선택">
             <img src="assets/icons/ic_take_photo.png" alt="">
-            <span>재활용품을 비춰 주세요. 데모에서는 아래 <b>샘플 품목</b>을 눌러 바로 체험할 수 있어요.</span>
-          </div>
+            <span class="cam-hint-text"><b>눌러서 바로 촬영</b> / 사진 선택<br><small>재활용품을 비춰 주세요 · 샘플 품목으로도 체험</small></span>
+            <svg class="ic cam-hint-go"><use href="#i-chevron_ic"/></svg>
+          </button>
         </div>
         <div class="cam-body" data-cam-panel="gallery" hidden>
           <button class="upload-box" id="pickPhotoBtn" type="button">
@@ -771,14 +787,14 @@ img{display:block}
             <b>사진 촬영 · 갤러리에서 선택</b>
             <small>사진은 기기 안에서만 처리돼요 · 서버 업로드 없음</small>
           </button>
-          <input type="file" id="photoInput" accept="image/*" capture="environment" hidden>
         </div>
+        <input type="file" id="photoInput" accept="image/*" capture="environment" hidden>
 
         <div class="cam-preview" id="camPreview">
-          <div class="cam-preview-inner" id="camPreviewEmpty">
+          <button class="cam-preview-inner cam-preview-tap" id="camPreviewEmpty" type="button" aria-label="눌러서 바로 촬영 또는 사진 선택">
             <img src="assets/img/new_hero.png" alt="">
-            <p>아직 선택한 품목이 없어요<br><small>샘플 품목을 누르거나 사진을 올려 주세요</small></p>
-          </div>
+            <p><b>눌러서 바로 촬영</b> / 사진 선택<br><small>또는 아래 샘플 품목을 눌러 체험해 보세요</small></p>
+          </button>
           <img id="camPreviewPhoto" alt="선택한 재활용품 사진" hidden>
           <div class="cam-preview-sample" id="camPreviewSample" hidden>
             <img id="camPreviewSampleIcon" alt="">
@@ -1349,6 +1365,8 @@ img{display:block}
     });
   });
   $('#pickPhotoBtn').addEventListener('click', function () { $('#photoInput').click(); });
+  $('#camShootTap').addEventListener('click', function () { $('#photoInput').click(); });
+  $('#camPreviewEmpty').addEventListener('click', function () { $('#photoInput').click(); });
   $('#photoInput').addEventListener('change', function (e) {
     var f = e.target.files && e.target.files[0];
     if (!f) return;
@@ -1774,6 +1792,16 @@ img{display:block}
   sampleGrid();
   updateCamPreview();
   renderState();
+
+  /* ---------- PWA service worker (https/http only; skipped in file: and mini-app iframe) ---------- */
+  try {
+    var inFrame = window.top !== window.self;
+    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !inFrame) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
+  } catch (e) {}
 })();
 </script>
 </body>
