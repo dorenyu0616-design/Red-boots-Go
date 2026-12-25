@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#FAFAFA">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -739,6 +739,12 @@ img{display:block}
 .rb-lang-fab .rb-flag-img,.rb-lang-fab .rb-flag-svg{width:20px;height:20px}
 .rb-lang-opt .rb-flag-img,.rb-lang-opt .rb-flag-svg{width:20px;height:20px}
 .rb-lang-btn .rb-flag-img,.rb-lang-btn .rb-flag-svg{width:16px;height:16px}
+/* ---------- V.2.6.7 : iOS 26 상단 블러 대응 — 모바일 고정 불투명 홈 헤더 (데스크톱 390 프레임 미적용) ---------- */
+@media (max-width:500px){
+  html,body{background:#FAFAFA}
+  #tab-home.active > .appbar{position:fixed;top:0;left:0;right:0;z-index:20;box-sizing:border-box;background:#FAFAFA;-webkit-backdrop-filter:none;backdrop-filter:none;padding-top:env(safe-area-inset-top)}
+  #tab-home > .scroll{padding-top:calc(56px + env(safe-area-inset-top))}
+}
 /* 카메라 화면에서는 FAB를 46px cam-appbar 행에 정렬(상단 3px)해 바로 아래 step-bar와 겹침 0 */
 #cameraScreen:not([hidden]) ~ .rb-lang-fab{top:calc(env(safe-area-inset-top) + 3px)}
 /* ---------- V.2.6.4 : 에코카드 뽑기 3초 풀샷 캠페인·광고·공지 슬롯 ---------- */
