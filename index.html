@@ -707,6 +707,17 @@ img{display:block}
 .tab .appbar-inner.tall{padding-right:70px}
 .cam-appbar-row{padding-right:62px}
 .guide-topbar{padding-right:66px}
+/* ---------- V.2.6.5 : V.1.0 홈 헤더 복구 + 원형 국기 그래픽(인라인 SVG, 새 파일 0) ---------- */
+#tab-home .appbar-inner{padding-right:8px}
+.rb-flag-img,.rb-flag-svg{display:block;flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--grey200);box-sizing:border-box;background:#fff;object-fit:cover;overflow:hidden}
+.flag-btn .rb-flag-img,.flag-btn .rb-flag-svg{width:24px;height:24px}
+.flag-btn:active .rb-flag-img,.flag-btn:active .rb-flag-svg{transform:scale(.94)}
+#rbLangFlag,.rb-lang-flag{display:inline-flex;align-items:center;justify-content:center;flex:none}
+.rb-lang-fab .rb-flag-img,.rb-lang-fab .rb-flag-svg{width:20px;height:20px}
+.rb-lang-opt .rb-flag-img,.rb-lang-opt .rb-flag-svg{width:20px;height:20px}
+.rb-lang-btn .rb-flag-img,.rb-lang-btn .rb-flag-svg{width:16px;height:16px}
+/* 카메라 화면에서는 FAB를 46px cam-appbar 행에 정렬(상단 3px)해 바로 아래 step-bar와 겹침 0 */
+#cameraScreen:not([hidden]) ~ .rb-lang-fab{top:calc(env(safe-area-inset-top) + 3px)}
 /* ---------- V.2.6.4 : 에코카드 뽑기 3초 풀샷 캠페인·광고·공지 슬롯 ---------- */
 .cdraw-overlay{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 85px) 14px calc(env(safe-area-inset-bottom) + 12px);overflow:hidden;color:#fff;
   background:
@@ -775,11 +786,11 @@ html[lang="ja"] .cdraw-headline,html[lang="zh"] .cdraw-headline,html[lang="ja"] 
   <div class="rb-intro-foot">
     <div class="rb-intro-tag" data-i18n="1">START YOUR RECYCLE JOURNEY</div>
     <div class="rb-intro-langs" id="rbIntroLangs" role="group" aria-label="언어 선택" data-no-i18n>
-      <button type="button" class="rb-lang-btn" data-lang="ko" aria-pressed="true"><span class="rb-lang-flag">🇰🇷</span><span>한국어</span></button>
-      <button type="button" class="rb-lang-btn" data-lang="en" aria-pressed="false"><span class="rb-lang-flag">🇺🇸</span><span>EN</span></button>
-      <button type="button" class="rb-lang-btn" data-lang="ja" aria-pressed="false"><span class="rb-lang-flag">🇯🇵</span><span>日本語</span></button>
-      <button type="button" class="rb-lang-btn" data-lang="zh" aria-pressed="false"><span class="rb-lang-flag">🇨🇳</span><span>中文</span></button>
-      <button type="button" class="rb-lang-btn" data-lang="vi" aria-pressed="false"><span class="rb-lang-flag">🇻🇳</span><span>VI</span></button>
+      <button type="button" class="rb-lang-btn" data-lang="ko" aria-pressed="true"><span class="rb-lang-flag" data-flag="ko"></span><span>한국어</span></button>
+      <button type="button" class="rb-lang-btn" data-lang="en" aria-pressed="false"><span class="rb-lang-flag" data-flag="en"></span><span>EN</span></button>
+      <button type="button" class="rb-lang-btn" data-lang="ja" aria-pressed="false"><span class="rb-lang-flag" data-flag="ja"></span><span>日本語</span></button>
+      <button type="button" class="rb-lang-btn" data-lang="zh" aria-pressed="false"><span class="rb-lang-flag" data-flag="zh"></span><span>中文</span></button>
+      <button type="button" class="rb-lang-btn" data-lang="vi" aria-pressed="false"><span class="rb-lang-flag" data-flag="vi"></span><span>VI</span></button>
     </div>
     <button type="button" class="rb-intro-start" id="rbIntroStart">시작하기</button>
   </div>
@@ -793,6 +804,8 @@ html[lang="ja"] .cdraw-headline,html[lang="zh"] .cdraw-headline,html[lang="ja"] 
       <div class="appbar-inner">
         <button class="icon-btn" data-oos="메뉴" aria-label="메뉴"><svg class="ic"><use href="#i-main_leading_ic"/></svg></button>
         <div style="flex:1"></div>
+        <!-- V.2.6.5 : V.1.0 원본 홈 헤더 — 원형 국기 버튼(왼쪽) + 알림 벨(오른쪽) + 16px 여백 -->
+        <button type="button" class="flag-btn" id="homeFlagBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="rbLangPop" aria-label="언어 선택"><img class="rb-flag-img" src="assets/icons/flag_kr.png" alt="한국어"></button>
         <button class="icon-btn" data-oos="알림" aria-label="알림"><svg class="ic"><use href="#i-ic_notification"/></svg><span class="badge-count">3</span></button>
         <div class="empty-space"></div>
       </div>
@@ -1275,13 +1288,13 @@ html[lang="ja"] .cdraw-headline,html[lang="zh"] .cdraw-headline,html[lang="ja"] 
   </div>
 
   <!-- ================= V.2.5 상단 국기 팝업 스위처 ================= -->
-  <button type="button" class="rb-lang-fab" id="rbLangBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="rbLangPop" aria-label="언어 선택"><span id="rbLangFlag">🇰🇷</span><span class="rb-lang-caret">▼</span></button>
+  <button type="button" class="rb-lang-fab" id="rbLangBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="rbLangPop" aria-label="언어 선택"><span id="rbLangFlag"><img class="rb-flag-img" src="assets/icons/flag_kr.png" alt=""></span><span class="rb-lang-caret">▼</span></button>
   <div class="rb-lang-pop" id="rbLangPop" role="menu" aria-label="언어 메뉴" hidden data-no-i18n>
-    <button type="button" class="rb-lang-opt" data-lang="ko" role="menuitemradio" aria-checked="true"><span class="rb-lang-flag">🇰🇷</span>한국어</button>
-    <button type="button" class="rb-lang-opt" data-lang="en" role="menuitemradio" aria-checked="false"><span class="rb-lang-flag">🇺🇸</span>English</button>
-    <button type="button" class="rb-lang-opt" data-lang="ja" role="menuitemradio" aria-checked="false"><span class="rb-lang-flag">🇯🇵</span>日本語</button>
-    <button type="button" class="rb-lang-opt" data-lang="zh" role="menuitemradio" aria-checked="false"><span class="rb-lang-flag">🇨🇳</span>中文</button>
-    <button type="button" class="rb-lang-opt" data-lang="vi" role="menuitemradio" aria-checked="false"><span class="rb-lang-flag">🇻🇳</span>Tiếng Việt</button>
+    <button type="button" class="rb-lang-opt" data-lang="ko" role="menuitemradio" aria-checked="true"><span class="rb-lang-flag" data-flag="ko"></span>한국어</button>
+    <button type="button" class="rb-lang-opt" data-lang="en" role="menuitemradio" aria-checked="false"><span class="rb-lang-flag" data-flag="en"></span>English</button>
+    <button type="button" class="rb-lang-opt" data-lang="ja" role="menuitemradio" aria-checked="false"><span class="rb-lang-flag" data-flag="ja"></span>日本語</button>
+    <button type="button" class="rb-lang-opt" data-lang="zh" role="menuitemradio" aria-checked="false"><span class="rb-lang-flag" data-flag="zh"></span>中文</button>
+    <button type="button" class="rb-lang-opt" data-lang="vi" role="menuitemradio" aria-checked="false"><span class="rb-lang-flag" data-flag="vi"></span>Tiếng Việt</button>
   </div>
 
   <div class="home-indicator" aria-hidden="true"></div>
@@ -1310,11 +1323,11 @@ html[lang="ja"] .cdraw-headline,html[lang="zh"] .cdraw-headline,html[lang="ja"] 
   /*RB_I18N_END*/
   var RB_LANG_ORDER = ['ko', 'en', 'ja', 'zh', 'vi'];
   var RB_LANG_META = {
-    ko: { flag: '🇰🇷', name: '한국어', short: '한국어', start: '시작하기', skip: '건너뛰기', tag: 'START YOUR RECYCLE JOURNEY' },
-    en: { flag: '🇺🇸', name: 'English', short: 'EN', start: 'Get Started', skip: 'Skip', tag: 'START YOUR RECYCLE JOURNEY' },
-    ja: { flag: '🇯🇵', name: '日本語', short: '日本語', start: 'はじめる', skip: 'スキップ', tag: 'リサイクルの旅をはじめよう' },
-    zh: { flag: '🇨🇳', name: '中文', short: '中文', start: '开始', skip: '跳过', tag: '开启你的回收之旅' },
-    vi: { flag: '🇻🇳', name: 'Tiếng Việt', short: 'VI', start: 'Bắt đầu', skip: 'Bỏ qua', tag: 'BẮT ĐẦU HÀNH TRÌNH TÁI CHẾ' }
+    ko: { name: '한국어', short: '한국어', start: '시작하기', skip: '건너뛰기', tag: 'START YOUR RECYCLE JOURNEY' },
+    en: { name: 'English', short: 'EN', start: 'Get Started', skip: 'Skip', tag: 'START YOUR RECYCLE JOURNEY' },
+    ja: { name: '日本語', short: '日本語', start: 'はじめる', skip: 'スキップ', tag: 'リサイクルの旅をはじめよう' },
+    zh: { name: '中文', short: '中文', start: '开始', skip: '跳过', tag: '开启你的回收之旅' },
+    vi: { name: 'Tiếng Việt', short: 'VI', start: 'Bắt đầu', skip: 'Bỏ qua', tag: 'BẮT ĐẦU HÀNH TRÌNH TÁI CHẾ' }
   };
   var LANG_STORE_KEY = 'rbgo.lang';
   var LANG = (function () {
@@ -1391,10 +1404,27 @@ html[lang="ja"] .cdraw-headline,html[lang="zh"] .cdraw-headline,html[lang="ja"] 
       });
     });
   }
+  /* ---------- V.2.6.5 원형 국기 그래픽 (추가 이미지 파일 0)
+     ko = V.1.0 원본 assets/icons/flag_kr.png, en/ja/zh/vi = 원형 인라인 SVG(이모지 폴백 박스 제거) ---------- */
+  var RB_FLAG_SVG = {
+    en: '<svg class="rb-flag-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" fill="#fff"/><rect y="0" width="24" height="1.85" fill="#B22234"/><rect y="3.69" width="24" height="1.85" fill="#B22234"/><rect y="7.38" width="24" height="1.85" fill="#B22234"/><rect y="11.08" width="24" height="1.85" fill="#B22234"/><rect y="14.77" width="24" height="1.85" fill="#B22234"/><rect y="18.46" width="24" height="1.85" fill="#B22234"/><rect y="22.15" width="24" height="1.85" fill="#B22234"/><rect width="9.6" height="12.92" fill="#3C3B6E"/><g fill="#fff"><circle cx=".8" cy=".72" r=".42"/><circle cx="2.4" cy=".72" r=".42"/><circle cx="4" cy=".72" r=".42"/><circle cx="5.6" cy=".72" r=".42"/><circle cx="7.2" cy=".72" r=".42"/><circle cx="8.8" cy=".72" r=".42"/><circle cx="1.6" cy="2.15" r=".42"/><circle cx="3.2" cy="2.15" r=".42"/><circle cx="4.8" cy="2.15" r=".42"/><circle cx="6.4" cy="2.15" r=".42"/><circle cx="8" cy="2.15" r=".42"/><circle cx=".8" cy="3.59" r=".42"/><circle cx="2.4" cy="3.59" r=".42"/><circle cx="4" cy="3.59" r=".42"/><circle cx="5.6" cy="3.59" r=".42"/><circle cx="7.2" cy="3.59" r=".42"/><circle cx="8.8" cy="3.59" r=".42"/><circle cx="1.6" cy="5.03" r=".42"/><circle cx="3.2" cy="5.03" r=".42"/><circle cx="4.8" cy="5.03" r=".42"/><circle cx="6.4" cy="5.03" r=".42"/><circle cx="8" cy="5.03" r=".42"/><circle cx=".8" cy="6.46" r=".42"/><circle cx="2.4" cy="6.46" r=".42"/><circle cx="4" cy="6.46" r=".42"/><circle cx="5.6" cy="6.46" r=".42"/><circle cx="7.2" cy="6.46" r=".42"/><circle cx="8.8" cy="6.46" r=".42"/><circle cx="1.6" cy="7.9" r=".42"/><circle cx="3.2" cy="7.9" r=".42"/><circle cx="4.8" cy="7.9" r=".42"/><circle cx="6.4" cy="7.9" r=".42"/><circle cx="8" cy="7.9" r=".42"/><circle cx=".8" cy="9.33" r=".42"/><circle cx="2.4" cy="9.33" r=".42"/><circle cx="4" cy="9.33" r=".42"/><circle cx="5.6" cy="9.33" r=".42"/><circle cx="7.2" cy="9.33" r=".42"/><circle cx="8.8" cy="9.33" r=".42"/><circle cx="1.6" cy="10.77" r=".42"/><circle cx="3.2" cy="10.77" r=".42"/><circle cx="4.8" cy="10.77" r=".42"/><circle cx="6.4" cy="10.77" r=".42"/><circle cx="8" cy="10.77" r=".42"/><circle cx=".8" cy="12.21" r=".42"/><circle cx="2.4" cy="12.21" r=".42"/><circle cx="4" cy="12.21" r=".42"/><circle cx="5.6" cy="12.21" r=".42"/><circle cx="7.2" cy="12.21" r=".42"/><circle cx="8.8" cy="12.21" r=".42"/></g></svg>',
+    ja: '<svg class="rb-flag-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" fill="#fff"/><circle cx="12" cy="12" r="6.6" fill="#BC002D"/></svg>',
+    zh: '<svg class="rb-flag-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" fill="#DE2910"/><polygon points="7.4,4.7 8.1,6.84 10.35,6.84 8.53,8.17 9.22,10.31 7.4,8.98 5.58,10.31 6.27,8.17 4.45,6.84 6.7,6.84" fill="#FFDE00"/><polygon points="11.75,5.12 12.22,4.57 11.84,3.95 12.51,4.23 12.98,3.68 12.93,4.4 13.6,4.68 12.89,4.85 12.84,5.57 12.45,4.95" fill="#FFDE00"/><polygon points="14.21,7.01 14.87,6.71 14.78,5.99 15.28,6.53 15.94,6.22 15.58,6.86 16.07,7.39 15.36,7.25 15,7.88 14.92,7.16" fill="#FFDE00"/><polygon points="14.24,9.73 14.96,9.7 15.16,9 15.41,9.68 16.14,9.65 15.57,10.1 15.82,10.79 15.21,10.38 14.64,10.83 14.84,10.13" fill="#FFDE00"/><polygon points="11.85,11.74 12.52,12.03 13,11.48 12.93,12.21 13.6,12.5 12.89,12.65 12.82,13.38 12.45,12.75 11.74,12.91 12.22,12.36" fill="#FFDE00"/></svg>',
+    vi: '<svg class="rb-flag-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" fill="#DA251D"/><polygon points="12,7 13.12,10.45 16.76,10.45 13.82,12.59 14.94,16.05 12,13.91 9.06,16.05 10.18,12.59 7.24,10.45 10.88,10.45" fill="#FFE600"/></svg>'
+  };
+  function flagHTML(lang) {
+    if (lang === 'ko') return '<img class="rb-flag-img" src="assets/icons/flag_kr.png" alt="한국어">';
+    return RB_FLAG_SVG[lang] || RB_FLAG_SVG.en;
+  }
   function syncLangUI() {
-    var meta = RB_LANG_META[LANG];
     var flagEl = document.getElementById('rbLangFlag');
-    if (flagEl) flagEl.textContent = meta.flag;
+    if (flagEl) flagEl.innerHTML = flagHTML(LANG);
+    var homeFlag = document.getElementById('homeFlagBtn');
+    if (homeFlag) homeFlag.innerHTML = flagHTML(LANG);
+    $$('.rb-lang-flag').forEach(function (el) {
+      var lg = el.getAttribute('data-flag');
+      if (lg) el.innerHTML = flagHTML(lg);
+    });
     $$('.rb-lang-btn').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-lang') === LANG ? 'true' : 'false');
     });
@@ -1435,9 +1465,28 @@ html[lang="ja"] .cdraw-headline,html[lang="zh"] .cdraw-headline,html[lang="ja"] 
   }
   function closeLangPop() {
     var pop = document.getElementById('rbLangPop');
-    var fab = document.getElementById('rbLangBtn');
     if (pop) pop.hidden = true;
+    var fab = document.getElementById('rbLangBtn');
     if (fab) fab.setAttribute('aria-expanded', 'false');
+    var homeFlag = document.getElementById('homeFlagBtn');
+    if (homeFlag) homeFlag.setAttribute('aria-expanded', 'false');
+  }
+  /* V.2.6.5 — 홈(V.1.0 헤더)에서는 플로팅 국기 FAB를 숨겨 중복 국기 버튼이 없게 한다.
+     카메라(#camView)·분리배출 가이드·인트로가 열려 있으면 기존처럼 FAB를 유지한다. */
+  function syncLangFab() {
+    var fab = document.getElementById('rbLangBtn');
+    if (!fab) return;
+    var homeTab = document.getElementById('tab-home');
+    var camScr = document.getElementById('cameraScreen');
+    var guide = document.getElementById('recycleGuideBackdrop');
+    var intro = document.getElementById('rbIntro');
+    var onHome = !!(homeTab && homeTab.classList.contains('active'));
+    var camOpen = !!(camScr && !camScr.hidden);
+    var guideOpen = !!(guide && !guide.hidden);
+    var introOpen = !!intro;
+    var hide = onHome && !camOpen && !guideOpen && !introOpen;
+    fab.hidden = hide;
+    if (hide) closeLangPop();
   }
   function setLang(lang) {
     if (!RB_LANG_META[lang]) return;
@@ -1902,6 +1951,7 @@ html[lang="ja"] .cdraw-headline,html[lang="zh"] .cdraw-headline,html[lang="ja"] 
     });
     var sc = $('#' + name + 'Scroll');
     if (sc) sc.scrollTop = 0;
+    syncLangFab();
   }
   $$('.nav-tab').forEach(function (b) {
     b.addEventListener('click', function () { setTab(b.dataset.tab); });
@@ -2016,6 +2066,7 @@ html[lang="ja"] .cdraw-headline,html[lang="zh"] .cdraw-headline,html[lang="ja"] 
     var sc = $('#guideScroll');
     if (sc) sc.scrollTop = 0;
     try { $('#guideClose').focus(); } catch (e) {}
+    syncLangFab();
   }
 
   function openGuide(code) {
@@ -2034,6 +2085,7 @@ html[lang="ja"] .cdraw-headline,html[lang="zh"] .cdraw-headline,html[lang="ja"] 
     var bd = $('#recycleGuideBackdrop');
     if (bd) bd.hidden = true;
     guideCode = null;
+    syncLangFab();
   }
 
   function setCamStep(n) {
@@ -2756,8 +2808,9 @@ html[lang="ja"] .cdraw-headline,html[lang="zh"] .cdraw-headline,html[lang="ja"] 
     updateCamPreview();
     setCamStep(1);
     $('#cameraScreen').hidden = false;
+    syncLangFab();
   });
-  $('#camClose').addEventListener('click', function () { clearScanTimers(); closeGuide(); $('#cameraScreen').hidden = true; });
+  $('#camClose').addEventListener('click', function () { clearScanTimers(); closeGuide(); $('#cameraScreen').hidden = true; syncLangFab(); });
   $$('.cam-tab').forEach(function (b) {
     b.addEventListener('click', function () {
       $$('.cam-tab').forEach(function (x) {
@@ -3165,17 +3218,25 @@ html[lang="ja"] .cdraw-headline,html[lang="zh"] .cdraw-headline,html[lang="ja"] 
   });
   (function () {
     var fab = document.getElementById('rbLangBtn');
+    var homeFlag = document.getElementById('homeFlagBtn');
     var pop = document.getElementById('rbLangPop');
-    if (!fab || !pop) return;
-    fab.addEventListener('click', function (e) {
-      e.stopPropagation();
+    if ((!fab && !homeFlag) || !pop) return;
+    function toggleLangPop() {
       var willOpen = pop.hidden;
       pop.hidden = !willOpen;
-      fab.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      if (fab) fab.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      if (homeFlag) homeFlag.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    }
+    [fab, homeFlag].forEach(function (btn) {
+      if (!btn) return;
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        toggleLangPop();
+      });
     });
     document.addEventListener('click', function (e) {
       if (pop.hidden) return;
-      if (e.target.closest && (e.target.closest('#rbLangPop') || e.target.closest('#rbLangBtn'))) return;
+      if (e.target.closest && (e.target.closest('#rbLangPop') || e.target.closest('#rbLangBtn') || e.target.closest('#homeFlagBtn'))) return;
       closeLangPop();
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLangPop(); });
@@ -3204,6 +3265,7 @@ html[lang="ja"] .cdraw-headline,html[lang="zh"] .cdraw-headline,html[lang="ja"] 
     var closing = false;
     function finish() {
       if (intro && intro.parentNode) intro.parentNode.removeChild(intro);
+      syncLangFab();
     }
     function closeIntro() {
       if (closing) return;
