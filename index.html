@@ -712,6 +712,29 @@ img{display:block}
 .rb-flag-img,.rb-flag-svg{display:block;flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--grey200);box-sizing:border-box;background:#fff;object-fit:cover;overflow:hidden}
 .flag-btn .rb-flag-img,.flag-btn .rb-flag-svg{width:24px;height:24px}
 .flag-btn:active .rb-flag-img,.flag-btn:active .rb-flag-svg{transform:scale(.94)}
+/* ---------- V.2.6.6 : redboots-web 브랜드 헤더 (좌 ≡ · 중앙 RED BOOTS + Recycle · Create · Heal · 우 원형국기 + 🔔3) ---------- */
+#tab-home .rb-brand-inner{position:relative;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 8px}
+.rb-brand-menu{width:40px;height:44px;color:#2A211D}
+.rb-brand-menu svg{display:block;flex:none}
+.rb-brand{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;pointer-events:none;z-index:1}
+.rb-brand-boot{width:34px;height:34px;flex:none;filter:drop-shadow(0 2px 3px rgba(140,23,28,.18))}
+.rb-brand-txt{display:flex;flex-direction:column;align-items:flex-start;min-width:0;text-align:left}
+.rb-brand-txt strong{font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:19px;line-height:19px;font-weight:700;letter-spacing:-.01em;color:#8C171C;white-space:nowrap}
+.rb-brand-txt em{font-style:normal;margin-top:4px;font-size:10px;line-height:10px;font-weight:600;letter-spacing:.04em;color:#8A6A52;white-space:nowrap}
+.rb-brand-right{display:flex;align-items:center;flex:none;gap:0}
+.rb-brand-flag{width:36px;height:44px}
+.rb-brand-flag .rb-flag-img,.rb-brand-flag .rb-flag-svg{width:26px;height:26px}
+.rb-brand-bell{width:40px;height:44px;color:#2A211D}
+.rb-brand-bell .badge-count{right:1px}
+@media (max-width:359px){
+  .rb-brand-menu{width:36px}
+  .rb-brand{gap:7px}
+  .rb-brand-boot{width:30px;height:30px}
+  .rb-brand-txt strong{font-size:17px;line-height:17px}
+  .rb-brand-txt em{font-size:9px;line-height:9px}
+  .rb-brand-flag{width:34px}
+  .rb-brand-bell{width:38px}
+}
 #rbLangFlag,.rb-lang-flag{display:inline-flex;align-items:center;justify-content:center;flex:none}
 .rb-lang-fab .rb-flag-img,.rb-lang-fab .rb-flag-svg{width:20px;height:20px}
 .rb-lang-opt .rb-flag-img,.rb-lang-opt .rb-flag-svg{width:20px;height:20px}
@@ -801,13 +824,33 @@ html[lang="ja"] .cdraw-headline,html[lang="zh"] .cdraw-headline,html[lang="ja"] 
   <!-- ================= TAB 0 : HOME (HomeScreen) ================= -->
   <section class="tab active" data-tab="home" id="tab-home" aria-label="홈">
     <header class="appbar appbar--soft">
-      <div class="appbar-inner">
-        <button class="icon-btn" data-oos="메뉴" aria-label="메뉴"><svg class="ic"><use href="#i-main_leading_ic"/></svg></button>
-        <div style="flex:1"></div>
-        <!-- V.2.6.5 : V.1.0 원본 홈 헤더 — 원형 국기 버튼(왼쪽) + 알림 벨(오른쪽) + 16px 여백 -->
-        <button type="button" class="flag-btn" id="homeFlagBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="rbLangPop" aria-label="언어 선택"><img class="rb-flag-img" src="assets/icons/flag_kr.png" alt="한국어"></button>
-        <button class="icon-btn" data-oos="알림" aria-label="알림"><svg class="ic"><use href="#i-ic_notification"/></svg><span class="badge-count">3</span></button>
-        <div class="empty-space"></div>
+      <div class="appbar-inner rb-brand-inner">
+        <!-- V.2.6.6 : redboots-web 브랜드 헤더 — 좌 ≡ · 중앙 RED BOOTS + Recycle · Create · Heal · 우 원형국기 + 🔔3 -->
+        <button type="button" class="icon-btn rb-brand-menu" data-oos="메뉴" aria-label="메뉴"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        <div class="rb-brand" role="img" aria-label="RED BOOTS — Recycle · Create · Heal" data-no-i18n>
+          <svg class="rb-brand-boot" viewBox="0 0 46 46" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="rbBootGrad" x1="14" y1="8" x2="34" y2="38" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#C83236"/>
+                <stop offset="1" stop-color="#9C1D22"/>
+              </linearGradient>
+            </defs>
+            <path d="M25.4 9.7c-1.7-4.6-5.2-6.9-9.6-6.6.5 4.7 3.7 7.6 9.6 6.6Z" fill="#4F7A42"/>
+            <path d="M26.2 9.9c1.3-4.8 4.7-7.5 9.1-7.6-.3 4.8-3.4 8-9.1 7.6Z" fill="#6E9459"/>
+            <path d="M25.6 10.4 24 13.1" stroke="#4F7A42" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="M20 8.6h6.6c1.4 0 2.3 1 2.3 2.4v11.4c0 2 .8 3.3 2.5 4.2l4.2 2.2c2.6 1.4 3.8 3.4 3.8 6.2v.9c0 1.7-1.1 2.7-2.8 2.7H19.9c-3.5 0-5.6-2.1-5.6-5.7V11c0-1.4 1-2.4 2.5-2.4h3.2Z" fill="url(#rbBootGrad)"/>
+            <path d="M13.4 33.6h24.2c1.6 0 2.7 1 2.7 2.3 0 1.4-1.1 2.4-2.7 2.4H19.9c-4.1 0-6.5-1.7-6.5-4.7Z" fill="#7C151A"/>
+            <path d="M20 8.6h6.6c1.4 0 2.3 1 2.3 2.4v1.4h-11v-.4c0-1.4 1-2.4 2.5-2.4Z" fill="#F3D9D6" opacity=".55"/>
+          </svg>
+          <span class="rb-brand-txt">
+            <strong>RED BOOTS</strong>
+            <em>Recycle · Create · Heal</em>
+          </span>
+        </div>
+        <div class="rb-brand-right">
+          <button type="button" class="flag-btn rb-brand-flag" id="homeFlagBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="rbLangPop" aria-label="언어 선택"><img class="rb-flag-img" src="assets/icons/flag_kr.png" alt="한국어"></button>
+          <button type="button" class="icon-btn rb-brand-bell" data-oos="알림" aria-label="알림"><svg class="ic"><use href="#i-ic_notification"/></svg><span class="badge-count">3</span></button>
+        </div>
       </div>
     </header>
     <div class="scroll" id="homeScroll">
