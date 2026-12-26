@@ -2,7 +2,7 @@
  * Network-first for the app shell (index.html), cache fallback when offline.
  * Static assets (icons, images, fonts) are served from cache and refreshed in background.
  */
-var CACHE_NAME = 'redboots-go-shell-v22';
+var CACHE_NAME = 'redboots-go-shell-v23';
 var SHELL = [
   './',
   './index.html',
@@ -37,6 +37,8 @@ self.addEventListener('fetch', function (event) {
   if (req.method !== 'GET') return;
 
   var url = new URL(req.url);
+  // V.2.8.0 — Supabase (redboots-go-v2) REST/Auth/Storage calls must never be served from or written to the SW cache.
+  if (/(^|\.)supabase\.co$/i.test(url.hostname)) return;
   if (url.origin !== self.location.origin) return;
 
   // App shell / navigation: network-first, fall back to cached shell offline.
